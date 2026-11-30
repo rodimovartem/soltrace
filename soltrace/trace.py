@@ -207,13 +207,52 @@ class Tracer:
             e["sigs"].append(t.sig)
         return agg
 
+    def entry_times(self):
+        """addr -> block time at which the wallet first received traced funds.
+
+        Seeds start at their first row. Any other expanded wallet (hubs excluded)
+        gets the time of the earliest tracked transfer of at least DISPLAY_FLOOR it
+        received from a wallet that already had an entry time by then. Wallets
+        reached only by transfers made before their sender received traced funds
+        get no entry time: their activity is not movement of the traced funds."""
+        if getattr(self, "_entry", None) is not None:
+            return self._entry
+        import heapq
+        core = {a for a, n in self.nodes.items() if n.get("expanded") and not n.get("hub")}
+        entry, heap = {}, []
+        for s in self.seeds:
+            rows = self.rows_of(s)
+            if rows:
+                heapq.heappush(heap, (min(t.time for t in rows), s))
+        while heap:
+            t0, a = heapq.heappop(heap)
+            if a in entry:
+                continue
+            entry[a] = t0
+            for t in self.rows_of(a):
+                if (t.frm == a and t.to in core and t.to not in entry and t.time >= t0
+                        and self._tracked(t) and amount(t) >= DISPLAY_FLOOR[t.mint]):
+                    heapq.heappush(heap, (t.time, t.to))
+        self._entry = entry
+        return entry
+
+    def entry_time(self, a):
+        return self.entry_times().get(a)
+
+    def from_traced(self, t):
+        """`t` was sent by a traced wallet after that wallet received traced funds."""
+        e = self.entry_times().get(t.frm)
+        return e is not None and t.time >= e
+
     def source_share(self, a, mint=SOL_MINT):
-        """Share of incoming `mint` value that came from traced nodes."""
+        """Share of incoming `mint` value received directly from traced wallets
+        (see from_traced). Value coming back from services, e.g. a DEX pool after
+        a swap, counts as another source, so the share is a lower bound."""
         inc = [t for t in self.rows_of(a) if t.to == a and t.mint == mint and t.kind == "transfer"]
         tot = sum((amount(t) for t in inc), Decimal(0))
         if not tot:
             return None
-        traced = sum((amount(t) for t in inc if t.frm in self.nodes), Decimal(0))
+        traced = sum((amount(t) for t in inc if self.from_traced(t)), Decimal(0))
         return traced / tot
 
     def swaps(self, a):

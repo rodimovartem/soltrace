@@ -10,6 +10,7 @@ from decimal import Decimal
 
 from .helius import SOL_MINT
 from .model import ASSETS, amount
+from .trace import DISPLAY_FLOOR
 
 DAY = 24 * 3600
 
@@ -65,19 +66,31 @@ def _is_new(tr, a, t0):
 def compute(tr, mixer_words=("Privacy Cash",), vault_words=("Lend", "Vault", "Stake", "Staking"),
             bridge_words=("Bridge", "Relay", "Mayan", "deBridge", "Wormhole", "Allbridge", "THORChain",
                           "NEAR Intents", "Across", "LI.FI")):
-    """Returns {rule_id: {"hits": [...], "count": n, "total": {mint: Decimal}}}"""
+    """Returns {rule_id: {"hits": [...], "count": n, "total": {mint: Decimal}}}
+
+    Hub wallets (many distinct senders, see Tracer.hub_senders) are end points:
+    their own transfers and swaps mix in other people's funds, so outflow rules
+    skip them. A transfer into a hub still counts for theft exposure of the hub.
+    Outflow rules start at Tracer.entry_time: what a wallet did before it first
+    received traced funds is not counted.
+    """
     res = {k: {"hits": [], "total": defaultdict(Decimal)} for k in RULES}
     traced = set(tr.nodes)
+    hubs = {a for a, n in tr.nodes.items() if n.get("hub")}
     expanded = [a for a, n in tr.nodes.items() if n.get("expanded")]
+    core = [a for a in expanded if a not in hubs]
 
     def hit(rule, t, note=""):
         res[rule]["hits"].append({"sig": t.sig, "time": t.time, "from": t.frm, "to": t.to,
                                   "mint": t.mint, "amount": amount(t), "note": note})
         res[rule]["total"][t.mint] += amount(t)
 
-    for a in expanded:
-        outs = sorted([t for t in tr.rows_of(a) if t.frm == a and t.mint in ASSETS and t.kind == "transfer"],
-                      key=lambda t: t.time)
+    for a in core:
+        t_in = tr.entry_time(a)
+        if t_in is None:
+            continue
+        outs = sorted([t for t in tr.rows_of(a) if t.frm == a and t.mint in ASSETS and t.kind == "transfer"
+                       and t.time >= t_in], key=lambda t: t.time)
         big = [t for t in outs if amount(t) >= tr.thr[t.mint]]
         # burst: >= 3 high-value transfers to new accounts within 24 h
         for i, t in enumerate(big):
@@ -88,7 +101,7 @@ def compute(tr, mixer_words=("Privacy Cash",), vault_words=("Lend", "Vault", "St
                         hit("burst_to_new", u, "%d such transfers from %s within 24 h" % (len(window), a))
                 break
         # splitting: one wallet funds >= 5 traced wallets
-        rec = {t.to for t in big if t.to in traced and tr.kind(t.to) in ("wallet", "flagged")}
+        rec = {t.to for t in big if t.to in traced and t.to not in hubs and tr.kind(t.to) in ("wallet", "flagged")}
         if len(rec) >= 5:
             for t in big:
                 if t.to in rec:
@@ -102,24 +115,26 @@ def compute(tr, mixer_words=("Privacy Cash",), vault_words=("Lend", "Vault", "St
             elif any(w.lower() in lab.lower() for w in vault_words):
                 hit("vault_hop", t, lab)
             # round trip: recipient sent value back to a (from either side's rows)
-            if t.to in traced and amount(t) >= tr.thr[t.mint]:
+            if t.to in traced and t.to not in hubs and amount(t) >= tr.thr[t.mint]:
                 back = [u for u in tr.rows_of(t.to) if u.frm == t.to and u.to == a and u.mint == t.mint
                         and u.time > t.time and amount(u) >= tr.thr[u.mint]]
                 if back and not any(h["sig"] == t.sig for h in res["round_trip"]["hits"]):
                     hit("round_trip", t, "returned in %d transfer(s), first %s" % (len(back), back[0].sig))
         for sig, ts_, out_m, in_m in tr.swaps(a):
+            if ts_ < t_in:
+                continue
             m = max(out_m, key=lambda k: out_m[k])
             res["conversion"]["hits"].append({"sig": sig, "time": ts_, "from": a, "to": None, "mint": m,
                                               "amount": out_m[m], "note": "out %s / in %s" % (
                                                   {ASSETS[k]: str(v) for k, v in out_m.items()},
                                                   {ASSETS[k]: str(v) for k, v in in_m.items()})})
             res["conversion"]["total"][m] += out_m[m]
-    # exposure: every traced node descends from a seed; record the first inbound to each expanded wallet
+    # exposure: every traced node descends from a seed; record the first inbound from a traced wallet
     for a in expanded:
         if a in tr.seeds:
             continue
-        inc = sorted([t for t in tr.rows_of(a) if t.to == a and t.frm in traced and t.mint in ASSETS
-                      and t.kind == "transfer"], key=lambda t: t.time)
+        inc = sorted([t for t in tr.rows_of(a) if t.to == a and tr.from_traced(t) and t.mint in ASSETS
+                      and t.kind == "transfer" and amount(t) >= DISPLAY_FLOOR[t.mint]], key=lambda t: t.time)
         if inc:
             hit("theft_exposure", inc[0], "first inbound from a traced address")
     for k in res:

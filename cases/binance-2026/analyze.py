@@ -54,12 +54,15 @@ class View:
         self.thr = {SOL_MINT: Decimal(args["min_sol"]), USDC_MINT: Decimal(args["min_usd"]),
                     USDT_MINT: Decimal(args["min_usd"])}
         self.stop = set(args.get("stop") or [])
+        self._entry = None
         # borrow the classification and aggregate methods
-        for name in ("kind", "label", "expandable", "_tracked", "rows_of", "swaps", "source_share", "edges"):
+        for name in ("kind", "label", "expandable", "_tracked", "rows_of", "swaps", "source_share", "edges",
+                     "entry_times", "entry_time", "from_traced"):
             setattr(self, name, getattr(Tracer, name).__get__(self))
 
 
 GROUPS = [  # (group id, test on label text and category); first match wins
+    ("hub", lambda lab, cat: lab == "hub wallet"),
     ("mixer", lambda lab, cat: "privacy cash" in lab),
     ("lending", lambda lab, cat: "lend" in lab or cat in ("Borrow Lend",)),
     ("bridge", lambda lab, cat: cat in ("Cross-chain Bridge", "Bridge")),
@@ -75,6 +78,8 @@ GROUPS = [  # (group id, test on label text and category); first match wins
 
 
 def group_of(v, a):
+    if (v.nodes.get(a) or {}).get("hub"):
+        return "hub"
     if v.kind(a) == "wallet" and not v.label(a):
         return "wallet_beyond"
     lab = (v.label(a) or "").lower()
@@ -160,29 +165,49 @@ def main(trace_path, elliptic_path, out_path):
     # C. layers
     layers = Counter(n["depth"] for n in v.nodes.values())
     expanded = [a for a, n in v.nodes.items() if n.get("expanded")]
+    # hub wallets (more than Tracer.hub_senders distinct senders) are end points of the analysis:
+    # their own transfers and swaps mix in other people's funds
+    hubs = [a for a in expanded if v.nodes[a].get("hub")]
+    core = [a for a in expanded if a not in hubs]
+    # activity of a wallet before it first received traced funds is not counted (Tracer.entry_times);
+    # wallets reached only by transfers made before their sender held traced funds drop out
+    entry = {a: v.entry_time(a) for a in core}
+    no_entry = [a for a in core if entry[a] is None]
+    core = [a for a in core if entry[a] is not None]
+    core_set = set(core)
+    after = lambda a, t: t.time >= entry[a]
+    wallets = [a for a in core if a not in v.seeds]
     facts["nodes"] = {"total": len(v.nodes), "by_depth": dict(layers), "expanded": len(expanded),
+                      "core_wallets": len(wallets), "no_entry": no_entry,
+                      "core_by_depth": dict(Counter(v.nodes[a]["depth"] for a in wallets)),
                       "incomplete": [a for a in expanded if not v.nodes[a].get("complete")],
-                      "hubs": [a for a in expanded if v.nodes[a].get("hub")],
+                      "incomplete_core": [a for a in core if not v.nodes[a].get("complete")],
+                      "hubs": hubs,
+                      "hub_info": [{"address": a, "depth": v.nodes[a]["depth"], "senders": v.nodes[a].get("senders"),
+                                    "complete": bool(v.nodes[a].get("complete")),
+                                    "source_share": dec(v.source_share(a)) if v.source_share(a) is not None else None}
+                                   for a in hubs],
                       "kinds": dict(Counter(v.kind(a) for a in v.nodes))}
-    fresh = [a for a in expanded if a not in v.seeds and v.nodes[a].get("first_activity") is not None
+    fresh = [a for a in wallets if v.nodes[a].get("first_activity") is not None
              and v.nodes[a]["first_activity"] >= ts("2026-10-29 20:05:00")]
-    facts["fresh_expanded"] = {"count": len(fresh), "of": len(expanded) - len(v.seeds)}
-    shares = [v.source_share(a) for a in expanded if a not in v.seeds]
+    facts["fresh_expanded"] = {"count": len(fresh), "of": len(wallets)}
+    shares = [v.source_share(a) for a in wallets]
     shares = [s for s in shares if s is not None]
     facts["source_share"] = {"wallets": len(shares), "min": dec(min(shares)) if shares else None,
                              "ge_99pct": sum(1 for s in shares if s >= Decimal("0.99"))}
 
-    # D. where value left the traced wallets: outflows from expanded wallets to non-expanded addresses
+    # D. where value left the traced wallets: outflows from core wallets to addresses outside the core
+    # (services, hub wallets, wallets beyond the threshold or the depth)
     cat = defaultdict(lambda: defaultdict(lambda: [0, Decimal(0)]))
     by_label = defaultdict(lambda: defaultdict(lambda: [0, Decimal(0)]))
-    for a in expanded:
+    for a in core:
         for t in v.rows_of(a):
-            if t.frm != a or t.mint not in ASSETS or t.kind != "transfer" or not t.to:
+            if t.frm != a or t.mint not in ASSETS or t.kind != "transfer" or not t.to or not after(a, t):
                 continue
-            if v.nodes.get(t.to, {}).get("expanded"):
+            if t.to in core_set:
                 continue
-            k = v.kind(t.to)
-            lab = v.label(t.to) or ("unlabelled wallet" if k == "wallet" else k)
+            k = "hub" if t.to in hubs else v.kind(t.to)
+            lab = "hub wallet " + t.to if k == "hub" else (v.label(t.to) or ("unlabelled wallet" if k == "wallet" else k))
             cat[ASSETS[t.mint]][k][0] += 1
             cat[ASSETS[t.mint]][k][1] += amount(t)
             by_label[ASSETS[t.mint]][lab][0] += 1
@@ -190,26 +215,57 @@ def main(trace_path, elliptic_path, out_path):
     facts["exits_by_kind"] = {m: {k: [c, dec(s)] for k, (c, s) in d.items()} for m, d in cat.items()}
     grp = defaultdict(lambda: defaultdict(lambda: [0, Decimal(0)]))
     grp_labels = defaultdict(set)
-    for a in expanded:
+    for a in core:
         for t in v.rows_of(a):
-            if t.frm != a or t.mint not in ASSETS or t.kind != "transfer" or not t.to:
+            if t.frm != a or t.mint not in ASSETS or t.kind != "transfer" or not t.to or not after(a, t):
                 continue
-            if v.nodes.get(t.to, {}).get("expanded"):
+            if t.to in core_set:
                 continue
             g = group_of(v, t.to)
             grp[g][ASSETS[t.mint]][0] += 1
             grp[g][ASSETS[t.mint]][1] += amount(t)
-            grp_labels[g].add(v.label(t.to) or "unlabelled wallet")
+            grp_labels[g].add(t.to if g == "hub" else (v.label(t.to) or "unlabelled wallet"))
     facts["exits_by_group"] = {g: {m: [c, dec(x)] for m, (c, x) in d.items()} for g, d in grp.items()}
+    # SOL exits made inside a swap transaction of the sender (the recipient was the other side of a swap)
+    in_sw = defaultdict(lambda: [0, Decimal(0), 0, Decimal(0)])
+    for a in core:
+        sw_sigs = {sig for sig, t0, o, i in v.swaps(a) if t0 >= entry[a]}
+        for t in v.rows_of(a):
+            if t.frm != a or t.mint != SOL_MINT or t.kind != "transfer" or not t.to or not after(a, t) \
+                    or t.to in core_set:
+                continue
+            r = in_sw[group_of(v, t.to)]
+            r[0] += 1
+            r[1] += amount(t)
+            if t.sig in sw_sigs:
+                r[2] += 1
+                r[3] += amount(t)
+    facts["sol_exits_in_swaps"] = {g: {"transfers": r[0], "sol": dec(r[1]), "in_swaps": r[2], "sol_in_swaps": dec(r[3])}
+                                   for g, r in in_sw.items()}
     facts["group_labels"] = {g: sorted(x) for g, x in grp_labels.items()}
+    # unlabelled wallets left out: why (below the threshold, or beyond the last traced level)
+    max_depth = max(v.nodes[a]["depth"] for a in core)
+    wb = defaultdict(lambda: defaultdict(lambda: [0, Decimal(0)]))
+    for a in core:
+        for t in v.rows_of(a):
+            if t.frm != a or t.mint not in ASSETS or t.kind != "transfer" or not t.to or not after(a, t) \
+                    or t.to in core_set or group_of(v, t.to) != "wallet_beyond":
+                continue
+            why = "below_threshold" if amount(t) < v.thr[t.mint] else (
+                "beyond_depth" if v.nodes[a]["depth"] == max_depth else "other")
+            wb[why][ASSETS[t.mint]][0] += 1
+            wb[why][ASSETS[t.mint]][1] += amount(t)
+    facts["wallet_beyond_split"] = {k: {m: [c, dec(x)] for m, (c, x) in d.items()} for k, d in wb.items()}
     facts["exits_by_label"] = {m: sorted([[lab, c, dec(s)] for lab, (c, s) in d.items()],
                                          key=lambda x: -Decimal(x[2]))[:40] for m, d in by_label.items()}
 
     # E. swaps
     sold, got = defaultdict(Decimal), defaultdict(Decimal)
     n_sw = 0
-    for a in expanded:
+    for a in core:
         for sig, t0, o, i in v.swaps(a):
+            if t0 < entry[a]:
+                continue
             n_sw += 1
             for m, x in o.items():
                 sold[ASSETS[m]] += x
@@ -217,16 +273,26 @@ def main(trace_path, elliptic_path, out_path):
                 got[ASSETS[m]] += x
     facts["swaps"] = {"count": n_sw, "sold": {k: dec(x) for k, x in sold.items()},
                       "received": {k: dec(x) for k, x in got.items()}}
-    s2u = [0, Decimal(0), Decimal(0), set()]
-    for a in expanded:
+    s2u = [0, Decimal(0), Decimal(0), set(), []]
+    for a in core:
         for sig, t0, o, i in v.swaps(a):
+            if t0 < entry[a]:
+                continue
             if set(o) == {SOL_MINT} and set(i) == {USDC_MINT}:
-                s2u[0] += 1; s2u[1] += o[SOL_MINT]; s2u[2] += i[USDC_MINT]; s2u[3].add(a)
+                s2u[0] += 1; s2u[1] += o[SOL_MINT]; s2u[2] += i[USDC_MINT]; s2u[3].add(a); s2u[4].append(t0)
     facts["sol_to_usdc"] = {"tx": s2u[0], "sol": dec(s2u[1]), "usdc": dec(s2u[2]), "wallets": len(s2u[3]),
-                            "avg_price": dec((s2u[2] / s2u[1]).quantize(Decimal("0.01"))) if s2u[1] else None}
+                            "avg_price": dec((s2u[2] / s2u[1]).quantize(Decimal("0.01"))) if s2u[1] else None,
+                            "first": utc(min(s2u[4])) if s2u[4] else None, "last": utc(max(s2u[4])) if s2u[4] else None,
+                            "by_day_sol": {}}
+    by_day = defaultdict(Decimal)
+    for a in core:
+        for sig, t0, o, i in v.swaps(a):
+            if t0 >= entry[a] and set(o) == {SOL_MINT} and set(i) == {USDC_MINT}:
+                by_day[utc(t0)[:10]] += o[SOL_MINT]
+    facts["sol_to_usdc"]["by_day_sol"] = {k: dec(x) for k, x in sorted(by_day.items())}
 
     # F. Privacy Cash and named paths
-    pc = [t for a in expanded for t in v.rows_of(a) if t.frm == a and t.mint == SOL_MINT
+    pc = [t for a in core for t in v.rows_of(a) if t.frm == a and t.mint == SOL_MINT and after(a, t)
           and "Privacy Cash" in (v.label(t.to) or "")]
     pc_by = defaultdict(lambda: [0, Decimal(0)])
     for t in pc:
@@ -238,7 +304,7 @@ def main(trace_path, elliptic_path, out_path):
                              "by_wallet": sorted([[a, c, dec(s)] for a, (c, s) in pc_by.items()],
                                                  key=lambda x: -Decimal(x[2])),
                              "labels": sorted({v.label(t.to) for t in pc})}
-    pc_back = [t for a in expanded for t in v.rows_of(a) if t.to == a and t.mint == SOL_MINT
+    pc_back = [t for a in core for t in v.rows_of(a) if t.to == a and t.mint == SOL_MINT
                and "Privacy Cash" in (v.label(t.frm) or "")]
     facts["privacy_cash"]["back_to_traced"] = {"transfers": len(pc_back),
                                                "sol": dec(sum((amount(t) for t in pc_back), Decimal(0)))}
@@ -260,10 +326,14 @@ def main(trace_path, elliptic_path, out_path):
 
     # G. Elliptic blocklist overlap
     ell = {l.strip() for l in open(elliptic_path, encoding="utf-8") if l.strip()}
-    wallets = [a for a in expanded]
     facts["elliptic"] = {"solana_addresses_in_list": len(ell),
-                         "expanded_in_list": sum(1 for a in wallets if a in ell), "expanded": len(wallets),
-                         "expanded_not_in_list": [a for a in wallets if a not in ell],
+                         "expanded_in_list": sum(1 for a in expanded if a in ell), "expanded": len(expanded),
+                         "expanded_not_in_list": [a for a in expanded if a not in ell],
+                         "core_in_list": sum(1 for a in core if a in ell), "core": len(core),
+                         "no_entry_in_list": sum(1 for a in no_entry if a in ell), "no_entry": len(no_entry),
+                         "hubs_in_list": sum(1 for a in hubs if a in ell), "hubs": len(hubs),
+                         "wallets_in_list": sum(1 for a in wallets if a in ell), "wallets": len(wallets),
+                         "seed_in_list": all(s in ell for s in v.seeds),
                          "depth1_in_list": sum(1 for a, n in v.nodes.items() if n["depth"] == 1 and n.get("expanded") and a in ell),
                          "depth1": sum(1 for a, n in v.nodes.items() if n["depth"] == 1 and n.get("expanded"))}
     # H. labels
@@ -282,9 +352,21 @@ def main(trace_path, elliptic_path, out_path):
     facts["flags"] = {k: {"count": r["count"], "total": {ASSETS.get(m, m): dec(x) for m, x in r["total"].items()},
                           "examples": [[utc(h["time"]), h["from"], h["to"], ASSETS.get(h["mint"], h["mint"]),
                                         dec(h["amount"]), h["sig"], h["note"]] for h in sorted(r["hits"], key=lambda h: -h["amount"])[:5]],
-                          "wallets": len({h["from"] for h in r["hits"]})}
+                          # wallets: who acted (sender); for exposure, the wallets that received traced funds
+                          "wallets": len({h["to"] if k == "theft_exposure" else h["from"] for h in r["hits"]})}
                       for k, r in fl.items()}
     json.dump(facts, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # K. wallets of the trace (no services, no hubs): the list to screen deposits against
+    import csv
+    with open(os.path.join(os.path.dirname(os.path.abspath(out_path)), "wallets.csv"), "w", newline="",
+              encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["address", "depth", "first_traced_inflow_utc", "sol_share_from_traced_wallets",
+                    "helius_label", "in_elliptic_blocklist", "complete"])
+        for a in sorted(core, key=lambda x: (v.nodes[x]["depth"], entry[x])):
+            sh = v.source_share(a)
+            w.writerow([a, v.nodes[a]["depth"], utc(entry[a]), "" if sh is None else str(sh.quantize(Decimal("0.0001"))),
+                        (v.labels.get(a) or {}).get("name") or "", a in ell, bool(v.nodes[a].get("complete"))])
     print("facts saved:", out_path)
 
 

@@ -24,6 +24,7 @@ def row(sig, t, frm, to, mint, raw, decimals, ix=0):
 SOL = 10 ** 9
 USDC = 10 ** 6
 ROWS = [
+    row("s0", 500, "A", "OLD", SOL_MINT, 200 * SOL, 9),             # A's own activity before the theft
     row("s1", 1000, "VICTIM", "SEED", SOL_MINT, 1000 * SOL, 9),
     row("s2", 2000, "SEED", "A", SOL_MINT, 400 * SOL, 9),
     row("s3", 2100, "SEED", "B", SOL_MINT, 500 * SOL, 9),
@@ -88,6 +89,18 @@ class TraceTest(unittest.TestCase):
         f = flags.compute(self.tr)
         self.assertEqual(f["conversion"]["count"], 1)
         self.assertEqual(f["round_trip"]["count"], 1)
+
+    def test_entry_time(self):
+        self.assertEqual(self.tr.entry_time("SEED"), 1000)   # seed: its first row
+        self.assertEqual(self.tr.entry_time("A"), 2000)      # first inbound from a traced wallet
+        f = flags.compute(self.tr)
+        self.assertNotIn("s0", {h["sig"] for k in f for h in f[k]["hits"]})
+
+    def test_hub_is_end_point_for_flags(self):
+        self.tr.nodes["A"]["hub"] = True             # as if A had more than hub_senders senders
+        f = flags.compute(self.tr)
+        self.assertEqual(f["conversion"]["count"], 0)       # A's own swap is not counted
+        self.assertIn("A", {h["to"] for h in f["theft_exposure"]["hits"]})  # A still received traced funds
 
 
 if __name__ == "__main__":
