@@ -1,0 +1,9 @@
+cache/
+out/
+out_*/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+cases/*/cache/
+cases/*/run_*.log

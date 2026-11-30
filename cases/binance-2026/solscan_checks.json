@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-11-30",
+  "method": "Each transaction page opened on solscan.io in a browser; the fields below are copied from the page text.",
+  "checks": [
+    {"signature": "5YvwLFWubH1ob8JCNDLbPVioC3jtEZ8Maoz5WhNAs5cc8n9V2BjTWbixt6Ny5mddAKkN2SWJUR9y5kzede3ZTqk2",
+     "solscan": {"block": 463010532, "time_utc": "20:10:18 Oct 29, 2026", "result": "SUCCESS",
+                 "from": "5tzFkiKscXHK5ZXCGbXZxdw7gTjjD1mBwuoFbhUvuAi9", "from_label": "Binance 2",
+                 "to": "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU", "to_label": "Binance Hot Wallet Exploiter 1",
+                 "amount": "965,455.1", "asset": "SOL"}},
+    {"signature": "66E4StZmw1pg37uxdGNTTt8gZHQBh3r6nG7ba4TtTJp2ZLSa6HfDAGewFUNE856EYzUpWzkF37T7TpBMUCPk6wkx",
+     "solscan": {"block": 464044631, "time_utc": "09:39:08 Nov 01, 2026", "result": "SUCCESS",
+                 "from": "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU", "from_label": "Binance Hot Wallet Exploiter 1",
+                 "to": "Eze86Ngj2Ue4xKBbTHgXbhm22xnVF4aTxKrhUuVNDrrD", "to_label": "",
+                 "amount": "485,270", "asset": "SOL"}},
+    {"signature": "3o1w7YqKmL2SctAk6NQtv2Q6T1AqvZbKcWP7vo7tgKddnd3WnHdFQvpeUEaK6EdAcjyiwZCZHKGUVHpbqLErKPKa",
+     "solscan": {"block": 464926246, "time_utc": "14:06:05 Nov 03, 2026", "result": "SUCCESS",
+                 "from": "9xwuN97BtSFuSKGBe1AaB2vsmSXLXo7w25wQDnd3tWdg", "from_label": "",
+                 "to": "HVxuFQK7u3357o4XNiyqsuZ1bkxGFNFycWRm3Hk6VS7", "to_label": "",
+                 "amount": "4,205", "asset": "SOL"}}
+  ]
+}

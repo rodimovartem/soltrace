@@ -1,0 +1,5 @@
+# The tracer itself uses only the Python standard library (3.9+).
+# PDF reports:
+reportlab>=3.6
+# Reading PDFs back for checks (optional):
+PyMuPDF>=1.23
