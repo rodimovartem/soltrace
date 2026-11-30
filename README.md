@@ -1,4 +1,4 @@
-# solana-trace
+# soltrace
 
 Tracing of SOL, USDC and USDT transfers on Solana from open blockchain data, with a report written for compliance teams and investigators. The case in this repository: the Solana leg of the theft from Binance on 29 October 2026.
 

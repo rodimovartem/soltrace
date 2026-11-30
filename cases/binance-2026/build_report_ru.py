@@ -20,7 +20,7 @@ from soltrace import graph  # noqa: E402
 from soltrace.pdf import NumberedCanvas, P, link, register_fonts, styles, table  # noqa: E402
 
 AUTHOR = "Артём Родимов"          # line «Подготовил …» on page 1; empty string removes it
-PROJECT = "solana-trace"
+PROJECT = "soltrace"
 NB = " "
 SEED = "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU"
 EZE = "Eze86Ngj2Ue4xKBbTHgXbhm22xnVF4aTxKrhUuVNDrrD"
