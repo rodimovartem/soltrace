@@ -1,0 +1,1906 @@
+{
+ "meta": {
+  "args": {
+   "seeds": [
+    "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU"
+   ],
+   "depth": 3,
+   "min_sol": "100",
+   "min_usd": "10000",
+   "t_from": "2026-10-29T20:00",
+   "t_to": "2026-11-30T00:00",
+   "max_pages": 30,
+   "stop": [],
+   "cache": "cases/binance-2026/cache",
+   "out": "cases/binance-2026/out_d3",
+   "offline": false
+  },
+  "run_at_utc": "2026-11-30 11:02:31",
+  "api_calls": 153,
+  "credits_estimate": 1530
+ },
+ "theft": {
+  "count": 5,
+  "total_sol": "970521.9",
+  "first": "2026-10-29 20:10:18",
+  "last": "2026-10-29 20:33:29",
+  "rows": [
+   [
+    "2026-10-29 20:10:18",
+    "965455.1",
+    "5YvwLFWubH1ob8JCNDLbPVioC3jtEZ8Maoz5WhNAs5cc8n9V2BjTWbixt6Ny5mddAKkN2SWJUR9y5kzede3ZTqk2"
+   ],
+   [
+    "2026-10-29 20:10:19",
+    "1266.7",
+    "333sZJXN6DQPBAu9QZBw9cBrkA7KFLRVshPLcekDgag8X2dQVWRpcR9hHKfmxabtfkwFcXeD5ihmP6zqmxtMv3Rc"
+   ],
+   [
+    "2026-10-29 20:26:20",
+    "1266.7",
+    "aLaoSjVuU8kjz5UnYxLGviQCEnT5ByStWLuBF4ghpGp62uqAwFpYyLUG5gDuLxXKMY8VBEMk18SRB89178PfxhD"
+   ],
+   [
+    "2026-10-29 20:28:16",
+    "1266.7",
+    "3w5U9bXj8F61J3cNFwbccVzhscyqWP3NewgtxhmUmZFX9fhVDNosjBQtMi1pdpKRrdVtmGzXUDpzfEBbhQffNXap"
+   ],
+   [
+    "2026-10-29 20:33:29",
+    "1266.7",
+    "2z7xv3JU6BCGSFkCtaovquFxn9BhfyL7WK7hmxjj2FtokMxEk1yfnVHfzDmBDQiZ2VZjr4dgwTApRuD4dZ5WhkeC"
+   ]
+  ],
+  "victim_label": "Binance Hot Wallet 2"
+ },
+ "to_eze": [
+  [
+   "2026-11-01 09:38:28",
+   "7",
+   "631PmagKNao2aBzHRaRqWmZUQ4tTBTwd9ESxa91wLLwzLQUS7p1K4oEaKFANa1WfoHga2zmGGqteQkGYv2EYgwGV"
+  ],
+  [
+   "2026-11-01 09:39:08",
+   "4.8527E+5",
+   "66E4StZmw1pg37uxdGNTTt8gZHQBh3r6nG7ba4TtTJp2ZLSa6HfDAGewFUNE856EYzUpWzkF37T7TpBMUCPk6wkx"
+  ]
+ ],
+ "from_eze": [
+  [
+   "2026-11-03 17:46:44",
+   "43",
+   "3RTTmmwSXfF3BfDSFw1t2AgBVi7xppzUeSPT7NeGMjYF8f6aeZ73imVfZHTWQK3TXyHwh25yKpuZcZmnMBWhjAYN"
+  ],
+  [
+   "2026-11-03 17:48:30",
+   "2.4E+5",
+   "2Ck9Ub6GMTq74YNh7pZpbGhk9jReZpkQ5sUL2BxUeV4ouh7bPEEscQxW8nTuEgWHeTdkpxSk1Z4N77DiGnoGZdoV"
+  ],
+  [
+   "2026-11-04 05:45:00",
+   "245234.012698673",
+   "3VvKR7QFtBajNHT7gUXFWuuRPjd4bGx17tTQ6cXNwnYH8BCeVit8tTJWBFuVWLrXdySH2yEmYLXyg6MESq2U37vD"
+  ]
+ ],
+ "lookonchain_hour": {
+  "from": "2026-11-01 09:35:19",
+  "to": "2026-11-01 10:35:19",
+  "transfers": 4,
+  "sol": "486970.325217576",
+  "recipients": 2,
+  "first": "2026-11-01 09:38:28",
+  "last": "2026-11-01 10:26:33"
+ },
+ "nov3_reaches_137k_at": "2026-11-03 15:00:45",
+ "w_nov3_day": {
+  "from": "2026-11-03 00:00:00",
+  "to": "2026-11-04 00:00:00",
+  "transfers": 122,
+  "sol": "362628.669363292",
+  "recipients": 68,
+  "first": "2026-11-03 01:37:19",
+  "last": "2026-11-03 23:26:35"
+ },
+ "w_nov3_to_return": {
+  "from": "2026-11-03 00:00:00",
+  "to": "2026-11-03 17:46:44",
+  "transfers": 63,
+  "sol": "170186.188720495",
+  "recipients": 44,
+  "first": "2026-11-03 01:37:19",
+  "last": "2026-11-03 17:42:37"
+ },
+ "w_nov3_to_cut": {
+  "from": "2026-11-03 00:00:00",
+  "to": "2026-11-03 15:00:46",
+  "transfers": 49,
+  "sol": "137346.031725035",
+  "recipients": 33,
+  "first": "2026-11-03 01:37:19",
+  "last": "2026-11-03 15:00:45"
+ },
+ "w_cut_to_0907": {
+  "from": "2026-11-03 15:00:46",
+  "to": "2026-11-04 09:07:00",
+  "transfers": 203,
+  "sol": "720401.089106612",
+  "recipients": 77,
+  "first": "2026-11-03 15:30:15",
+  "last": "2026-11-04 09:02:48",
+  "new_within_24h": 76,
+  "recipients_with_first_activity": 77
+ },
+ "w_nov3_to_0907": {
+  "from": "2026-11-03 00:00:00",
+  "to": "2026-11-04 09:07:00",
+  "transfers": 252,
+  "sol": "857747.120831647",
+  "recipients": 108,
+  "first": "2026-11-03 01:37:19",
+  "last": "2026-11-04 09:02:48"
+ },
+ "w_nov4_to_0907": {
+  "from": "2026-11-04 00:00:00",
+  "to": "2026-11-04 09:07:00",
+  "transfers": 130,
+  "sol": "495118.451468355",
+  "recipients": 49,
+  "first": "2026-11-04 01:07:53",
+  "last": "2026-11-04 09:02:48"
+ },
+ "seed_last_big_out": [
+  "2026-11-04 15:42:23",
+  "1501.67",
+  "5KGzXZh6fXYGHfvd8phetkoN5bezhVP8ooz24gGAS9oadab1CGSsBZGdWmJwrZ5VdV1e3WnmesXSvfA9bRUTR8bP"
+ ],
+ "seed_empty": {
+  "at": "2026-11-04 10:52:45",
+  "balance": "0.210915127",
+  "inflows_after": [
+   [
+    "2026-11-04 14:59:09",
+    "1501.6",
+    "HiCy1a3vumzysmxBa5dpmCr27bw7v8BpXrbDaLnVjhwb",
+    "3tYxekrMoqPhZ5UEVZ4qiyv8R1KrY8h2JAbrD19xzmjhe7QvKMzEoDwBRF7CqqjQW6XxPSGjmD3sQXpQ4M5J15Zp"
+   ]
+  ]
+ },
+ "seed_balance_by_transfers": "0.217386851",
+ "seed_balance_before": {
+  "2026-11-01 09:00:00": "970554.293474146",
+  "2026-11-04 00:00:00": "290787.095122616",
+  "2026-11-04 12:00:00": "0.210915127",
+  "2026-11-05 00:00:00": "0.140915127",
+  "2026-11-30 00:00:00": "0.217386851"
+ },
+ "seed_sol_total_out": "1457343.201126352",
+ "seed_sol_total_in": "1457343.418513203",
+ "nodes": {
+  "total": 806,
+  "by_depth": {
+   "0": 1,
+   "1": 121,
+   "2": 397,
+   "3": 287
+  },
+  "expanded": 783,
+  "core_wallets": 760,
+  "no_entry": [
+   "2V9V7FfvoyzdhJCDKhBStWLAHaNX95B1vAKo3ZjYFDLe",
+   "A5QUsNTWBLYm134SESC59cvgdZV9nmkuukjgUVNab6E7",
+   "EysGauD9CE3MpUd2HxTVbjYKWfgjcNhKgqAMqXoCEPsP",
+   "9bNViSwteMtWgDfYeTxG4Lx65SbULqkZK7PMqniWCQp2",
+   "9EdQ8DKAeVWjL477a2h4EAr5SsHMhHDJMZe9UnDi7akZ",
+   "HqpnCdRMGoxGBXNSq4fUb5Xpr1QW7ZG5LubH2rsXEKQH",
+   "A3vsdd54ysXspNNXaGagEUwiQrmxW9wBkr7afsDADveQ",
+   "9VzzSo9b5j1UmPodFMHYjm35Tes4gvsCmkD7XF9c2K8E",
+   "AUMHrYNfiEbrqbZwSmCcs34bM7CbhN7jQnKtytqFRNWj",
+   "8LzbkwtqRs2DLrdHgJnmMKeYCskypmJ8cPzAmzb4pozs",
+   "9i7xs8YQGXDKhgYEGKqdaHYP1E87mWhDnLH2zoJLu4eF",
+   "BDh74eWWV5ivEyoV9pFyDoP5UWkLaqFnv3EPpPyB8jMa",
+   "6wyfnfPR4sdgn3Bfg8DbVNoczCAhkAVGpcxFuXSE7hVX",
+   "9NyEsNgrzEmXXsLbTxn15ZyfuqtdBdrb3PL1siDu6XSb",
+   "2wePkN2NvSNzjZBeuqJ1nhqCbvWdxw7vY1Trksi7NVAj"
+  ],
+  "core_by_depth": {
+   "1": 121,
+   "2": 378,
+   "3": 261
+  },
+  "incomplete": [
+   "6H7GCfCx8JMUACbmSYZjConeJGzViPHhMvvYak5SDDBe",
+   "UefNb6z6yvArqe4cJHTXCqStRsKmWhGxnZzuHbikP5Q",
+   "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+   "xxMCvuWYXLue1tNA4JAFvSabrbgYssqvjybTBkzHgxD",
+   "LionX7R69tL1EEcpRkJ9jRuwV7bi4jFoKmZZnxiVK6y",
+   "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+   "Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP",
+   "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+   "FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q"
+  ],
+  "incomplete_core": [
+   "UefNb6z6yvArqe4cJHTXCqStRsKmWhGxnZzuHbikP5Q",
+   "xxMCvuWYXLue1tNA4JAFvSabrbgYssqvjybTBkzHgxD",
+   "LionX7R69tL1EEcpRkJ9jRuwV7bi4jFoKmZZnxiVK6y"
+  ],
+  "hubs": [
+   "6H7GCfCx8JMUACbmSYZjConeJGzViPHhMvvYak5SDDBe",
+   "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+   "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+   "J1QUUqWHE39CHN6iep8EmrXS4EnMexULZHKxSiZa9ZLp",
+   "Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP",
+   "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+   "FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q"
+  ],
+  "hub_info": [
+   {
+    "address": "6H7GCfCx8JMUACbmSYZjConeJGzViPHhMvvYak5SDDBe",
+    "depth": 2,
+    "senders": 416,
+    "complete": false,
+    "first_activity": "2024-08-06 15:10:46",
+    "source_share": "0.428493751"
+   },
+   {
+    "address": "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+    "depth": 2,
+    "senders": 275,
+    "complete": false,
+    "first_activity": "2026-02-10 15:05:47",
+    "source_share": "0.890068559"
+   },
+   {
+    "address": "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+    "depth": 3,
+    "senders": 187,
+    "complete": false,
+    "first_activity": "2024-10-24 13:58:13",
+    "source_share": "0.254962844"
+   },
+   {
+    "address": "J1QUUqWHE39CHN6iep8EmrXS4EnMexULZHKxSiZa9ZLp",
+    "depth": 3,
+    "senders": 606,
+    "complete": true,
+    "first_activity": "2026-10-31 20:38:20",
+    "source_share": "0"
+   },
+   {
+    "address": "Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP",
+    "depth": 3,
+    "senders": 723,
+    "complete": false,
+    "first_activity": "2026-03-03 06:02:24",
+    "source_share": "0.181035316"
+   },
+   {
+    "address": "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+    "depth": 3,
+    "senders": 338,
+    "complete": false,
+    "first_activity": "2025-07-16 19:24:43",
+    "source_share": "0.555622356"
+   },
+   {
+    "address": "FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q",
+    "depth": 3,
+    "senders": 526,
+    "complete": false,
+    "first_activity": "2026-06-08 11:42:54",
+    "source_share": "0.345585564"
+   }
+  ],
+  "kinds": {
+   "flagged": 5,
+   "wallet": 778,
+   "service": 8,
+   "program": 13,
+   "bridge": 1,
+   "exchange": 1
+  }
+ },
+ "fresh_expanded": {
+  "count": 757,
+  "of": 760
+ },
+ "source_share": {
+  "wallets": 760,
+  "min": "2.67E-7",
+  "ge_99pct": 561
+ },
+ "exits_by_kind": {
+  "SOL": {
+   "wallet": [
+    4605,
+    "199480.553571724"
+   ],
+   "hub": [
+    325,
+    "210378.451916548"
+   ],
+   "program": [
+    664,
+    "390222.675191719"
+   ],
+   "service": [
+    3999,
+    "250429.451331032"
+   ],
+   "bridge": [
+    44,
+    "14313.131327835"
+   ],
+   "exchange": [
+    9,
+    "2160.000075"
+   ]
+  },
+  "USDC": {
+   "wallet": [
+    642,
+    "2688048.718824"
+   ],
+   "bridge": [
+    2,
+    "96.962286"
+   ],
+   "program": [
+    4,
+    "274053.987728"
+   ],
+   "service": [
+    3,
+    "408828.957687"
+   ],
+   "hub": [
+    3,
+    "130547.605234"
+   ]
+  },
+  "USDT": {
+   "program": [
+    766,
+    "854605.09008"
+   ],
+   "wallet": [
+    514,
+    "441.847316"
+   ],
+   "service": [
+    233,
+    "300276.558125"
+   ]
+  }
+ },
+ "exits_by_group": {
+  "wallet_beyond": {
+   "SOL": [
+    4605,
+    "199480.553571724"
+   ],
+   "USDC": [
+    642,
+    "2688048.718824"
+   ],
+   "USDT": [
+    514,
+    "441.847316"
+   ]
+  },
+  "hub": {
+   "SOL": [
+    325,
+    "210378.451916548"
+   ],
+   "USDC": [
+    3,
+    "130547.605234"
+   ]
+  },
+  "dex": {
+   "SOL": [
+    445,
+    "308580.336029716"
+   ],
+   "USDC": [
+    3,
+    "332020.697128"
+   ],
+   "USDT": [
+    642,
+    "516590.908142"
+   ]
+  },
+  "token_account": {
+   "SOL": [
+    46,
+    "4539.221944772"
+   ],
+   "USDT": [
+    157,
+    "632167.583605"
+   ],
+   "USDC": [
+    2,
+    "195000.7498"
+   ]
+  },
+  "other_service": {
+   "SOL": [
+    3618,
+    "6360.151368906"
+   ],
+   "USDT": [
+    142,
+    "354.87861"
+   ]
+  },
+  "mixer": {
+   "SOL": [
+    130,
+    "78593.881197099"
+   ],
+   "USDC": [
+    1,
+    "1403.908052"
+   ]
+  },
+  "lending": {
+   "SOL": [
+    264,
+    "106911.317103111"
+   ],
+   "USDT": [
+    58,
+    "5768.277848"
+   ]
+  },
+  "bridge": {
+   "USDC": [
+    2,
+    "96.962286"
+   ],
+   "SOL": [
+    44,
+    "14313.131327835"
+   ]
+  },
+  "exchange": {
+   "SOL": [
+    9,
+    "2160.000075"
+   ]
+  },
+  "market_maker": {
+   "SOL": [
+    133,
+    "126599.928879147"
+   ],
+   "USDC": [
+    1,
+    "154457.590435"
+   ]
+  },
+  "other_program": {
+   "SOL": [
+    27,
+    "9067.29"
+   ]
+  }
+ },
+ "sol_exits_in_swaps": {
+  "wallet_beyond": {
+   "transfers": 4605,
+   "sol": "199480.553571724",
+   "in_swaps": 7,
+   "sol_in_swaps": "0.030125573"
+  },
+  "hub": {
+   "transfers": 325,
+   "sol": "210378.451916548",
+   "in_swaps": 257,
+   "sol_in_swaps": "189228.593644585"
+  },
+  "dex": {
+   "transfers": 445,
+   "sol": "308580.336029716",
+   "in_swaps": 404,
+   "sol_in_swaps": "262032.435713749"
+  },
+  "token_account": {
+   "transfers": 46,
+   "sol": "4539.221944772",
+   "in_swaps": 37,
+   "sol_in_swaps": "4439.369924774"
+  },
+  "other_service": {
+   "transfers": 3618,
+   "sol": "6360.151368906",
+   "in_swaps": 1,
+   "sol_in_swaps": "16.743499283"
+  },
+  "mixer": {
+   "transfers": 130,
+   "sol": "78593.881197099",
+   "in_swaps": 0,
+   "sol_in_swaps": "0"
+  },
+  "lending": {
+   "transfers": 264,
+   "sol": "106911.317103111",
+   "in_swaps": 0,
+   "sol_in_swaps": "0"
+  },
+  "bridge": {
+   "transfers": 44,
+   "sol": "14313.131327835",
+   "in_swaps": 0,
+   "sol_in_swaps": "0"
+  },
+  "exchange": {
+   "transfers": 9,
+   "sol": "2160.000075",
+   "in_swaps": 0,
+   "sol_in_swaps": "0"
+  },
+  "market_maker": {
+   "transfers": 133,
+   "sol": "126599.928879147",
+   "in_swaps": 133,
+   "sol_in_swaps": "126599.928879147"
+  },
+  "other_program": {
+   "transfers": 27,
+   "sol": "9067.29",
+   "in_swaps": 0,
+   "sol_in_swaps": "0"
+  }
+ },
+ "group_labels": {
+  "wallet_beyond": [
+   "unlabelled wallet"
+  ],
+  "hub": [
+   "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+   "6H7GCfCx8JMUACbmSYZjConeJGzViPHhMvvYak5SDDBe",
+   "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+   "FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q",
+   "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+   "Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP"
+  ],
+  "dex": [
+   "Jupiter Aggregator Auth 1",
+   "Jupiter Aggregator Auth 10",
+   "Jupiter Aggregator Auth 11",
+   "Jupiter Aggregator Auth 13",
+   "Jupiter Aggregator Auth 15",
+   "Jupiter Aggregator Auth 16",
+   "Jupiter Aggregator Auth 2",
+   "Jupiter Aggregator Auth 3",
+   "Jupiter Aggregator Auth 4",
+   "Jupiter Aggregator Auth 6",
+   "Jupiter Aggregator Auth 7",
+   "Jupiter Aggregator Auth 9",
+   "Kamino SOL/BTC Market",
+   "Meteora Pool Authority",
+   "Meteora USDT Vault Auth",
+   "Meteora USDT-WSOL Market",
+   "Orca SOL-JupSOL Market",
+   "Orca SOL-USDC Market",
+   "Orca SOL-USDG Market",
+   "Orca SOL-USDT Market",
+   "Raydium (WSOL-USDC) Market",
+   "Raydium Authority",
+   "Raydium Vault Authority",
+   "SolFiV2 USDT-USDC Market",
+   "Tessera V Authority",
+   "account of Archer Market Maker Program",
+   "account of BisonFi Program",
+   "account of Byreal CLMM Program",
+   "account of GoonFi v2 Program",
+   "account of Kipseli Program",
+   "account of PancakeSwap Program",
+   "account of Raydium Concentrated Liquidity Program",
+   "account of Scorch Program"
+  ],
+  "token_account": [
+   "account of Token Program"
+  ],
+  "other_service": [
+   "Bitget Fees 1",
+   "Bitget Wallet",
+   "stabble Vault Authority"
+  ],
+  "mixer": [
+   "Privacy Cash SOL Pool",
+   "Privacy Cash SPL Pools"
+  ],
+  "lending": [
+   "Jupiter Lend Supply Vault Owner"
+  ],
+  "bridge": [
+   "ChainFlip Swap Endpoint Native Vault",
+   "LayerSwap",
+   "Relay"
+  ],
+  "exchange": [
+   "Changelly"
+  ],
+  "market_maker": [
+   "Wintermute Liquidity Bot"
+  ],
+  "other_program": [
+   "account of program mixpxD…"
+  ]
+ },
+ "wallet_beyond_split": {
+  "below_threshold": {
+   "SOL": [
+    4175,
+    "78069.283470908"
+   ],
+   "USDC": [
+    550,
+    "254940.262725"
+   ],
+   "USDT": [
+    514,
+    "441.847316"
+   ]
+  },
+  "beyond_depth": {
+   "SOL": [
+    430,
+    "121411.270100816"
+   ],
+   "USDC": [
+    92,
+    "2433108.456099"
+   ]
+  }
+ },
+ "exits_by_label": {
+  "SOL": [
+   [
+    "Raydium (WSOL-USDC) Market",
+    243,
+    "240228.740001"
+   ],
+   [
+    "unlabelled wallet",
+    4605,
+    "199480.553571724"
+   ],
+   [
+    "hub wallet FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+    222,
+    "172548.36544962"
+   ],
+   [
+    "Wintermute Liquidity Bot",
+    133,
+    "126599.928879147"
+   ],
+   [
+    "Jupiter Lend Supply Vault Owner",
+    264,
+    "106911.317103111"
+   ],
+   [
+    "Privacy Cash SOL Pool",
+    130,
+    "78593.881197099"
+   ],
+   [
+    "hub wallet 6H7GCfCx8JMUACbmSYZjConeJGzViPHhMvvYak5SDDBe",
+    57,
+    "18874.05"
+   ],
+   [
+    "Jupiter Aggregator Auth 7",
+    3,
+    "15644.476112365"
+   ],
+   [
+    "Relay",
+    41,
+    "14300.736327835"
+   ],
+   [
+    "Jupiter Aggregator Auth 6",
+    1,
+    "13359.926058874"
+   ],
+   [
+    "account of Kipseli Program",
+    25,
+    "12945.391570327"
+   ],
+   [
+    "account of program mixpxD…",
+    27,
+    "9067.29"
+   ],
+   [
+    "Tessera V Authority",
+    38,
+    "8543.519776768"
+   ],
+   [
+    "account of Scorch Program",
+    11,
+    "8067.715290087"
+   ],
+   [
+    "hub wallet CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+    8,
+    "7.6E+3"
+   ],
+   [
+    "Bitget Wallet",
+    1797,
+    "6172.582693312"
+   ],
+   [
+    "hub wallet FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q",
+    18,
+    "6122.164805343"
+   ],
+   [
+    "account of BisonFi Program",
+    21,
+    "4948.655131366"
+   ],
+   [
+    "account of Token Program",
+    46,
+    "4539.221944772"
+   ],
+   [
+    "account of GoonFi v2 Program",
+    21,
+    "3317.875955403"
+   ],
+   [
+    "hub wallet Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP",
+    9,
+    "2958.063389622"
+   ],
+   [
+    "hub wallet 4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+    11,
+    "2275.808271963"
+   ],
+   [
+    "Changelly",
+    9,
+    "2160.000075"
+   ],
+   [
+    "Jupiter Aggregator Auth 9",
+    7,
+    "620.68216"
+   ],
+   [
+    "Jupiter Aggregator Auth 10",
+    4,
+    "620.439996696"
+   ],
+   [
+    "Bitget Fees 1",
+    1821,
+    "187.568675594"
+   ],
+   [
+    "Orca SOL-USDC Market",
+    1,
+    "110.912595653"
+   ],
+   [
+    "account of Raydium Concentrated Liquidity Program",
+    3,
+    "73.4983"
+   ],
+   [
+    "Raydium Vault Authority",
+    17,
+    "50.564302093"
+   ],
+   [
+    "Jupiter Aggregator Auth 1",
+    2,
+    "2E+1"
+   ],
+   [
+    "ChainFlip Swap Endpoint Native Vault",
+    3,
+    "12.395"
+   ],
+   [
+    "Orca SOL-JupSOL Market",
+    1,
+    "11.16"
+   ],
+   [
+    "Jupiter Aggregator Auth 2",
+    1,
+    "1E+1"
+   ],
+   [
+    "Jupiter Aggregator Auth 16",
+    9,
+    "1.3101566"
+   ],
+   [
+    "Jupiter Aggregator Auth 4",
+    9,
+    "1.263969701"
+   ],
+   [
+    "Jupiter Aggregator Auth 15",
+    10,
+    "1.084256603"
+   ],
+   [
+    "Orca SOL-USDG Market",
+    1,
+    "0.8973"
+   ],
+   [
+    "Jupiter Aggregator Auth 11",
+    5,
+    "0.668980023"
+   ],
+   [
+    "Jupiter Aggregator Auth 3",
+    5,
+    "0.5956"
+   ],
+   [
+    "Meteora Pool Authority",
+    1,
+    "0.53838"
+   ]
+  ],
+  "USDC": [
+   [
+    "unlabelled wallet",
+    642,
+    "2688048.718824"
+   ],
+   [
+    "Tessera V Authority",
+    1,
+    "252967.4592"
+   ],
+   [
+    "account of Token Program",
+    2,
+    "195000.7498"
+   ],
+   [
+    "Wintermute Liquidity Bot",
+    1,
+    "154457.590435"
+   ],
+   [
+    "account of Kipseli Program",
+    1,
+    "79052.331"
+   ],
+   [
+    "hub wallet Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP",
+    2,
+    "74455.252039"
+   ],
+   [
+    "hub wallet FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q",
+    1,
+    "56092.353195"
+   ],
+   [
+    "Privacy Cash SPL Pools",
+    1,
+    "1403.908052"
+   ],
+   [
+    "LayerSwap",
+    2,
+    "96.962286"
+   ],
+   [
+    "account of BisonFi Program",
+    1,
+    "0.906928"
+   ]
+  ],
+  "USDT": [
+   [
+    "account of Token Program",
+    157,
+    "632167.583605"
+   ],
+   [
+    "Kamino SOL/BTC Market",
+    10,
+    "242382.273631"
+   ],
+   [
+    "account of Scorch Program",
+    20,
+    "195278.694904"
+   ],
+   [
+    "SolFiV2 USDT-USDC Market",
+    1,
+    "57452.180719"
+   ],
+   [
+    "account of Byreal CLMM Program",
+    22,
+    "8528.562847"
+   ],
+   [
+    "Jupiter Lend Supply Vault Owner",
+    58,
+    "5768.277848"
+   ],
+   [
+    "account of Archer Market Maker Program",
+    15,
+    "5.72E+3"
+   ],
+   [
+    "account of BisonFi Program",
+    108,
+    "3485.049163"
+   ],
+   [
+    "account of Raydium Concentrated Liquidity Program",
+    192,
+    "2581.606372"
+   ],
+   [
+    "account of PancakeSwap Program",
+    140,
+    "709.849386"
+   ],
+   [
+    "unlabelled wallet",
+    514,
+    "441.847316"
+   ],
+   [
+    "Orca SOL-USDT Market",
+    27,
+    "363.727007"
+   ],
+   [
+    "stabble Vault Authority",
+    142,
+    "354.87861"
+   ],
+   [
+    "Raydium Authority",
+    16,
+    "69.855863"
+   ],
+   [
+    "Raydium Vault Authority",
+    35,
+    "16.202737"
+   ],
+   [
+    "Meteora USDT Vault Auth",
+    19,
+    "1.417603"
+   ],
+   [
+    "Meteora Pool Authority",
+    29,
+    "1.166565"
+   ],
+   [
+    "Meteora USDT-WSOL Market",
+    8,
+    "0.321345"
+   ]
+  ]
+ },
+ "swaps": {
+  "count": 675,
+  "sold": {
+   "SOL": "582300.223652508",
+   "USDT": "598.810176",
+   "USDC": "812026.712121"
+  },
+  "received": {
+   "USDC": "54006523.237208",
+   "USDT": "598.810176",
+   "SOL": "8620.913976689"
+  }
+ },
+ "sol_to_usdc": {
+  "tx": 666,
+  "sol": "582293.56888785",
+  "usdc": "54005926.902992",
+  "wallets": 226,
+  "avg_price": "92.75",
+  "first": "2026-11-02 17:37:03",
+  "last": "2026-11-04 16:17:01",
+  "by_day_sol": {
+   "2026-11-02": "399.99",
+   "2026-11-03": "147063.151758502",
+   "2026-11-04": "434830.427129348"
+  }
+ },
+ "privacy_cash": {
+  "transfers": 130,
+  "sol": "78593.881197099",
+  "wallets": 45,
+  "first": "2026-11-03 10:19:31",
+  "last": "2026-11-04 09:40:10",
+  "by_wallet": [
+   [
+    "HVxuFQK7u3357o4XNiyqsuZ1bkxGFNFycWRm3Hk6VS7",
+    5,
+    "8566.9544352"
+   ],
+   [
+    "3iiKvtLvG75yUuiDZmvBWSxrLM4iQ1fSVCGfnDMKY4Zu",
+    15,
+    "6044.990443"
+   ],
+   [
+    "HSze3VTh7Nxx4esby7FLXxE4WdtQpQrrjRBcvdWDZCYG",
+    16,
+    "5394.1421936"
+   ],
+   [
+    "4B6RLGtHTzYbQLDFdrk3wu4tq5XPRBK8FkXy4AhKmAVo",
+    4,
+    "4397.8439148"
+   ],
+   [
+    "4PAw7Av2dhW8cgxMhAa8MXMWcFc2NbGQP6LKeXAPcqwv",
+    3,
+    "3029.8581654"
+   ],
+   [
+    "HrKsBkygbXLa5hjURrNxHL9AhWbYhn99759sZYUjF4FU",
+    6,
+    "2998.0861132"
+   ],
+   [
+    "9j27xmvMAu9t3zkhMaMemWw3aNh4tcSDh1VrNNTvtdRe",
+    4,
+    "2888.9239488"
+   ],
+   [
+    "7hDn51ndWXvi8eTZE8mhvyWpTnitrwCNKZ1mbAmDSwdV",
+    3,
+    "2.6E+3"
+   ],
+   [
+    "9A6jYzSsT22E6rgam425nKNLPHrdqD5g33ihwkXnBxYU",
+    2,
+    "2398.9064769"
+   ],
+   [
+    "64LD21XWH7jBnCZn5woFwa7vuu2ytBYHygp8g792bVgH",
+    3,
+    "2392.905379"
+   ],
+   [
+    "GgSnhUAKFr8xbmVaJxmfo8CuhgNaLYxhe8a4xD5DWDKh",
+    1,
+    "2382.7735593"
+   ],
+   [
+    "2zNhroHiocLY5JCB7gXJAYWFeYY8grFkzcACbTmM4SMX",
+    2,
+    "2200.1607577"
+   ],
+   [
+    "7EnJZUHzMu5NSmBJy8aDTGFJLnEHo7HFmoK4g9ECrzDj",
+    2,
+    "2199.990543"
+   ],
+   [
+    "GoNizd3ZcDY1UUmWgQsgCionNVF8dbKfDwv4PiPAPZiF",
+    2,
+    "1999.990544"
+   ],
+   [
+    "FVq1YiKSqzNPLxrKfcj2QtrwvLHZEZhHqWG7pWuhSKpp",
+    3,
+    "1999.9889971"
+   ],
+   [
+    "FgKQSnQjEMzNwxuHsbVutqbX5NWHJasEqnCzx7bwFhnJ",
+    3,
+    "1999.9889871"
+   ],
+   [
+    "63ivunmfyPHggCBda7hqoa3vyMXK5bqygi9p8ZJXKeV5",
+    3,
+    "1999.9889871"
+   ],
+   [
+    "HJU3oU7Qe86eX8Doz5U5XhbiUWBar1Qp7VXES6hErjBf",
+    3,
+    "1989.9890839"
+   ],
+   [
+    "7iWzJHe2niW1tYkyh3gtsudFpCNoUHe4PAFopdiK897d",
+    2,
+    "1799.990444"
+   ],
+   [
+    "Bnj7FS4CSBbmiomVQZiUqAt9JfYuaMLeNPc5KiLF6PYV",
+    3,
+    "1799.9888971"
+   ],
+   [
+    "9vRAFvY8Q8CW269mBb5SXy4RePBdUAdArR7gEMBwdeoQ",
+    2,
+    "1688.1979218"
+   ],
+   [
+    "Cy8U415vmDTGUPDM1WbSoQ6kErQ6A142LobBQLhuD6L2",
+    3,
+    "1604.9178731"
+   ],
+   [
+    "9EbFJwJ2E6MfjRnQEdDSGMkxyzpYgubEGwescQm3n6xz",
+    2,
+    "1599.990444"
+   ],
+   [
+    "EksuqFNFDqixAEUYLXDo3sRtopiE6SEdkrUfiUer6fUs",
+    2,
+    "1599.990443"
+   ],
+   [
+    "EyZBGT7PYr9gb83sMomEXz71Nmjt1rEesiQ5hh6wkGHH",
+    2,
+    "1533.312003699"
+   ],
+   [
+    "2EoPk7EKy93et8392nQo9io2ptK1WXGPPzZrfXi7BxZi",
+    1,
+    "1199.992"
+   ],
+   [
+    "EHH5fR2wcjpyz4DeNytVgLXZ9tFfhqWBJ9iBLWEWgteN",
+    2,
+    "999.990444"
+   ],
+   [
+    "5FJUutXZfz5yAryZBK2bSzMMkP7cn1exbY95yh9M6SJi",
+    2,
+    "999.990443"
+   ],
+   [
+    "HjRHCrc5xM2eiMacvCB2mPBSeUE8bkpC2ybjzMw6Mo6j",
+    2,
+    "881.9567946"
+   ],
+   [
+    "7ypG4UNf3GPdT3KY6jRHsn72ZtvefASsXhLiKvzgWy1w",
+    1,
+    "791.0392055"
+   ],
+   [
+    "AH8TVnuutYMNHPgtwSYbBAi69hZGqLhqRSEZ1t3B7dty",
+    2,
+    "599.990443"
+   ],
+   [
+    "Bez534pjru1a43nvFbrqVXgDp6Fmr66pN3fXNUNnH9rX",
+    3,
+    "599.9888871"
+   ],
+   [
+    "48odToAneRFTU7CHPcCY9Gcp4FPJQkShFnKwBsRrTLQu",
+    1,
+    "435.6642901"
+   ],
+   [
+    "6TVxqjDobCkeSraaUK9ovFaYQKfo2QQCjSirAfjU2nUB",
+    1,
+    "419.114134"
+   ],
+   [
+    "3RwoTWyeUa56sWJkMzjNiBZgcWMz97y4KrRh6yxKvSWJ",
+    1,
+    "404.392"
+   ],
+   [
+    "7FRydbHdte742rF4S66TTQFU8WsYRooa9C5JUYusHgbo",
+    2,
+    "276"
+   ],
+   [
+    "CybwB84N4UW32gqEdpUFUATuVRhMymhUiF1sFy8ESGY9",
+    2,
+    "272"
+   ],
+   [
+    "4gSJXfB8e23MRACu8knfmKB7FV7JYq1sfyVMkkafL1HL",
+    2,
+    "268"
+   ],
+   [
+    "4dPveYx7VJW3pAX7m7ftJY9pjxBp5cjfYTtPjjq89XUU",
+    2,
+    "264"
+   ],
+   [
+    "2ST46yHbTJzVE6ie2mvcC1cakSk8hoKVejhDwt5tG9po",
+    2,
+    "2.6E+2"
+   ],
+   [
+    "77st56xEnQLr96VQCoeJFVxuDLJME9sXoX3L4VS4KrFM",
+    2,
+    "241.9"
+   ],
+   [
+    "2gEKwi4JuKWEk71rj9xvL142qmXfFLe9xCVFdTghqTzU",
+    3,
+    "239"
+   ],
+   [
+    "3SiqnTyu7aoHqVDs2cEPdtHERtb5wCYcUNyHTEr3uZkY",
+    1,
+    "199.992"
+   ],
+   [
+    "Cqf6X1ucU8TtQSMn145N3is45siNbw96Ry5yMbN83b74",
+    1,
+    "119"
+   ],
+   [
+    "C5fx48YJbeTAeoLedTt7JaUZdH67CswSKf8ktFzoJqBa",
+    1,
+    "1E+1"
+   ]
+  ],
+  "labels": [
+   "Privacy Cash SOL Pool"
+  ],
+  "back_to_traced": {
+   "transfers": 0,
+   "sol": "0"
+  },
+  "by_day": {
+   "2026-11-03": "16765.7750529",
+   "2026-11-04": "61828.106144199"
+  }
+ },
+ "hvx": {
+  "depth": 2,
+  "parents": [
+   "9xwuN97BtSFuSKGBe1AaB2vsmSXLXo7w25wQDnd3tWdg",
+   "9X2zbpo84oQtUYTS43y9eca4US5ktUnPjJt2woBEi21s"
+  ],
+  "in": [
+   [
+    "2026-11-03 12:08:58",
+    "2E+2",
+    "9xwuN97BtSFuSKGBe1AaB2vsmSXLXo7w25wQDnd3tWdg",
+    "3Tqk6NXUQQwbGFbCLGAgPJUaaAapVUoa2WK1VCdFpLUTRSMfTHNyeQUceKWfMRxYAwctYxQu9GCGvtxyVSZmG8Mq"
+   ],
+   [
+    "2026-11-03 13:44:23",
+    "641",
+    "9xwuN97BtSFuSKGBe1AaB2vsmSXLXo7w25wQDnd3tWdg",
+    "3DXf8j8R18Nb2m2r7LMFDokPrwDcRLTC3h5APvU6eSsgjq2SC9d4WCagicqZ11gG34iTBq8k4D3XTUFmUjtpbivY"
+   ],
+   [
+    "2026-11-03 14:06:05",
+    "4205",
+    "9xwuN97BtSFuSKGBe1AaB2vsmSXLXo7w25wQDnd3tWdg",
+    "3o1w7YqKmL2SctAk6NQtv2Q6T1AqvZbKcWP7vo7tgKddnd3WnHdFQvpeUEaK6EdAcjyiwZCZHKGUVHpbqLErKPKa"
+   ],
+   [
+    "2026-11-03 17:02:28",
+    "3520.968560915",
+    "9X2zbpo84oQtUYTS43y9eca4US5ktUnPjJt2woBEi21s",
+    "5LxEmF8ahD1ZKrcuZ3dCK6t8ebKtex47Nx8enW2RHqTZYtiAmzRyMFrvRdQkDAqctPrXpDjkWigUZNCxyTNkYGDB"
+   ]
+  ],
+  "out": [
+   [
+    "2026-11-03 12:12:59",
+    "1",
+    "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+    "Privacy Cash SOL Pool",
+    "4pb6QHwwRaxeCGZbqJsS9H3zspJ8W9nsCn8eZgqkTP8A4eudfRp1DN15epnUFowPJy2s66EkUtH4KmCAcYzQ5piv"
+   ],
+   [
+    "2026-11-03 12:17:52",
+    "198.990444",
+    "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+    "Privacy Cash SOL Pool",
+    "439nnnAwrFTaQSmMa5Arq1hzbpedeWy5c47YTnj5MavnTAM5Rc2RRck69cV6dDkDuYzwhwgAVYC3nDubHMzi42dG"
+   ],
+   [
+    "2026-11-03 13:44:46",
+    "640.9984431",
+    "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+    "Privacy Cash SOL Pool",
+    "bJUuGKkG7UrTF4xyoxVvGFW2bszZz1oKSWmEeS9ziRexofhVcNwb2rqQEU55JEbXZQuNoXjbofdCpzBSrbDRJU7"
+   ],
+   [
+    "2026-11-03 14:06:41",
+    "4204.9984431",
+    "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+    "Privacy Cash SOL Pool",
+    "JdCTxq8teQzNeTXZmn2TifNK44BqSMr7XRaiUns3SN9cZBPoxNmfweJ3XWJSFuKuFoegc4dDeRwaHvRSQKTBLMW"
+   ],
+   [
+    "2026-11-03 17:02:43",
+    "3520.967105",
+    "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+    "Privacy Cash SOL Pool",
+    "3qLS1KNgW5f4fmQK5uSf9vNBNrnJ6BY7zsAYmRGFdj31FzvF84VMBraq8pVGXkq4GQLCVXDi7RacmyebE1BUuGFq"
+   ]
+  ]
+ },
+ "relay_signer": {
+  "in_trace": true,
+  "depth": 2,
+  "parents": [
+   "7SDuVQ2SkaHBURbxzyXAr8coNcLV2ZuSLkteoRYfQ2fK"
+  ],
+  "in": [
+   [
+    "2026-11-01 10:12:40",
+    "3E+2",
+    "7SDuVQ2SkaHBURbxzyXAr8coNcLV2ZuSLkteoRYfQ2fK",
+    "3EFWTZQPGFZyfdbEXfqTyDFF6yz8gUG2P139TyjWCtE4ebpQBGmy5RbpsrVHHoYRxokW8ipX2avCwbPnUThBoMib"
+   ]
+  ],
+  "out": [
+   [
+    "2026-11-01 10:12:58",
+    "299.95",
+    "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+    "Relay",
+    "5q8uUzAABkqK7LGE7zhVornu8Y23Qb6XJXu4BGuN7VU2RdkudPSu4VkPFAaRjS5jbT2mbQ6j33d2P2w2d1ssNhpQ"
+   ]
+  ]
+ },
+ "elliptic": {
+  "solana_addresses_in_list": 6491,
+  "expanded_in_list": 750,
+  "expanded": 783,
+  "expanded_not_in_list": [
+   "6H7GCfCx8JMUACbmSYZjConeJGzViPHhMvvYak5SDDBe",
+   "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+   "UefNb6z6yvArqe4cJHTXCqStRsKmWhGxnZzuHbikP5Q",
+   "FkaLnX17cXZGyeu3kZGdHCNdFMJJzBrPPYVvd18B3MZp",
+   "2V9V7FfvoyzdhJCDKhBStWLAHaNX95B1vAKo3ZjYFDLe",
+   "A5QUsNTWBLYm134SESC59cvgdZV9nmkuukjgUVNab6E7",
+   "EysGauD9CE3MpUd2HxTVbjYKWfgjcNhKgqAMqXoCEPsP",
+   "9bNViSwteMtWgDfYeTxG4Lx65SbULqkZK7PMqniWCQp2",
+   "9EdQ8DKAeVWjL477a2h4EAr5SsHMhHDJMZe9UnDi7akZ",
+   "HqpnCdRMGoxGBXNSq4fUb5Xpr1QW7ZG5LubH2rsXEKQH",
+   "A3vsdd54ysXspNNXaGagEUwiQrmxW9wBkr7afsDADveQ",
+   "xxMCvuWYXLue1tNA4JAFvSabrbgYssqvjybTBkzHgxD",
+   "6BEo9gzcgzb4MwmsNhmkTRrMYYBqKmUbCnTHTEahPWUY",
+   "4RZ56zDsNC1LgkyxHqd86cChdaepTYcWvLaTTB55afLU",
+   "EGGywrzUP3hvr6BfwBf7MV5aohx6jpxpe9j1ZKSjhM45",
+   "Dn8STQvPZyFv62eiL62dfL7TBjmp8voM5JuWeoRRMwFy",
+   "4uTTvcq6UbcE7RHjDxJtDyFhNw3SbjKGdaknekNhhwaH",
+   "5WodHqqyNiCFDb6n6Qhkj4eAtJ1meA3aRsUE6it3Edk6",
+   "GWME2ppyPj8qYV2jMr9WJjnD22GJ7i2jCjLLX7CVirJP",
+   "3EsHABd39WowmGTVEWMFzLvKmywGXs6pY76WvsyeEMou",
+   "FGcMYTNb2rDhCJM7pBWzRGMFeaA8KK3tf537vsRP71t5",
+   "5deARyMPU51n9AoGjAf8VweVqmMirdxuNTVynLSaNKaH",
+   "A9YxBZi7mFuhm8zgFzi5H36h5Sat4zSBBf9f7V3FkBaz",
+   "LionX7R69tL1EEcpRkJ9jRuwV7bi4jFoKmZZnxiVK6y",
+   "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+   "AUMHrYNfiEbrqbZwSmCcs34bM7CbhN7jQnKtytqFRNWj",
+   "8LzbkwtqRs2DLrdHgJnmMKeYCskypmJ8cPzAmzb4pozs",
+   "J1QUUqWHE39CHN6iep8EmrXS4EnMexULZHKxSiZa9ZLp",
+   "Grr9WnZdcetQywtFXog81UhqmnJyvFhb4AT3ipw44mZP",
+   "CreQJ2t94QK5dsxUZGXfPJ8Nx7wA9LHr5chxjSMkbNft",
+   "FB67XYifr8Tk19xRBFFQAH54NyXp2fPPqyYMcob8TM7q",
+   "9NyEsNgrzEmXXsLbTxn15ZyfuqtdBdrb3PL1siDu6XSb",
+   "2wePkN2NvSNzjZBeuqJ1nhqCbvWdxw7vY1Trksi7NVAj"
+  ],
+  "core_in_list": 746,
+  "core": 761,
+  "no_entry_in_list": 4,
+  "no_entry": 15,
+  "hubs_in_list": 0,
+  "hubs": 7,
+  "wallets_in_list": 745,
+  "wallets": 760,
+  "seed_in_list": true,
+  "depth1_in_list": 121,
+  "depth1": 121
+ },
+ "helius_labels_in_trace": {
+  "Exploiter, Hackers & Scams": 5,
+  "None": 788,
+  "DeFi": 5,
+  "Proprietary AMM": 2,
+  "Authority": 1,
+  "Market": 2,
+  "Cross-chain Bridge": 1,
+  "Centralized Exchange": 1,
+  "Trading Firm": 1
+ },
+ "exploiter_labelled_expanded": 5,
+ "lookalike_dust": {
+  "transfers": 5,
+  "senders": 4,
+  "examples": [
+   [
+    "2026-11-02 10:02:34",
+    "0.00001",
+    "Fz1iUUtKMSwWQyc88F6W6oxyqHxvMKbc4B2TAZWbq8WE",
+    "56YMD31zzfn1fjVyyFxJ6x2i5RogdGMENJX5pHr9QtqFHYzR9VyNjzAfVxfpvXRMQUrcsBZTuuingzzLDvvbZTXG"
+   ],
+   [
+    "2026-11-02 11:16:53",
+    "0.00001",
+    "DdwZc6G9egrfPnz5RaxtSQqDMHRb3xpqCsjogoRSxMXK",
+    "2UUna2gGeT2zLDqNBH7F2dNjWYapUkgbdyiKtFfDNT2oqzn14fS55nP6CF2xYsjGKUhQComjZwaDcTm3Ae98SdXM"
+   ],
+   [
+    "2026-11-02 15:25:36",
+    "0.00001",
+    "DdwZc6G9egrfPnz5RaxtSQqDMHRb3xpqCsjogoRSxMXK",
+    "846RGwZgH2CaEY9DnqyuTcFCoqGVao5v4R2hLMRk915fUdpijCejpFP94PkwigRDtfr4neo4phxktuyEr8jmGQQ"
+   ]
+  ]
+ },
+ "flags": {
+  "theft_exposure": {
+   "count": 766,
+   "total": {
+    "SOL": "1195135.654859361",
+    "USDC": "3516851.619386"
+   },
+   "examples": [
+    [
+     "2026-11-02 05:29:45",
+     "86incTwCCSzRdc1idREAR5eZNeEJ9a4iSyeik8oxtMQF",
+     "CJHAbV1sNxNzgeT1uDK4tugJCcLrNBwWHVd3t3UrG2i",
+     "USDC",
+     "573381.391081",
+     "5XexDTpRHfG5AKCPVZ1ypX7febV8fEhj1jPzVjCwCCgSUZnhCjKQAmgMfZgF8eVmT1zzTWPDr6se9mifsG5jED7P",
+     "first inbound from a traced address"
+    ],
+    [
+     "2026-11-02 05:31:26",
+     "CJHAbV1sNxNzgeT1uDK4tugJCcLrNBwWHVd3t3UrG2i",
+     "BSU4i9wgqoQDKFkVdaSuU5EXBK9LXhY74y5e2Pi9LhjX",
+     "USDC",
+     "573381.391081",
+     "5zFZqGv6MGiWUf19Ck1zrxecU9muXhE1uVSZtWfjeZLYJGn8hS1XDA9yM3kEUvChXULWCL9R9QjEXRmeA33Tn8KE",
+     "first inbound from a traced address"
+    ],
+    [
+     "2026-11-02 06:19:14",
+     "4gPwKg1cZFqX3GvSbBChaPAcahoAVZiEqMoZZQTonkEY",
+     "HWjsoTK83YnaeU43oePouBAkxa78zQWJFsz18LDfFJ8u",
+     "USDC",
+     "527015.546363",
+     "2XA95Uk33WdaL2x6cSAC6ryAkTcEPhaCmmcrS6LdMs3JBc6XvCS9SYp2vrxKki7N9hoTbGvJapKBh17Te9YxhXrX",
+     "first inbound from a traced address"
+    ],
+    [
+     "2026-11-02 06:36:50",
+     "HWjsoTK83YnaeU43oePouBAkxa78zQWJFsz18LDfFJ8u",
+     "6aCri69xFjEkCAKpMCzPeyXcH25aXDtE8v3KCVqKuMSf",
+     "USDC",
+     "522621.679747",
+     "5uspZjXYAWDYnVBmgaT45t5LX75LbMYdnx5wLR9LXvK3i1uoNTNXH7RsphWGuALc6HUXSDCePTpbmqASsH21jUmE",
+     "first inbound from a traced address"
+    ],
+    [
+     "2026-11-02 07:15:26",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "4RZ56zDsNC1LgkyxHqd86cChdaepTYcWvLaTTB55afLU",
+     "USDC",
+     "2.6848E+5",
+     "4p3KeFh2cpdPL7ZJJXYZwp9tKBqj938AtxHPTtECQPUtA7dQKSK4H1RQbash9oSNLbzQJDdQ1DveNsHHpk9yvE6B",
+     "first inbound from a traced address"
+    ]
+   ],
+   "wallets": 766
+  },
+  "burst_to_new": {
+   "count": 597,
+   "total": {
+    "SOL": "1294284.749886987",
+    "USDC": "1308447"
+   },
+   "examples": [
+    [
+     "2026-11-01 09:39:08",
+     "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU",
+     "Eze86Ngj2Ue4xKBbTHgXbhm22xnVF4aTxKrhUuVNDrrD",
+     "SOL",
+     "4.8527E+5",
+     "66E4StZmw1pg37uxdGNTTt8gZHQBh3r6nG7ba4TtTJp2ZLSa6HfDAGewFUNE856EYzUpWzkF37T7TpBMUCPk6wkx",
+     "20 such transfers from AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU within 24 h"
+    ],
+    [
+     "2026-11-02 07:15:26",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "4RZ56zDsNC1LgkyxHqd86cChdaepTYcWvLaTTB55afLU",
+     "USDC",
+     "2.6848E+5",
+     "4p3KeFh2cpdPL7ZJJXYZwp9tKBqj938AtxHPTtECQPUtA7dQKSK4H1RQbash9oSNLbzQJDdQ1DveNsHHpk9yvE6B",
+     "11 such transfers from Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 within 24 h"
+    ],
+    [
+     "2026-11-02 07:15:26",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "EGGywrzUP3hvr6BfwBf7MV5aohx6jpxpe9j1ZKSjhM45",
+     "USDC",
+     "226487",
+     "5mufncCwJcZPt8Mu1S3xrhCbPjQaJLFBMRRNJAYsYDfvWEFLUN6hHxCQvcb1FkSYECLLZ4wFBhKVQ1wJkoroctuP",
+     "11 such transfers from Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 within 24 h"
+    ],
+    [
+     "2026-11-02 07:15:28",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "3EsHABd39WowmGTVEWMFzLvKmywGXs6pY76WvsyeEMou",
+     "USDC",
+     "194392",
+     "5tRHXgQBTnecuWBuNao7EEDdFbTcmMMrMtjQ8uhw3VitLewry32b42jdES2dTGhegScD3qv97j7UtoHoqiWAtA9C",
+     "11 such transfers from Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 within 24 h"
+    ],
+    [
+     "2026-11-02 07:15:28",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "FGcMYTNb2rDhCJM7pBWzRGMFeaA8KK3tf537vsRP71t5",
+     "USDC",
+     "135573",
+     "5Cw1DgNzw76PirYuhTkQMbj4yEK4aHKnZG4kAedx4WtNRZtocJ9b4BFeanWiD7kwBCKNtkGT61SBa94DMivzsJuY",
+     "11 such transfers from Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 within 24 h"
+    ]
+   ],
+   "wallets": 59
+  },
+  "multiple_accounts": {
+   "count": 897,
+   "total": {
+    "SOL": "2210824.179215837",
+    "USDC": "1308447"
+   },
+   "examples": [
+    [
+     "2026-11-01 09:39:08",
+     "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU",
+     "Eze86Ngj2Ue4xKBbTHgXbhm22xnVF4aTxKrhUuVNDrrD",
+     "SOL",
+     "4.8527E+5",
+     "66E4StZmw1pg37uxdGNTTt8gZHQBh3r6nG7ba4TtTJp2ZLSa6HfDAGewFUNE856EYzUpWzkF37T7TpBMUCPk6wkx",
+     "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU funded 121 traced wallets"
+    ],
+    [
+     "2026-11-02 07:15:26",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "4RZ56zDsNC1LgkyxHqd86cChdaepTYcWvLaTTB55afLU",
+     "USDC",
+     "2.6848E+5",
+     "4p3KeFh2cpdPL7ZJJXYZwp9tKBqj938AtxHPTtECQPUtA7dQKSK4H1RQbash9oSNLbzQJDdQ1DveNsHHpk9yvE6B",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 funded 11 traced wallets"
+    ],
+    [
+     "2026-11-02 07:15:26",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "EGGywrzUP3hvr6BfwBf7MV5aohx6jpxpe9j1ZKSjhM45",
+     "USDC",
+     "226487",
+     "5mufncCwJcZPt8Mu1S3xrhCbPjQaJLFBMRRNJAYsYDfvWEFLUN6hHxCQvcb1FkSYECLLZ4wFBhKVQ1wJkoroctuP",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 funded 11 traced wallets"
+    ],
+    [
+     "2026-11-02 07:15:28",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "3EsHABd39WowmGTVEWMFzLvKmywGXs6pY76WvsyeEMou",
+     "USDC",
+     "194392",
+     "5tRHXgQBTnecuWBuNao7EEDdFbTcmMMrMtjQ8uhw3VitLewry32b42jdES2dTGhegScD3qv97j7UtoHoqiWAtA9C",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 funded 11 traced wallets"
+    ],
+    [
+     "2026-11-02 07:15:28",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "FGcMYTNb2rDhCJM7pBWzRGMFeaA8KK3tf537vsRP71t5",
+     "USDC",
+     "135573",
+     "5Cw1DgNzw76PirYuhTkQMbj4yEK4aHKnZG4kAedx4WtNRZtocJ9b4BFeanWiD7kwBCKNtkGT61SBa94DMivzsJuY",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7 funded 11 traced wallets"
+    ]
+   ],
+   "wallets": 41
+  },
+  "conversion": {
+   "count": 675,
+   "total": {
+    "SOL": "582300.223652508",
+    "USDT": "598.810176",
+    "USDC": "812026.712121"
+   },
+   "examples": [
+    [
+     "2026-11-02 06:21:49",
+     "HWjsoTK83YnaeU43oePouBAkxa78zQWJFsz18LDfFJ8u",
+     null,
+     "USDC",
+     "527015.54",
+     "2dYvbE87fTQf9BH5o4W6erc3s8aFBeFuDjvuFh5VERndib4BBfGALESFV9Yh2nsh2tS8W4Ae4dTji7ZYmrktmuVm",
+     "out {'USDC': '527015.5400'} / in {'SOL': '5564.421928634'}"
+    ],
+    [
+     "2026-11-03 20:26:59",
+     "8Bp3wW3mTqsMVjwwpwfsvKKHe6kLjkfVm2P8yxaiDZrt",
+     null,
+     "USDC",
+     "154457.590435",
+     "2xYH2eoQT9yAgZN1yyenFdxG4UHmkLLsdUPCuy91agm5yBYXryBFgU4w1bFcigzCfYmESX5hep1ZEsK32KxhMa2j",
+     "out {'USDC': '154457.590435'} / in {'SOL': '1654.775088767'}"
+    ],
+    [
+     "2026-11-04 09:03:02",
+     "9EqBSx36PSHhpAWqqxCFYCFuZydh4Yj8jfqNqKJxEuVY",
+     null,
+     "USDC",
+     "69776.534042",
+     "kzASHJ62EJ88yQgrybFjjm16pqis22NZnZ4kv5YPfppyEH1sDt9bY3jJrdcZPNPcG1tQXGFNUFNK3QU6nesPWsj",
+     "out {'USDC': '69776.534042'} / in {'SOL': '750.653431352'}"
+    ],
+    [
+     "2026-11-04 08:41:42",
+     "59fDH163HkB2k9uoTWhP3JVmEy124R6d68kMEzASR394",
+     null,
+     "USDC",
+     "56092.353195",
+     "3J3i8A2Kb3fERpxJKFCRbuPjcaBjg3HvdE16jJkfm1Y5bcAiF5jznGQsPN6irTH3o3qpkwjbAxUiFg5d25i5iCS9",
+     "out {'USDC': '56092.353195'} / in {'SOL': '600.982780082'}"
+    ],
+    [
+     "2026-11-03 22:05:41",
+     "ApmJxFFfcaEV76ETdymMWFwk8LDEmjhj9LhZEceHHUSM",
+     null,
+     "USDC",
+     "4678.717997",
+     "64S1R64K6Zg4ZMt8kn8N9QnC5Ph42AoCiA5pDirNsSzRLGbpNzAQqbD2uyUXobbSM2hRKJfwRcYdtiMuPeZBu7hY",
+     "out {'USDC': '4678.717997'} / in {'SOL': '50.014633165'}"
+    ]
+   ],
+   "wallets": 228
+  },
+  "mixer": {
+   "count": 131,
+   "total": {
+    "SOL": "78593.881197099",
+    "USDC": "1403.908052"
+   },
+   "examples": [
+    [
+     "2026-11-03 14:06:41",
+     "HVxuFQK7u3357o4XNiyqsuZ1bkxGFNFycWRm3Hk6VS7",
+     "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+     "SOL",
+     "4204.9984431",
+     "JdCTxq8teQzNeTXZmn2TifNK44BqSMr7XRaiUns3SN9cZBPoxNmfweJ3XWJSFuKuFoegc4dDeRwaHvRSQKTBLMW",
+     "Privacy Cash SOL Pool"
+    ],
+    [
+     "2026-11-03 17:02:43",
+     "HVxuFQK7u3357o4XNiyqsuZ1bkxGFNFycWRm3Hk6VS7",
+     "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+     "SOL",
+     "3520.967105",
+     "3qLS1KNgW5f4fmQK5uSf9vNBNrnJ6BY7zsAYmRGFdj31FzvF84VMBraq8pVGXkq4GQLCVXDi7RacmyebE1BUuGFq",
+     "Privacy Cash SOL Pool"
+    ],
+    [
+     "2026-11-04 04:22:51",
+     "GgSnhUAKFr8xbmVaJxmfo8CuhgNaLYxhe8a4xD5DWDKh",
+     "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+     "SOL",
+     "2382.7735593",
+     "3Ws5PNzKDVuq6QcYnjCdtL94AaAn8VP1ZyCnAaNM8hJQmSu3fh3EZFvvxBnuJmgR6xy68fumMASXkz1m2QCWecJ",
+     "Privacy Cash SOL Pool"
+    ],
+    [
+     "2026-11-04 09:36:08",
+     "9A6jYzSsT22E6rgam425nKNLPHrdqD5g33ihwkXnBxYU",
+     "4AV2Qzp3N4c9RfzyEbNZs2wqWfW4EwKnnxFAZCndvfGh",
+     "SOL",
+     "1498.9064769",
+     "5kSRf2eV2BJyGimHgzrWAScwJ698yX9nMzyFtsSFyzAzjBh1iqBvDSCPK7LAoAyqeceRhEdVLXhCmQRfRY53aUMg",
+     "Privacy Cash SOL Pool"
+    ],
+    [
+     "2026-11-04 08:37:29",
+     "3iiKvtLvG75yUuiDZmvBWSxrLM4iQ1fSVCGfnDMKY4Zu",
+     "2vV7xhCMWRrcLiwGoTaTRgvx98ku98TRJKPXhsS8jvBV",
+     "USDC",
+     "1403.908052",
+     "4xinwMsjNwbTCUfSiH9qyxWhudmkjg3UEYkyfJwR8FakwLEoSmQNr4XkcQY4U5X3jdCCsRRiRcg3WDc5wTR8mZ8Z",
+     "Privacy Cash SPL Pools"
+    ]
+   ],
+   "wallets": 45
+  },
+  "vault_hop": {
+   "count": 322,
+   "total": {
+    "SOL": "106911.317103111",
+    "USDT": "5768.277848"
+   },
+   "examples": [
+    [
+     "2026-11-02 10:46:59",
+     "A1eannKgSZDpLHRStw4hi8qnJ5fr2smtSDzWniVAH2um",
+     "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+     "SOL",
+     "6201.47",
+     "2dhZGqfsKX9fM4zwtDLtwwfLXSPc7RTvhj5q422JvPPSPpUxY98jtkB4eR8SHwbux8qdKJnsPmfWo9CC5yTDYgfU",
+     "Jupiter Lend Supply Vault Owner"
+    ],
+    [
+     "2026-11-03 08:14:09",
+     "EwqJYvqNVFhZioqxkDJu811V9AFYLtrYRzTKsCjyoqns",
+     "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+     "SOL",
+     "3.5E+3",
+     "5wVdPeWTE1fykkfYTC44W8PPwFboxgpRxRZ4XNVb25W9cwX8pecfW96Rvb5KyHfbFebfwCfw5t98YfSAPji4sDrZ",
+     "Jupiter Lend Supply Vault Owner"
+    ],
+    [
+     "2026-11-03 08:14:30",
+     "EwqJYvqNVFhZioqxkDJu811V9AFYLtrYRzTKsCjyoqns",
+     "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+     "SOL",
+     "3444.337103111",
+     "5BEHm4jnfdH3yXyEasCZ1AnvdBZ62gBD2Z2KdJL5QjqCKJ721RqmRp6kZXZD4XxzZvYgNvfmt4LjM4QXPpaRN9yC",
+     "Jupiter Lend Supply Vault Owner"
+    ],
+    [
+     "2026-11-03 15:42:57",
+     "9aB9pNRBrCCchyqojEH6S2PJgjTV2qVxngChtFqPc5Rz",
+     "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+     "SOL",
+     "3315",
+     "4ouiUKZhVzBSDpPpcYTfBytQFZ2FFEmpS1Jy5hr2kWRTg4uAFHRSAHvytQbURRZtWaGobftHzHtByHxGRxxh6M94",
+     "Jupiter Lend Supply Vault Owner"
+    ],
+    [
+     "2026-11-03 15:42:14",
+     "9aB9pNRBrCCchyqojEH6S2PJgjTV2qVxngChtFqPc5Rz",
+     "7s1da8DduuBFqGra5bJBjpnvL5E9mGzCuMk1Qkh4or2Z",
+     "SOL",
+     "3.1E+3",
+     "37ka4iSMXS8L2U3ewDE2BtMNcBSE72vCdBqqumJWbx5J19ShcF2WX3QKhz4Ywhi84TvLaWdqDVKGBatZCnDPddMs",
+     "Jupiter Lend Supply Vault Owner"
+    ]
+   ],
+   "wallets": 35
+  },
+  "bridge": {
+   "count": 46,
+   "total": {
+    "USDC": "96.962286",
+    "SOL": "14313.131327835"
+   },
+   "examples": [
+    [
+     "2026-11-01 12:51:04",
+     "CyLS1vmHgS9NQrN8FNcPUJgt1pYrs9VdNUqYKEHK8uqE",
+     "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+     "SOL",
+     "499.99",
+     "43uD8hVhaWGU66mXv5fqBB9sH83rugn1MdUsx37Agp1zmsYnAGxm7mkxTge9rbyKTUJr86B5oA6z5nqw2Pz928kB",
+     "Relay"
+    ],
+    [
+     "2026-11-01 13:05:01",
+     "DCxpmoyY2fnE2fENTn9GKWHb9J9hnoYrTWtYzVtc8FWY",
+     "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+     "SOL",
+     "499.99",
+     "5QpQUXqDxjFmGdmduzw4kLKKCVLqR4AemfZNH8cspLA416xd1ABzKg2iWPWcMknbKPfeGPeuBdQCpjNyjWChQfww",
+     "Relay"
+    ],
+    [
+     "2026-11-01 10:39:16",
+     "DYcyZ84gCqeMu6ne2k1f2HFoCwtiXF3JSGzEQbcp88oa",
+     "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+     "SOL",
+     "499.9",
+     "4x1SwmsDBYHrhBmTmyvccywxZZJ5zGQdUT64Veg7yGoReymqAg8urxp35F6JLfF85uTF4RccfjwsUDKDS9BVJ7mE",
+     "Relay"
+    ],
+    [
+     "2026-11-01 11:23:26",
+     "DHiFkh3gfo2tu4ggvvqv3gdieyBLbTR4856HfK9b6RmN",
+     "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+     "SOL",
+     "499.9",
+     "3ikbKAXmKjpFoQVnRhFeCsqMkN6nFNv4kxr6EPWAnejG5HzFNJ8P9JRyqQiKbPrcQqYgwRamEqHoRfmq3a77y5s1",
+     "Relay"
+    ],
+    [
+     "2026-11-01 11:24:22",
+     "AYA9UjZAUavidkpRWpTMRCPnmK2pfUf7nvatW1DjR1dg",
+     "7uTT8Xi5RWXzy7h9XL244GRgEycDYDhLjr3ZyNdXi8pZ",
+     "SOL",
+     "499.9",
+     "3XZa4Pg3erqmh81stzoyWpVDdqTP6upM8LAUpfA75r9HvvfL27Yt6FjmkEXSMbtivsqPxteCySFC9GfPaUvEbvJz",
+     "Relay"
+    ]
+   ],
+   "wallets": 42
+  },
+  "round_trip": {
+   "count": 206,
+   "total": {
+    "SOL": "584421.244223877",
+    "USDC": "214625.331"
+   },
+   "examples": [
+    [
+     "2026-11-01 09:39:08",
+     "AffzFDKZbyMiU11zmVBoAqD25ugpr7xoWWyRyGigBEaU",
+     "Eze86Ngj2Ue4xKBbTHgXbhm22xnVF4aTxKrhUuVNDrrD",
+     "SOL",
+     "4.8527E+5",
+     "66E4StZmw1pg37uxdGNTTt8gZHQBh3r6nG7ba4TtTJp2ZLSa6HfDAGewFUNE856EYzUpWzkF37T7TpBMUCPk6wkx",
+     "returned in 2 transfer(s), first 2Ck9Ub6GMTq74YNh7pZpbGhk9jReZpkQ5sUL2BxUeV4ouh7bPEEscQxW8nTuEgWHeTdkpxSk1Z4N77DiGnoGZdoV"
+    ],
+    [
+     "2026-11-02 07:15:28",
+     "Hcdf48FazrKjxhkzoZe4jXcCJfasEcrzWKD8M8VcWbv7",
+     "FGcMYTNb2rDhCJM7pBWzRGMFeaA8KK3tf537vsRP71t5",
+     "USDC",
+     "135573",
+     "5Cw1DgNzw76PirYuhTkQMbj4yEK4aHKnZG4kAedx4WtNRZtocJ9b4BFeanWiD7kwBCKNtkGT61SBa94DMivzsJuY",
+     "returned in 1 transfer(s), first 3x4nTze8f6a7DvTDoaeVWu67xTkB3R4HWyiBSJAevrVhQUWBTmpaEoKHVW7iAkcTWCUr36veMsm3G56HWkjmxcnF"
+    ],
+    [
+     "2026-11-02 06:21:49",
+     "HWjsoTK83YnaeU43oePouBAkxa78zQWJFsz18LDfFJ8u",
+     "7yD7gfXv49SFxhx9uTc11dEd7Nj98rGWeYMdZJgheZbG",
+     "USDC",
+     "79052.331",
+     "2dYvbE87fTQf9BH5o4W6erc3s8aFBeFuDjvuFh5VERndib4BBfGALESFV9Yh2nsh2tS8W4Ae4dTji7ZYmrktmuVm",
+     "returned in 1 transfer(s), first 5uspZjXYAWDYnVBmgaT45t5LX75LbMYdnx5wLR9LXvK3i1uoNTNXH7RsphWGuALc6HUXSDCePTpbmqASsH21jUmE"
+    ],
+    [
+     "2026-11-03 01:43:39",
+     "HssTWZjxWG2ifYC7vTR9XMsUVHKDfVPicVGjkFTKHQb3",
+     "8SREFDcvUcw682svr2WbwV4xLZS771rZ7brY5tTAJ2Ms",
+     "SOL",
+     "1.66E+3",
+     "4zwFSLymeEBoLtxtaJTYBZH3qcus1XaaftJPD8goRg6f6CcT9iikoHmCnmgVtCM6Guj5AgsH5hfpCbjdnhB1V9N9",
+     "returned in 1 transfer(s), first 5D3pbV1r3ET25WM7KmadL2ME4RbRZbA19nqFR5xGDYPrUNCngUjaW3N2wHtrHpQLTTisnXJFAvY4EJGZT6fuxnyg"
+    ],
+    [
+     "2026-11-03 20:25:51",
+     "8Bp3wW3mTqsMVjwwpwfsvKKHe6kLjkfVm2P8yxaiDZrt",
+     "MfDuWeqSHEqTFVYZ7LoexgAK9dxk7cy4DFJWjWMGVWa",
+     "SOL",
+     "1656",
+     "21MagPoea4a7JvmodjSivavJYuhaDac7d83xBkLWMoJAgVNyvhCyLzLoxCCCNcfWJZ82V6ALXpVAhygYpxHfkn2X",
+     "returned in 1 transfer(s), first 2xYH2eoQT9yAgZN1yyenFdxG4UHmkLLsdUPCuy91agm5yBYXryBFgU4w1bFcigzCfYmESX5hep1ZEsK32KxhMa2j"
+    ]
+   ],
+   "wallets": 35
+  }
+ }
+}

@@ -59,3 +59,11 @@ FATF (2012–2026). The FATF Recommendations, updated June 2026 — PDF, ска�
 ## Recommendations (June 2026), p. 79: INR.15 para 7
 
 > With respect to the preventive measures, the requirements set out in Recommendations 10 to 21 apply to VASPs, subject to the following qualifications:
+
+## Red flags, p. 5, para 10: RU (перевод МУМЦФМ)
+
+> Как уже отмечалось, наличие одного признака не обязательно указывает на преступную деятельность.
+
+## Печатные страницы (сверено по PDF 30.11.2026)
+
+Red flags (en и ru): 24 часа — с. 5 (стр. PDF 7); вновь открытый счёт и украденные средства — с. 6 (PDF 8); несколько ВА или счетов, конвертация — с. 8 (PDF 10); миксинг и связи с подозрительными источниками — с. 10 (PDF 12); п. 10 о единичном признаке — с. 5 (PDF 7). Recommendations (June 2026): R.15 — с. 17 (PDF 18); R.20 — с. 19 (PDF 20); INR.15 п. 1 — с. 78 (PDF 79); INR.15 п. 7 — с. 79 (PDF 80).

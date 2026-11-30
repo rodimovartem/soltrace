@@ -63,7 +63,7 @@ def _is_new(tr, a, t0):
     return fa is not None and fa >= t0 - DAY
 
 
-def compute(tr, mixer_words=("Privacy Cash",), vault_words=("Lend", "Vault", "Stake", "Staking"),
+def compute(tr, mixer_words=("Privacy Cash",), vault_words=("Lend", "Stake", "Staking"),
             bridge_words=("Bridge", "Relay", "Mayan", "deBridge", "Wormhole", "Allbridge", "THORChain",
                           "NEAR Intents", "Across", "LI.FI")):
     """Returns {rule_id: {"hits": [...], "count": n, "total": {mint: Decimal}}}

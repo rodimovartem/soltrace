@@ -153,6 +153,16 @@ def main(trace_path, elliptic_path, out_path):
         if t.frm == SEED and amount(t) >= 1:
             last_out = t
     facts["seed_last_big_out"] = [utc(last_out.time), dec(amount(last_out)), last_out.sig]
+    # first moment on 4 Nov when the seed balance (by transfers) fell below 1 SOL, and inflows of 1 SOL+ after it
+    bal4, empty_at = Decimal(0), None
+    for t in seed:
+        bal4 += amount(t) if t.to == SEED else -amount(t)
+        if empty_at is None and t.time >= ts("2026-11-04 00:00:00") and bal4 < 1:
+            empty_at = t
+    facts["seed_empty"] = {"at": utc(empty_at.time), "balance": dec(sum((amount(t) if t.to == SEED else -amount(t)
+                                                                         for t in seed if t.time <= empty_at.time), Decimal(0))),
+                           "inflows_after": [[utc(t.time), dec(amount(t)), t.frm, t.sig] for t in seed
+                                             if t.time > empty_at.time and t.to == SEED and amount(t) >= 1]}
     facts["seed_balance_by_transfers"] = dec(bal)
     facts["seed_balance_before"] = {}
     for cp in ["2026-11-01 09:00:00", "2026-11-04 00:00:00", "2026-11-04 12:00:00", "2026-11-05 00:00:00",
@@ -185,6 +195,7 @@ def main(trace_path, elliptic_path, out_path):
                       "hubs": hubs,
                       "hub_info": [{"address": a, "depth": v.nodes[a]["depth"], "senders": v.nodes[a].get("senders"),
                                     "complete": bool(v.nodes[a].get("complete")),
+                                    "first_activity": utc(v.nodes[a]["first_activity"]) if v.nodes[a].get("first_activity") else None,
                                     "source_share": dec(v.source_share(a)) if v.source_share(a) is not None else None}
                                    for a in hubs],
                       "kinds": dict(Counter(v.kind(a) for a in v.nodes))}
