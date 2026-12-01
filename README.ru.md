@@ -2,7 +2,7 @@
 
 Трассировка переводов SOL, USDC и USDT в сети Solana по открытым данным блокчейна и справка для комплаенса и следствия. Кейс в репозитории: ветка Solana хищения у биржи Binance 29 октября 2026 г.
 
-English version: [README.md](README.md).
+Справка: [на русском](cases/binance-2026/report/report_ru.pdf), [на английском](cases/binance-2026/report/report_en.pdf). English version of this page: [README.md](README.md).
 
 ## Задача
 
@@ -38,6 +38,8 @@ Python 3.9+. Трассировка работает на стандартной
 Ключ Helius: переменная окружения `HELIUS_API_KEY`, файл `.env` со строкой `HELIUS_API_KEY=...` или `~/.helius_key`. Методы `getTransfersByAddress` и Wallet Identity доступны на платных тарифах Helius. В логи и кэш ключ не пишется.
 
 Команды и порядок запуска приведены в [README.md](README.md#how-to-run). Сбор данных с пустого кэша стоит около 54 000 кредитов Helius, с кэшем запуск бесплатный.
+
+Блок-лист — бесплатная выгрузка Elliptic по этому хищению ([elliptic.co/binance-hack-2026-blocklist](https://www.elliptic.co/binance-hack-2026-blocklist/)). По той же ссылке Elliptic отдаёт последнюю версию, поэтому новая выгрузка может отличаться от копии 30 ноября 2026 г. Адреса Solana из этой копии лежат в `cases/binance-2026/elliptic_solana_2026-11-30.txt`.
 
 ## Ограничения
 

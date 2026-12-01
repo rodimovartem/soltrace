@@ -2,7 +2,7 @@
 
 Tracing of SOL, USDC and USDT transfers on Solana from open blockchain data, with a report written for compliance teams and investigators. The case in this repository: the Solana leg of the theft from Binance on 29 October 2026.
 
-Russian version: [README.ru.md](README.ru.md).
+Report: [English](cases/binance-2026/report/report_en.pdf), [Russian](cases/binance-2026/report/report_ru.pdf). Russian version of this page: [README.ru.md](README.ru.md).
 
 ## Task
 
@@ -63,7 +63,7 @@ python3 cases/binance-2026/build_report_en.py cases/binance-2026/out_d3 cases/bi
 python3 -m unittest discover -s tests
 ```
 
-Elliptic serves the latest version of its blocklist at the same link, so a later download can differ from the copy of 30 November 2026 used here. The Solana addresses from that copy are in `cases/binance-2026/elliptic_solana_2026-11-30.txt`.
+The blocklist is Elliptic's free data feed for this theft ([elliptic.co/binance-hack-2026-blocklist](https://www.elliptic.co/binance-hack-2026-blocklist/), CSV at `https://data-cdn.elliptic.co/blocklists/binance-hack-blocklist.csv`). Elliptic serves the latest version at the same link, so a later download can differ from the copy of 30 November 2026 used here. The Solana addresses from that copy are in `cases/binance-2026/elliptic_solana_2026-11-30.txt`.
 
 ## Repository
 

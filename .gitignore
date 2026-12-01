@@ -8,3 +8,4 @@ __pycache__/
 cases/*/cache/
 cases/*/run_*.log
 cases/*/sources/raw/
+notes/
