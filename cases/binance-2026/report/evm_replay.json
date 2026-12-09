@@ -1,5 +1,5 @@
 {
- "checked_at_utc": "2026-12-09 09:34:17",
+ "checked_at_utc": "2026-12-09 18:34:01",
  "offline_replay_identical": true,
  "compared_keys": [
   "entry",
@@ -16,11 +16,11 @@
  "rows": 11369,
  "network_calls": 0,
  "requests_trace": 2441,
- "requests_analysis": 1432,
- "requests_from_empty_cache": 3873,
+ "requests_analysis": 1500,
+ "requests_from_empty_cache": 3941,
  "by_host": {
-  "api.routescan.io": 3368,
+  "api.routescan.io": 3372,
   "eth.blockscout.com": 431,
-  "explorer-service-processor.chainflip.io": 74
+  "explorer-service-processor.chainflip.io": 138
  }
 }

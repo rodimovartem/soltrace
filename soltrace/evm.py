@@ -190,6 +190,16 @@ class Client:
             return {"failed": ref["failedDeposit"].get("reason")}
         return None
 
+    def chainflip_outcome(self, native_id):
+        """What a Chainflip swap request paid out: the egress of the destination asset and the refund
+        egress of the source asset (amounts in base units), from the same explorer API."""
+        q = ("query($id:BigInt!){ allSwapRequests(condition:{nativeId:$id}){ nodes { nativeId depositAmount "
+             "egressId refundEgressId egress: egressByEgressId { amount asset } "
+             "refund: egressByRefundEgressId { amount asset } } } }")
+        d = self.post_json(CHAINFLIP_GQL, {"query": q, "variables": {"id": str(native_id)}})
+        nodes = (((d.get("data") or {}).get("allSwapRequests")) or {}).get("nodes") or []
+        return nodes[0] if nodes else None
+
     def _rs(self, chain, **params):
         return self._get(ROUTESCAN % CHAINS[chain]["id"] + "?" + urllib.parse.urlencode(params))
 

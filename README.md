@@ -28,7 +28,7 @@ Part 2 (Ethereum, Avalanche) uses the same rules from the 211 (chain, address) p
 - Transfers come from the free Routescan API (ERC-20 transfers, transactions, internal transactions), address labels from Blockscout. Every response is cached; an offline re-run gives the same trace.
 - Tokens are matched by contract address, never by symbol: the traced wallets receive fake look-alike tokens and zero-value transfers (address poisoning).
 - Contracts are end points; each key service is identified from its own documentation or on-chain registry: Circle CCTP V2, Chainflip Vault and its deposit channels, THORChain routers (`inbound_addresses`), Velora Delta and Augustus v6.2, Sky LitePSM (ChainLog).
-- THORChain deposit memos are decoded (destination asset and address), router refunds (`REFUND`) are netted out; Chainflip swaps are resolved through the Chainflip explorer API from the deposit transaction hash.
+- THORChain deposit memos are decoded (destination asset and address), router refunds (`REFUND`) are netted out; Chainflip swaps, their payouts and refunds are resolved through the Chainflip explorer API from the deposit transaction hash; refunds are netted out.
 - Lists for comparison: Elliptic's blocklist and the Living List published under the ADGM court order in case ADGMCFI-PCA-2026-007.
 
 ## Result (Binance case)
@@ -46,12 +46,12 @@ Part 2. On Ethereum and Avalanche:
 
 - every one of the 610 burns has its USDC mint on the destination chain (median delay 28 s); the USDC left the recipient addresses after a median of 60 s;
 - 467 swaps: on Ethereum 39,408,644 USDC for 17,155 ETH in 352 swaps through Velora Delta (18,290 ETH from all stablecoin swaps); on Avalanche 3,967,120 USDC for 462,620 AVAX through Velora Augustus v6.2;
-- THORChain received 18,081 ETH and 380,044 AVAX net of refunds, every memo naming BTC; Chainflip swapped 8,775,279 USDC for BTC, and its broker rejected 10 deposits of 1,031,747 USDC;
-- BTC was paid to 52 Bitcoin addresses, all of them in Elliptic's blocklist and in the Living List; of the 256 traced wallets 252 are in Elliptic's blocklist and 254 in the Living List;
-- Circle blacklisted 2 of the 210 recipient addresses, both after the USDC had left them;
+- THORChain received 18,081 ETH and 380,044 AVAX net of refunds, every memo naming BTC; Chainflip channels accepted 8,775,279 USDC and, net of refunds of 531,050 USDC, swapped 8,244,228 USDC for BTC; its broker rejected 10 deposits of 1,031,747 USDC;
+- the THORChain memos and the Chainflip swaps name 52 Bitcoin addresses for the BTC payouts, all of them in Elliptic's blocklist and in the Living List; of the 256 traced wallets 252 are in Elliptic's blocklist and 254 in the Living List;
+- 2 of the 210 recipient addresses were put on the USDC blacklist, both after the USDC had left them;
 - 226 of the 228 traced wallets on Ethereum received a "Court Notice" NFT with the ADGM case number on 1 December; its SHA-256 equals the hash of the published court document bundle.
 
-Reconciliation with Elliptic: the route SOL → USDC → Ethereum → ETH → bitcoin matches; "each batch taking about an hour" matches in part (131 of 342 deposits within an hour of the burn); "about 12,200 ETH by the evening of November 4" does not match (the traced wallets alone deposited 17,094 ETH net by 18:00 UTC).
+Reconciliation with Elliptic: the route SOL → USDC → Ethereum → ETH → bitcoin matches; "each batch taking about an hour" matches in part (of 366 deposits, 326 came within an hour of the latest burn before them and 135 within an hour of the earliest); "about 12,200 ETH by the evening of November 4" does not match (the traced wallets alone deposited 17,094 ETH net by 18:00 UTC).
 
 The reports cover the method, chronology, flow diagram, reconciliation, FATF red flags and a legal section: part 1 on FATF Recommendations 15 and 20 and Russian law (Federal Laws 282-FZ and 115-FZ, Criminal Code arts. 174 and 174.1 with Supreme Court Plenum ruling No. 32, Criminal Procedure Code arts. 74, 80, 84, 453); part 2 on the ADGM freezing and proprietary orders, service of documents through the blockchain and stablecoin freezes by the issuer.
 
@@ -79,6 +79,7 @@ python3 cases/binance-2026/build_report_en.py cases/binance-2026/out_d3 cases/bi
 # evm_analyze.py expects the Elliptic blocklists, the Living List and the ADGM bundle under sources/raw (see sources/evm_sources.md)
 python3 cases/binance-2026/evm_trace.py          # -> out_evm/trace.json
 python3 cases/binance-2026/evm_analyze.py        # -> report/evm_facts.json and report/evm_*.csv
+python3 cases/binance-2026/evm_replay_check.py   # offline re-run of the trace -> report/evm_replay.json
 python3 cases/binance-2026/build_report_evm.py ru cases/binance-2026/report/report_evm_ru.pdf cases/binance-2026/report/graph_evm.svg
 python3 cases/binance-2026/build_report_evm.py en cases/binance-2026/report/report_evm_en.pdf
 # add --offline to evm_trace.py / evm_analyze.py to re-run from the cache only
@@ -98,7 +99,7 @@ soltrace/            part 1: Helius client with cache, trace, red flags, graph, 
 tests/               offline tests on hand-made transfer graphs
 cases/binance-2026/
   analyze.py, cctp.py, replay_check.py, build_report_{ru,en}.py   part 1
-  evm_trace.py, evm_analyze.py, build_report_evm.py               part 2
+  evm_trace.py, evm_analyze.py, evm_replay_check.py, build_report_evm.py   part 2
   report/            reports, diagrams, facts and CSV files of both parts
   sources/           extracts of the norms and FATF texts, FBI address list, part 2 source registry (evm_sources.md)
   solscan_checks.json  part 1: three transactions checked by hand on Solscan
@@ -106,4 +107,4 @@ cases/binance-2026/
 
 ## Limits
 
-The traces stop at depth 3 and the thresholds above. The amount on an edge is the whole transfer: funds inside a wallet are not split into stolen and other, so a single THORChain deposit is not attributed to the sale of SOL in part. BTC payouts on the Bitcoin network were not checked; payout addresses come from THORChain memos and the Chainflip API. The blockchain shows addresses, not their owners: who controls a wallet is established outside the chain, for example by a request to the service that received the funds.
+The traces stop at depth 3 and the thresholds above. The amount on an edge is the whole transfer: funds inside a wallet are not split into stolen and other, so the share of SOL sale proceeds in any single THORChain deposit is not established. BTC payouts on the Bitcoin network were not checked; payout addresses come from THORChain memos and the Chainflip API. The blockchain shows addresses, not their owners: who controls a wallet is established outside the chain, for example by a request to the service that received the funds.

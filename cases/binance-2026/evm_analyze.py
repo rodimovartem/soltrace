@@ -213,8 +213,19 @@ def main(offline=False):
         bl_detail.append({"node": s_, "blacklisted_utc": utc(t_bl) if t_bl else None, "tx": ev[0]["transactionHash"] if ev else None,
                           "last_usdc_out_utc": utc(max(outs)) if outs else None,
                           "gap_s": (t_bl - max(outs)) if (t_bl and outs) else None})
+    # who sent the blacklist transactions, and which address holds the contract's blacklister role now
+    role = {}
+    for ch in USDC:
+        d = c._rs(ch, module="proxy", action="eth_call", to=USDC[ch], data="0xbd102430", tag="latest")  # blacklister()
+        role[ch] = "0x" + str(d.get("result", ""))[-40:]
+    for d_ in bl_detail:
+        ch = split(d_["node"])[0]
+        t_ = c._rs(ch, module="proxy", action="eth_getTransactionByHash", txhash=d_["tx"])["result"]
+        d_["sent_by"] = t_["from"].lower()
+        d_["sent_by_is_blacklister_role"] = d_["sent_by"] == role[ch].lower()
     F["usdc_blacklisted"] = {"detail": bl_detail, "checked": len(bl), "blacklisted": sorted(k for k, v in bl.items() if v),
-                             "blocks_at_check": at}
+                             "blocks_at_check": at, "blacklister_role": role,
+                             "checked_distinct": len({split(s)[1] for s in bl})}
 
     # ---------- 4. per-transaction net flows of traced wallets: swaps and exits ----------
     net = defaultdict(lambda: defaultdict(Decimal))
@@ -262,6 +273,8 @@ def main(offline=False):
         called[(ch, VELORA.get(to, to))] += 1
     F["swap_tx_called"] = [[k[0], k[1], v] for k, v in called.most_common()]
     F["swaps_signed_by_wallet"] = sum(1 for sw in swaps if sw["tx_from"] == split(sw["wallet"])[1])
+    F["delta_sent_by_wallet"] = sum(1 for sw in swaps if VELORA.get(sw["tx_to"]) == "Velora Delta"
+                                    and sw["tx_from"] == split(sw["wallet"])[1])
     F["swaps"] = {"count": len(swaps), "by_pair_venue": sorted([[k, v[0], str(v[1]), str(v[2])] for k, v in pair.items()],
                                                                key=lambda x: -D(x[2]))}
 
@@ -410,6 +423,46 @@ def main(offline=False):
                       "first": utc(min(x["time"] for x in cf)) if cf else None,
                       "last": utc(max(x["time"] for x in cf)) if cf else None}
 
+    # what each accepted swap paid out: BTC egress and USDC refund egress (same explorer API).
+    # A refund is USDC sent back by the Vault; where it landed on a traced wallet, the row is in the trace.
+    out = []
+    for x in cf:
+        sw = x["swap"] or {}
+        if not sw.get("nativeId") or sw.get("failed"):
+            continue
+        o = c.chainflip_outcome(sw["nativeId"]) or {}
+        eg, rf = o.get("egress") or {}, o.get("refund") or {}
+        out.append(dict(x, egress_btc=D(eg.get("amount") or 0) / D(10 ** 8) if eg else Decimal(0),
+                        refund_usdc=D(rf.get("amount") or 0) / D(10 ** 6) if rf else Decimal(0),
+                        has_egress=bool(o.get("egressId")), has_refund=bool(o.get("refundEgressId"))))
+    refunded = [x for x in out if x["has_refund"]]
+    vault_to_core = [r for w in core for r in by[w]
+                     if node(r.chain, r.frm) == vault and r.to == split(w)[1] and r.asset != NATIVE]
+    landed = []
+    for x in refunded:
+        hit = [r for r in vault_to_core if amount(r) == x["refund_usdc"] and r.time >= x["time"]]
+        landed.append([x["swap"]["nativeId"], str(x["refund_usdc"]), node(hit[0].chain, hit[0].to) if hit else None,
+                       utc(hit[0].time) if hit else None])
+    refund_rows = {(l[2], l[3], l[1]) for l in landed if l[2]}
+    other_vault = [r for r in vault_to_core if (node(r.chain, r.to), utc(r.time), str(amount(r))) not in refund_rows]
+    F["chainflip_rejected"]["vault_to_traced_other"] = [
+        [node(r.chain, r.to), utc(r.time), str(amount(r)), r.tx,
+         min(([x["wallet"], utc(x["time"]), x["amount"]] for x in rej if x["time"] <= r.time),
+             key=lambda y: abs(D(y[2]) - amount(r)), default=None)] for r in other_vault]
+    redeposit = [e for e in exits if e["group"] == "Chainflip" for r in other_vault
+                 if e["wallet"] == node(r.chain, r.to) and e["time"] >= r.time and D(e["amount"]) == amount(r)]
+    F["chainflip_rejected"]["vault_to_traced_other_redeposited"] = [[e["wallet"], utc(e["time"]), e["amount"], e["tx"]] for e in redeposit]
+    dep_ok = sum((D(x["amount"]) for x in out), Decimal(0))
+    ref_sum = sum((x["refund_usdc"] for x in refunded), Decimal(0))
+    F["chainflip"]["outcome"] = {
+        "swaps": len(out), "with_egress": sum(1 for x in out if x["has_egress"]),
+        "refunded": len(refunded), "refunded_in_full": sum(1 for x in refunded if not x["has_egress"]),
+        "deposited_usdc": str(dep_ok), "refund_usdc": str(ref_sum), "swapped_usdc": str(dep_ok - ref_sum),
+        "egress_btc": str(sum((x["egress_btc"] for x in out), Decimal(0))),
+        "refund_detail": landed,
+        "refund_landed_on_traced": sum(1 for l in landed if l[2]),
+        "refund_landed_usdc": str(sum((D(l[1]) for l in landed if l[2]), Decimal(0)))}
+
     # ---------- 5c. bitcoin addresses paid by THORChain and Chainflip ----------
     btc_dest = defaultdict(lambda: {"via": set(), "usd": Decimal(0), "n": 0})
     for t in thor:
@@ -418,11 +471,11 @@ def main(offline=False):
             d["via"].add("THORChain")
             d["usd"] += D(t["usd"])
             d["n"] += 1
-    for x in cf:
-        if x["swap"] and x["swap"].get("destinationAsset") == "Btc":
+    for x in out:   # accepted Chainflip swaps; a swap refunded in full paid nothing out
+        if x["swap"].get("destinationAsset") == "Btc" and x["has_egress"]:
             d = btc_dest[x["swap"]["destinationAddress"]]
             d["via"].add("Chainflip")
-            d["usd"] += D(x["usd"])
+            d["usd"] += D(x["usd"]) * (D(x["amount"]) - x["refund_usdc"]) / D(x["amount"])
             d["n"] += 1
     all_e09 = {l.strip() for l in open(os.path.join(SRC, "elliptic_blocklist_2026-12-09.csv"), encoding="utf-8") if l.strip()}
     living_btc = set()
@@ -477,6 +530,11 @@ def main(offline=False):
         x[1] += D(o["usdc"])
         x[2].add(o["recipient"])
     F["cctp_onward"] = [[k[0], k[1], v[0], str(v[1]), sorted(v[2])] for k, v in od.items()]
+    # amount sent by the traced wallets in those transactions (the burn is net of the TokenMessengerWithFees fee)
+    sent = defaultdict(Decimal)
+    for (ch, tx), to_ch in {(o["chain"], o["tx"]): o["to_chain"] for o in onward}.items():
+        sent[(ch, to_ch)] += sum((D(e["amount"]) for e in exits if e["chain"] == ch and e["tx"] == tx and e["asset"] == "USDC"), Decimal(0))
+    F["cctp_onward_sent"] = [[k[0], k[1], str(v)] for k, v in sorted(sent.items())]
     F["cctp_onward_recipients_traced"] = sorted({o["recipient"] for o in onward if node(o["to_chain"], o["recipient"]) in core}
                                                 if onward else [])
 
@@ -496,6 +554,40 @@ def main(offline=False):
                                "p75_s": lag_x[3 * len(lag_x) // 4] if lag_x else None,
                                "within_1h": sum(1 for x in lag_x if x <= 3600),
                                "within_2h": sum(1 for x in lag_x if x <= 7200)}
+    # Two bounds for every deposit: which burn paid for it is not known, so measure from the latest
+    # and from the earliest burn (before the deposit) to a recipient the wallet descends from.
+    anc = {}
+    def ancestors(n, seen=()):
+        if n in anc:
+            return anc[n]
+        if n in seeds:
+            return {n}
+        a = set()
+        for p in nodes[n]["parents"]:
+            if p in core and p not in seen:
+                a |= ancestors(p, seen + (n,))
+        if not seen:
+            anc[n] = a
+        return a
+    burns_at = defaultdict(list)
+    for m in matched:
+        burns_at[node(m["chain"], m["recipient"])].append(m["burn_time"])
+    lo, hi, none = [], [], 0
+    xdeps = [e for e in exits if e["group"] in ("THORChain", "Chainflip")]
+    for e in xdeps:
+        prior = [b for s in ancestors(e["wallet"]) for b in burns_at[s] if b <= e["time"]]
+        if not prior:
+            none += 1
+            continue
+        lo.append(e["time"] - max(prior))
+        hi.append(e["time"] - min(prior))
+    for name, xs in (("from_latest_burn", lo), ("from_earliest_burn", hi)):
+        xs.sort()
+        F["burn_to_crosschain"][name] = {"n": len(xs), "median_s": statistics.median(xs) if xs else None,
+                                         "p25_s": xs[len(xs) // 4] if xs else None, "p75_s": xs[3 * len(xs) // 4] if xs else None,
+                                         "within_1h": sum(1 for x in xs if x <= 3600), "within_2h": sum(1 for x in xs if x <= 7200)}
+    F["burn_to_crosschain"]["deposits"] = len(xdeps)
+    F["burn_to_crosschain"]["no_prior_burn"] = none
 
     # ---------- 7. nodes, freshness, balances left ----------
     depth = Counter(nodes[n]["depth"] for n in core)
@@ -569,6 +661,12 @@ def main(offline=False):
                   "core_in_living_not_e09": sorted(n for n in core if lv[n] and not in_e(n))}
     btc_in_living = sum(1 for a in btc_dest if living.get(("btc", a.lower())) or living.get(("btc", a)))
     F["btc_destinations"]["in_living"] = btc_in_living
+    all_e30 = {l.strip() for l in open(os.path.join(SRC, "elliptic_blocklist_2026-11-30.csv"), encoding="utf-8") if l.strip()}
+    F["btc_destinations"]["in_elliptic_30"] = sum(1 for a in btc_dest if a in all_e30)
+    # the counts above are per (chain, address); the same address can be traced on both chains
+    dist = lambda ns: len({split(n)[1] for n in ns})
+    F["lists"]["distinct"] = {"core": dist(core), "seeds": dist(seeds), "core_in_e30": dist(n for n in core if split(n)[1] in e30),
+                              "core_in_e09": dist(n for n in core if in_e(n)), "core_in_living": dist(n for n in core if lv[n])}
 
     # ---------- 10. the "Court Notice" NFT ----------
     latest = c.block_at("Ethereum", T_NFT_CHECK, "before")
@@ -603,6 +701,9 @@ def main(offline=False):
                  "thresholds": THRESHOLDS, "floor": FLOOR}
     os.makedirs(os.path.join(HERE, "report"), exist_ok=True)
     json.dump(F, open(os.path.join(HERE, "report", "evm_facts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # cache files this analysis read or wrote, for evm_replay_check.py (requests from an empty cache)
+    with open(os.path.join(OUT, "analysis_cache_used.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(sorted(os.path.basename(x) for x in c.used)) + "\n")
     with open(os.path.join(HERE, "report", "evm_exits.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["time_utc", "chain", "wallet", "to", "label", "group", "asset", "amount", "usd_2026_11_04", "tx"])

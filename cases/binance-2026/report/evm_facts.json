@@ -111,14 +111,18 @@
     "blacklisted_utc": "2026-11-03 22:30:59",
     "tx": "0x16d4f0ee9a3be2c96d0c600c8a0804807b92b308127317596d914f27e8d14740",
     "last_usdc_out_utc": "2026-11-03 20:16:47",
-    "gap_s": 8052
+    "gap_s": 8052,
+    "sent_by": "0x0a06be16275b95a7d2567fbdae118b36c7da78f9",
+    "sent_by_is_blacklister_role": true
    },
    {
     "node": "Ethereum:0xe1f2194ecd333ffb1ee3380a386630577920910b",
     "blacklisted_utc": "2026-11-04 16:47:35",
     "tx": "0xd38342c28d25f81015bdf047f0dd0ba92142287c966187791ff5d8be4c1cf824",
     "last_usdc_out_utc": "2026-11-04 16:21:35",
-    "gap_s": 1560
+    "gap_s": 1560,
+    "sent_by": "0x0a06be16275b95a7d2567fbdae118b36c7da78f9",
+    "sent_by_is_blacklister_role": true
    }
   ],
   "checked": 211,
@@ -129,7 +133,12 @@
   "blocks_at_check": {
    "Ethereum": 26591554,
    "Avalanche": 102641886
-  }
+  },
+  "blacklister_role": {
+   "Ethereum": "0x0a06be16275b95a7d2567fbdae118b36c7da78f9",
+   "Avalanche": "0x00fec99ef111911f4c84e8a3c0bba93f3891d572"
+  },
+  "checked_distinct": 210
  },
  "swap_tx_called": [
   [
@@ -178,17 +187,18 @@
    1
   ],
   [
-   "Ethereum",
-   "0x31e1fcd78c7c0a2173f3924e5f442133d4464537",
+   "Avalanche",
+   "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
    1
   ],
   [
-   "Avalanche",
-   "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "Ethereum",
+   "0x31e1fcd78c7c0a2173f3924e5f442133d4464537",
    1
   ]
  ],
  "swaps_signed_by_wallet": 66,
+ "delta_sent_by_wallet": 7,
  "swaps": {
   "count": 467,
   "by_pair_venue": [
@@ -285,14 +295,10 @@
   ]
  },
  "exits_by_group": {
-  "Avalanche | other service": {
-   "USDC": [
-    9,
-    "711883.302080"
-   ],
+  "Avalanche | THORChain": {
    "AVAX": [
-    4,
-    "42959.984417399166598428"
+    29,
+    "386309.899"
    ]
   },
   "Ethereum | THORChain": {
@@ -321,16 +327,14 @@
     "134644.65490175"
    ]
   },
-  "Ethereum | other service": {
-   "ETH": [
-    4,
-    "75.14989781381293788"
-   ]
-  },
-  "Avalanche | THORChain": {
+  "Avalanche | other service": {
+   "USDC": [
+    9,
+    "711883.302080"
+   ],
    "AVAX": [
-    29,
-    "386309.899"
+    4,
+    "42959.984417399166598428"
    ]
   },
   "Ethereum | Circle CCTP": {
@@ -338,16 +342,22 @@
     2,
     "130724.963873"
    ]
+  },
+  "Ethereum | other service": {
+   "ETH": [
+    4,
+    "75.14989781381293788"
+   ]
   }
  },
  "exits_usd_by_group": {
-  "Avalanche | other service": "1077637.788297410700617799332",
+  "Avalanche | THORChain": "3288981.142465668329254167",
   "Ethereum | THORChain": "43972674.82948532666282206530",
   "Ethereum | Chainflip": "9807026.163571",
   "Ethereum | wallet beyond depth": "287855.4364237938657451820358",
-  "Ethereum | other service": "170862.8575985101285780058713",
-  "Avalanche | THORChain": "3288981.142465668329254167",
-  "Ethereum | Circle CCTP": "130724.963873"
+  "Avalanche | other service": "1077637.788297410700617799332",
+  "Ethereum | Circle CCTP": "130724.963873",
+  "Ethereum | other service": "170862.8575985101285780058713"
  },
  "exits_by_label": [
   [
@@ -558,18 +568,18 @@
   "deposits": 292,
   "by_target": [
    [
-    "Ethereum",
-    "ETH",
-    "b",
-    263,
-    "19340.31811525"
-   ],
-   [
     "Avalanche",
     "AVAX",
     "b",
     29,
     "386309.899"
+   ],
+   [
+    "Ethereum",
+    "ETH",
+    "b",
+    263,
+    "19340.31811525"
    ]
   ],
   "no_memo": 0,
@@ -663,7 +673,28 @@
   "paid_back": {},
   "paid_back_total": "0",
   "first": "2026-11-04 06:17:11",
-  "last": "2026-11-04 10:16:23"
+  "last": "2026-11-04 10:16:23",
+  "vault_to_traced_other": [
+   [
+    "Ethereum:0xc34189dcad80501e74c541e57051beca443f511e",
+    "2026-11-04 07:27:35",
+    "80371.311046",
+    "0xd309a3756400dd1e70a3a53112b4354c7b6697c3d4b69a1f3d828a8a55b49d3d",
+    [
+     "Ethereum:0x7e4b791c57e2649de21638f8ead0439e720bcfa4",
+     "2026-11-04 06:24:23",
+     "80371.358955"
+    ]
+   ]
+  ],
+  "vault_to_traced_other_redeposited": [
+   [
+    "Ethereum:0xc34189dcad80501e74c541e57051beca443f511e",
+    "2026-11-04 07:48:11",
+    "80371.311046",
+    "0x10fc9f689e2c593bee912ff6a379282cec687d40e418610e8dba391d3b17306f"
+   ]
+  ]
  },
  "chainflip": {
   "deposits": 74,
@@ -687,19 +718,73 @@
   "amount_mismatch": 0,
   "dest_addresses": 28,
   "first": "2026-11-03 23:31:11",
-  "last": "2026-11-04 10:16:23"
+  "last": "2026-11-04 10:16:23",
+  "outcome": {
+   "swaps": 64,
+   "with_egress": 63,
+   "refunded": 5,
+   "refunded_in_full": 1,
+   "deposited_usdc": "8775278.725006",
+   "refund_usdc": "531050.452001",
+   "swapped_usdc": "8244228.273005",
+   "egress_btc": "105.57852503",
+   "refund_detail": [
+    [
+     "2016810",
+     "128288.112372",
+     "Ethereum:0x26ee6549d4c207c1e083b87fe0340e5637aab0a2",
+     "2026-11-04 04:51:35"
+    ],
+    [
+     "2017084",
+     "39704.86381",
+     null,
+     null
+    ],
+    [
+     "2016933",
+     "129999.409499",
+     "Ethereum:0x584d3f4aacefcd52a7f0bf7024c1fbb1cfd54af2",
+     "2026-11-04 04:52:35"
+    ],
+    [
+     "2016951",
+     "152686.70773",
+     "Ethereum:0x584d3f4aacefcd52a7f0bf7024c1fbb1cfd54af2",
+     "2026-11-04 04:57:23"
+    ],
+    [
+     "2017135",
+     "80371.35859",
+     "Ethereum:0x7e4b791c57e2649de21638f8ead0439e720bcfa4",
+     "2026-11-04 06:14:35"
+    ]
+   ],
+   "refund_landed_on_traced": 4,
+   "refund_landed_usdc": "491345.588191"
+  }
  },
  "btc_destinations": {
   "addresses": 52,
-  "payments": 356,
-  "usd": "56036934.69695699499207623230",
+  "payments": 355,
+  "usd": "55505883.65768299499207623230",
   "in_elliptic_09": 52,
   "in_living": 52,
   "in_fbi": 0,
   "living_btc_rows": 42350,
-  "living_btc_note": "chain code btc"
+  "living_btc_note": "chain code btc",
+  "in_elliptic_30": 52
  },
  "cctp_onward": [
+  [
+   "Avalanche",
+   "Solana",
+   1,
+   "59959.618516",
+   [
+    "BAYkG3eKqb3NFEW2QsqWyBmN5w83Jsg37FA7WfkFdgao"
+   ]
+  ],
   [
    "Avalanche",
    "Ethereum",
@@ -720,15 +805,23 @@
     "7HHHG7DvHMjXdGUW6WJ7jsCHgv6tVV4u7TfZdqE5vefr",
     "CdjsHUZcF5wsTmEy8v7jBUx5LN1rnutoHhHUMrCEZVh"
    ]
+  ]
+ ],
+ "cctp_onward_sent": [
+  [
+   "Avalanche",
+   "Ethereum",
+   "651893.688757"
   ],
   [
    "Avalanche",
    "Solana",
-   1,
-   "59959.618516",
-   [
-    "BAYkG3eKqb3NFEW2QsqWyBmN5w83Jsg37FA7WfkFdgao"
-   ]
+   "59989.613323"
+  ],
+  [
+   "Ethereum",
+   "Solana",
+   "130724.963873"
   ]
  ],
  "cctp_onward_recipients_traced": [],
@@ -738,14 +831,32 @@
   "p25_s": 1179,
   "p75_s": 32118,
   "within_1h": 131,
-  "within_2h": 162
+  "within_2h": 162,
+  "from_latest_burn": {
+   "n": 366,
+   "median_s": 372.5,
+   "p25_s": 206,
+   "p75_s": 1087,
+   "within_1h": 326,
+   "within_2h": 332
+  },
+  "from_earliest_burn": {
+   "n": 366,
+   "median_s": 8667.0,
+   "p25_s": 1348,
+   "p75_s": 32070,
+   "within_1h": 135,
+   "within_2h": 168
+  },
+  "deposits": 366,
+  "no_prior_burn": 0
  },
  "nodes": {
   "core": 256,
   "by_depth": {
    "0": 211,
-   "3": 8,
    "1": 25,
+   "3": 8,
    "2": 12
   },
   "all_nodes": 412,
@@ -1776,7 +1887,14 @@
   "core_in_living_not_e09": [
    "Avalanche:0x4a4145ecaa345921a9dcf543ab4bafa8db83f27c",
    "Ethereum:0x6214538a874033d8999500bd8fccfb4566708d09"
-  ]
+  ],
+  "distinct": {
+   "core": 251,
+   "seeds": 210,
+   "core_in_e30": 247,
+   "core_in_e09": 247,
+   "core_in_living": 249
+  }
  },
  "court_nft": {
   "contract": "0x18e3b8a95ce287023158739ab692905b360c6131",
@@ -1827,7 +1945,7 @@
    },
    "sources": "Routescan API (data), Blockscout API v2 (Ethereum labels)"
   },
-  "analyzed_utc": "2026-12-09 09:34:17",
+  "analyzed_utc": "2026-12-09 18:34:18",
   "extra_calls": 0,
   "prices_usd_2026_11_04": {
    "ETH": "2273.6272778684292",

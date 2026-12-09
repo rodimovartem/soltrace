@@ -91,6 +91,12 @@ def short(a):
     return a[:6] + "…" + a[-4:]
 
 
+def ts(s):
+    import calendar
+    import time
+    return calendar.timegm(time.strptime(s, "%Y-%m-%d %H:%M:%S"))
+
+
 def tx(chain, h):
     return link((ETH_EXPL if chain == "Ethereum" else AVAX_EXPL) + "/tx/" + h, h[:10] + "…")
 
@@ -142,21 +148,37 @@ def facts(f, ck, rp, cc):
     assert cf["resolved"] + cfr["n"] == cf["deposits"] and cf["amount_mismatch"] == 0
     assert cfr["fetched_to_vault_same_amount"] == cfr["n"] and D(cfr["paid_back_total"]) == 0
     assert list(cfr["reasons"]) == ["TRANSACTION_REJECTED_BY_BROKER"]
+    g["cfo"] = cfo = cf["outcome"]
+    assert cfo["swaps"] == cf["resolved"] == g["cf_btc"][3] and D(cfo["deposited_usdc"]) == D(g["cf_btc"][4])
+    assert cfo["refunded_in_full"] == 1 and cfo["with_egress"] == cfo["swaps"] - 1
+    assert len(cfr["vault_to_traced_other"]) == 1 and len(cfr["vault_to_traced_other_redeposited"]) == 1, "text: one return"
+    g["cf_ret"] = cfr["vault_to_traced_other"][0]
+    g["cf_redep"] = cfr["vault_to_traced_other_redeposited"][0]
+    import csv as _csv
+    thor_rows = list(_csv.DictReader(open(os.path.join(HERE, "report", "evm_thorchain.csv"), encoding="utf-8")))
+    g["thor_example"] = max(thor_rows, key=lambda r: D(r["amount"]) * D(f["meta"]["prices_usd_2026_11_04"][r["asset"]]))
+    g["entry"] = {r["chain"] + ":" + r["address"]: r["entry_utc"]
+                  for r in _csv.DictReader(open(os.path.join(HERE, "report", "evm_wallets.csv"), encoding="utf-8"))}
     bt = f["btc_destinations"]
     assert bt["in_elliptic_09"] == bt["addresses"] == bt["in_living"] and bt["in_fbi"] == 0
     bl = f["usdc_blacklisted"]
     assert len(bl["detail"]) == 2 and all(d["gap_s"] > 0 for d in bl["detail"]), "text: two freezes, both after the USDC left"
+    assert all(d["sent_by_is_blacklister_role"] for d in bl["detail"]) and len({d["sent_by"] for d in bl["detail"]}) == 1
+    g["blacklister"] = bl["detail"][0]["sent_by"]
     ow = {(r[0], r[1]): r for r in f["cctp_onward"]}
     assert set(ow) == {("Avalanche", "Ethereum"), ("Ethereum", "Solana"), ("Avalanche", "Solana")}
     g["ow"] = ow
-    g["ow_total"] = sum(D(r[3]) for r in f["cctp_onward"])
+    g["ow_sent"] = {(r[0], r[1]): D(r[2]) for r in f["cctp_onward_sent"]}
+    g["ow_total"] = sum(g["ow_sent"].values())
+    g["ow_burned"] = sum(D(r[3]) for r in f["cctp_onward"])
     eg = f["exits_usd_by_group"]
     assert set(eg) <= {"Ethereum | THORChain", "Ethereum | Chainflip", "Avalanche | THORChain", "Avalanche | other service",
                        "Ethereum | wallet beyond depth", "Ethereum | other service", "Ethereum | Circle CCTP"}, sorted(eg)
     ls = f["lists"]
     g["seeds_eth"] = len({r["recipient"] for r in cc["rows"] if r["chain"] == "Ethereum"})
     g["seeds_avax"] = len({r["recipient"] for r in cc["rows"] if r["chain"] == "Avalanche"})
-    assert g["seeds_eth"] + g["seeds_avax"] == ls["seeds"] == 211
+    assert g["seeds_eth"] + g["seeds_avax"] == ls["seeds"] == 211 and ls["distinct"]["seeds"] == cc["recipients"]
+    assert f["nodes"]["core"] - ls["distinct"]["core"] == 5, "text: five addresses traced on both chains"
     assert all(c["block_time_match"] for c in ck["checks"])
     assert rp["offline_replay_identical"] and rp["network_calls"] == 0
     assert f["court_nft"]["first"][:10] == f["court_nft"]["last"][:10] == "2026-12-01"
@@ -188,7 +210,8 @@ def scheme(f, g, l):
     br = f["bridge"]["by_chain"]
     eth_usd = D(tn["Ethereum"]["net"]) * D(pr["ETH"])
     avax_usd = D(tn["Avalanche"]["net"]) * D(pr["AVAX"])
-    cf_ok = D(g["cf_btc"][4])
+    cf_ok = D(g["cfo"]["swapped_usdc"])          # accepted deposits net of Chainflip's refunds
+    cf_dep = D(g["cfo"]["deposited_usdc"])
     cfr = D(f["chainflip_rejected"]["usdc"])
     nb = f["btc_destinations"]["addresses"]
     cols = [
@@ -200,13 +223,14 @@ def scheme(f, g, l):
           "subtitle": t("получено %s ETH", "%s ETH received") % num(f["eth_accounting"]["eth_from_swaps_of_stablecoins"]), "kind": "service"},
          {"id": "va", "title": t("Обмен на AVAX (Velora)", "Swap to AVAX (Velora)"),
           "subtitle": t("получено %s AVAX", "%s AVAX received") % num(g["p_avax"][3]), "kind": "service"},
-         {"id": "cf", "title": t("Каналы Chainflip", "Chainflip channels"), "subtitle": t("депозиты %s USDC", "%s USDC deposited") % mln(cf_ok + cfr),
+         {"id": "cf", "title": t("Каналы Chainflip", "Chainflip channels"), "subtitle": t("%s USDC, отклонено %s" % (mln(cf_dep), mln(cfr)),
+                                                                               "%sM USDC, %sM rejected" % (num(cf_dep / D(10 ** 6), 2), num(cfr / D(10 ** 6), 2))),
           "kind": "service"},
          {"id": "cc", "title": t("Повторно через CCTP", "CCTP again"), "subtitle": "%s USDC" % num(g["ow_total"]), "kind": "service"}],
         [{"id": "thor", "title": "THORChain", "subtitle": t("%s ETH, %s AVAX нетто", "%s ETH, %s AVAX net")
           % (num(tn["Ethereum"]["net"]), num(tn["Avalanche"]["net"])), "kind": "service"},
          {"id": "cf2", "title": t("Chainflip: обмен на BTC", "Chainflip: swap to BTC"),
-          "subtitle": t("%s USDC, отклонено %s", "%s USDC, %s rejected") % (mln(cf_ok), mln(cfr)), "kind": "service"}],
+          "subtitle": t("%s USDC без возвратов", "%s USDC net of refunds") % mln(cf_ok), "kind": "service"}],
         [{"id": "btc", "title": t("Bitcoin: %s %s", "Bitcoin: %s addresses") % ((nb, addr_word(nb)) if l.lang == "ru" else (nb,)),
           "subtitle": t("все в Elliptic и Living List", "all in Elliptic and Living List"), "kind": "flagged"}],
     ]
@@ -215,13 +239,13 @@ def scheme(f, g, l):
     edges = [
         {"src": "eth", "dst": "ve", "label": "", "weight": w(g["stable_to_eth"])},
         {"src": "eth", "dst": "cf", "label": "", "weight": w(cf_ok + cfr)},
-        {"src": "eth", "dst": "cc", "label": "", "weight": w(ow[("Ethereum", "Solana")][3])},
+        {"src": "eth", "dst": "cc", "label": "", "weight": w(g["ow_sent"][("Ethereum", "Solana")])},
         {"src": "avax", "dst": "va", "label": "", "weight": w(g["p_avax"][2])},
-        {"src": "avax", "dst": "cc", "label": "", "weight": w(D(ow[("Avalanche", "Ethereum")][3]) + D(ow[("Avalanche", "Solana")][3]))},
+        {"src": "avax", "dst": "cc", "label": "", "weight": w(g["ow_sent"][("Avalanche", "Ethereum")] + g["ow_sent"][("Avalanche", "Solana")])},
         {"src": "ve", "dst": "thor", "label": "", "weight": w(eth_usd)},
         {"src": "va", "dst": "thor", "label": "", "weight": w(avax_usd)},
         {"src": "thor", "dst": "btc", "label": "", "weight": w(eth_usd + avax_usd)},
-        {"src": "cf", "dst": "cf2", "label": "", "weight": w(cf_ok + cfr)},
+        {"src": "cf", "dst": "cf2", "label": "", "weight": w(cf_ok)},
         {"src": "cf2", "dst": "btc", "label": "", "weight": w(cf_ok)},
     ]
     return cols, edges
@@ -235,6 +259,8 @@ def main(lang, out_pdf, svg_out=None):
     br, dw, nd, th, ea = f["bridge"], f["usdc_dwell"], f["nodes"], f["thorchain"], f["eth_accounting"]
     tn, cf, cfr, bt, ls, nft = th["net"], f["chainflip"], f["chainflip_rejected"], f["btc_destinations"], f["lists"], f["court_nft"]
     x, ch, bl, pr = f["burn_to_crosschain"], f["chronology"], f["usdc_blacklisted"]["detail"], f["meta"]["prices_usd_2026_11_04"]
+    xl, xe = x["from_latest_burn"], x["from_earliest_burn"]
+    assert xl["n"] == xe["n"] == x["deposits"] and x["no_prior_burn"] == 0
     e18 = th["eth_cumulative"]["2026-11-04 18:00"]
     ow = g["ow"]
     eg = f["exits_by_group"]
@@ -275,80 +301,100 @@ def main(lang, out_pdf, svg_out=None):
              num(cc["recipients"]), g["seeds_eth"], g["seeds_avax"], br["lag_min_s"], br["lag_max_s"],
              num(br["lag_median_s"]), num(br["fee_usdc"], 2))),
         t("От выпуска USDC до первого исходящего перевода USDC с адреса-получателя прошло в медиане %s с; у %s из %s "
-          "выпусков не более 10 минут, самое большее %s. Circle внесла в чёрный список USDC 2 из %s адресов-получателей. "
+          "выпусков не более 10 минут, самое большее %s. В чёрный список контракта USDC внесены 2 из %s адресов-получателей. "
           "Оба адреса внесены после того, как USDC с них ушёл: через %s и через %s после последнего исходящего перевода."
           % (num(dw["median_s"]), num(dw["within_10min"]), num(dw["n"]), dur(dw["max_s"]), num(cc["recipients"]),
              dur(bl_sorted[0]["gap_s"]), dur(bl_sorted[1]["gap_s"])),
           "The median time from a USDC mint to the first outgoing USDC transfer from the recipient was %s s; %s of %s "
-          "mints left within 10 minutes, the longest after %s. Circle blacklisted 2 of the %s recipient addresses. Both "
-          "were blacklisted after the USDC had left them: %s and %s after the last outgoing transfer."
+          "mints left within 10 minutes, the longest after %s. 2 of the %s recipient addresses were put on the USDC "
+          "contract's blacklist. Both were blacklisted after the USDC had left them: %s and %s after the last outgoing "
+          "transfer."
           % (num(dw["median_s"]), num(dw["within_10min"]), num(dw["n"]), dur(dw["max_s"]), num(cc["recipients"]),
              dur(bl_sorted[0]["gap_s"]), dur(bl_sorted[1]["gap_s"]))),
         t("Кошельки трассировки обменяли стейблкоины на ETH и AVAX. В Ethereum %s USDC, DAI и USDT обменяны на %s ETH, в "
-          "том числе %s USDC на %s ETH в %s обменах. %s транзакций обмена в Ethereum вызывали контракт Velora Delta, "
-          "адрес которого указан в документации Velora: кошелёк подписывает заявку, транзакцию отправляет исполнитель. "
-          "В Avalanche %s USDC обменяны на %s AVAX в %s обменах через Velora Augustus v6.2."
+          "том числе %s USDC на %s ETH в %s обменах. %s транзакций обмена в Ethereum вызывали контракт Velora Delta "
+          "(адрес по документации Velora): кошелёк подписывает заявку, исполнение заявки предоставляет сторонний "
+          "исполнитель (solver); %s из этих транзакций отправило третье лицо. В Avalanche %s USDC обменяны на %s AVAX в "
+          "%s обменах через Velora Augustus v6.2."
           % (num(g["stable_to_eth"]), num(ea["eth_from_swaps_of_stablecoins"]), num(g["p_eth"][2]), num(g["p_eth"][3]),
-             num(g["p_eth"][1]), num(g["n_delta"]), num(g["p_avax"][2]), num(g["p_avax"][3]), num(g["p_avax"][1])),
+             num(g["p_eth"][1]), num(g["n_delta"]), num(g["n_delta"] - f["delta_sent_by_wallet"]), num(g["p_avax"][2]),
+             num(g["p_avax"][3]), num(g["p_avax"][1])),
           "The traced wallets swapped stablecoins for ETH and AVAX. On Ethereum %s USDC, DAI and USDT were swapped for "
           "%s ETH, including %s USDC for %s ETH in %s swaps. %s swap transactions on Ethereum called the Velora Delta "
-          "contract listed in Velora's documentation: the wallet signs an order and a solver sends the transaction. On "
-          "Avalanche %s USDC were swapped for %s AVAX in %s swaps through Velora Augustus v6.2."
+          "contract (address per Velora's documentation): the wallet signs an order and a third-party solver provides "
+          "the fill; a third party sent %s of these transactions. On Avalanche %s USDC were swapped for %s AVAX in %s "
+          "swaps through Velora Augustus v6.2."
           % (num(g["stable_to_eth"]), num(ea["eth_from_swaps_of_stablecoins"]), num(g["p_eth"][2]), num(g["p_eth"][3]),
-             num(g["p_eth"][1]), num(g["n_delta"]), num(g["p_avax"][2]), num(g["p_avax"][3]), num(g["p_avax"][1]))),
-        t("Основная часть средств выведена в сеть Bitcoin через сервисы межсетевого обмена THORChain и Chainflip. В "
+             num(g["p_eth"][1]), num(g["n_delta"]), num(g["n_delta"] - f["delta_sent_by_wallet"]), num(g["p_avax"][2]),
+             num(g["p_avax"][3]), num(g["p_avax"][1]))),
+        t("Основная часть средств внесена в сервисы межсетевого обмена THORChain и Chainflip с заказом выплаты в BTC. В "
           "THORChain внесено %s ETH (%s депозита) и %s AVAX (%s депозитов). THORChain вернул в кошельки трассировки %s ETH "
           "и %s AVAX; за вычетом возвратов внесено %s ETH и %s AVAX. Во всех %s депозитах в memo указан актив "
-          "назначения b; по документации THORChain это BTC.BTC. Через депозитные каналы Chainflip %s USDC обменяны на "
-          "BTC в %s обменах."
+          "назначения b; по документации THORChain это BTC.BTC. В депозитные каналы Chainflip принято %s USDC для "
+          "обмена на BTC (%s %s). По %s из них Chainflip вернул %s USDC, по одному целиком; за вычетом возвратов "
+          "обменено %s USDC, к выплате по данным API Chainflip %s BTC."
           % (num(g["th_eth"][4], 1), g["th_eth"][3], num(g["th_avax"][4]), g["th_avax"][3], num(g["ref_eth"][4], 1),
              num(g["ref_avax"][4]), num(tn[E]["net"], 1), num(tn["Avalanche"]["net"]), th["deposits"],
-             mln(g["cf_btc"][4]), g["cf_btc"][3]),
-          "Most of the funds left for the Bitcoin network through the cross-chain swap services THORChain and Chainflip. "
+             mln(g["cfo"]["deposited_usdc"]), g["cfo"]["swaps"], ru_plural(g["cfo"]["swaps"], "депозит", "депозита", "депозитов"),
+             g["cfo"]["refunded"], num(g["cfo"]["refund_usdc"]), mln(g["cfo"]["swapped_usdc"]), num(g["cfo"]["egress_btc"], 2)),
+          "Most of the funds went into the cross-chain swap services THORChain and Chainflip with orders to pay out BTC. "
           "%s ETH (%s deposits) and %s AVAX (%s deposits) went into THORChain. THORChain refunded %s ETH and %s AVAX to "
           "the traced wallets; net of refunds, %s ETH and %s AVAX were deposited. The memo of all %s deposits names the "
-          "destination asset b, which THORChain's documentation defines as BTC.BTC. Through Chainflip deposit channels "
-          "%s USDC were swapped for BTC in %s swaps."
+          "destination asset b, which THORChain's documentation defines as BTC.BTC. Chainflip deposit channels accepted "
+          "%s USDC for swaps to BTC (%s deposits). For %s of them Chainflip refunded %s USDC, one in full; net of refunds "
+          "%s USDC were swapped, and Chainflip's API shows %s BTC to be paid out."
           % (num(g["th_eth"][4], 1), g["th_eth"][3], num(g["th_avax"][4]), g["th_avax"][3], num(g["ref_eth"][4], 1),
              num(g["ref_avax"][4]), num(tn[E]["net"], 1), num(tn["Avalanche"]["net"]), th["deposits"],
-             mln(g["cf_btc"][4]), g["cf_btc"][3])),
-        t("THORChain и Chainflip указали для выплаты BTC %s адреса в сети Bitcoin. Все %s есть в блок-листе Elliptic и "
-          "в Living List, списке адресов, который заявитель публикует по приказу суда ADGM. В перечне ФБР от 31.10.2026 "
-          "их нет. Из %s кошельков трассировки в Ethereum и Avalanche в блок-листе Elliptic %s, в Living List %s."
-          % (bt["addresses"], bt["addresses"], nd["core"], ls["core_in_e09"], ls["core_in_living"]),
+             mln(g["cfo"]["deposited_usdc"]), g["cfo"]["swaps"], g["cfo"]["refunded"], num(g["cfo"]["refund_usdc"]),
+             mln(g["cfo"]["swapped_usdc"]), num(g["cfo"]["egress_btc"], 2))),
+        t("В депозитах THORChain и Chainflip для выплаты BTC указаны %s адреса в сети Bitcoin. Все %s есть в блок-листе "
+          "Elliptic и в Living List, списке адресов, который заявитель публикует по приказу суда ADGM. В перечне ФБР от "
+          "31.10.2026 их нет. Из %s кошельков трассировки в Ethereum и Avalanche (%s %s) в блок-листе "
+          "Elliptic %s, в Living List %s."
+          % (bt["addresses"], bt["addresses"], nd["core"], ls["distinct"]["core"],
+             ru_plural(ls["distinct"]["core"], "различный адрес", "различных адреса", "различных адресов"),
+             ls["core_in_e09"], ls["core_in_living"]),
           "THORChain and Chainflip were instructed to pay BTC to %s Bitcoin addresses. All %s are in Elliptic's "
           "blocklist and in the Living List, the list of addresses the applicant publishes under the ADGM court order. "
-          "None is in the FBI list of 31.10.2026. Of the %s traced wallets on Ethereum and Avalanche, %s are in "
-          "Elliptic's blocklist and %s in the Living List."
-          % (bt["addresses"], bt["addresses"], nd["core"], ls["core_in_e09"], ls["core_in_living"])),
+          "None is in the FBI list of 31.10.2026. Of the %s traced wallets on Ethereum and Avalanche (%s distinct "
+          "addresses), %s are in Elliptic's blocklist and %s in the Living List."
+          % (bt["addresses"], bt["addresses"], nd["core"], ls["distinct"]["core"], ls["core_in_e09"], ls["core_in_living"])),
         t("Брокер Chainflip отклонил %s депозитов на %s USDC (причина в API Chainflip: TRANSACTION_REJECTED_BY_BROKER). "
-          "Средства из этих каналов перенесены в Vault Chainflip. На кошельки, сделавшие депозиты, до 30.11.2026 они не "
-          "возвращены." % (cfr["n"], num(cfr["usdc"])),
+          "Средства из этих каналов перенесены в Vault Chainflip, возврата по ним API Chainflip не показывает. Через %s "
+          "после отклонённого депозита на %s USDC Vault перевёл %s USDC на другой кошелёк трассировки, и тот внёс эту "
+          "сумму в канал Chainflip повторно; этот депозит принят." % (cfr["n"], num(cfr["usdc"]),
+          dur(ts(g["cf_ret"][1]) - ts(g["cf_ret"][4][1])), num(g["cf_ret"][4][2], 2), num(g["cf_ret"][2], 2)),
           "The Chainflip broker rejected %s deposits of %s USDC (reason in Chainflip's API: "
-          "TRANSACTION_REJECTED_BY_BROKER). The funds were moved from these channels into the Chainflip Vault. They were "
-          "not paid back to the depositing wallets by 30.11.2026." % (cfr["n"], num(cfr["usdc"]))),
+          "TRANSACTION_REJECTED_BY_BROKER). The funds were moved from these channels into the Chainflip Vault, and "
+          "Chainflip's API shows no refund for them. The Vault sent %s USDC to another traced wallet %s after a "
+          "rejected deposit of %s USDC, and that wallet deposited the amount into a Chainflip channel again; that deposit "
+          "was accepted." % (cfr["n"], num(cfr["usdc"]), num(g["cf_ret"][2], 2), dur(ts(g["cf_ret"][1]) - ts(g["cf_ret"][4][1])),
+                             num(g["cf_ret"][4][2], 2))),
         t("С данными сверены утверждения Elliptic (раздел 8). Маршрут «SOL продан за USDC, USDC переведён в Ethereum, "
           "обменян на ETH и затем на биткоин» подтверждается. Описание «each batch taking about an hour» совпало "
-          "частично: от сжигания USDC в Solana до депозита в THORChain или Chainflip прошло не более часа в %s из %s "
-          "случаев, медиана %s. Оценка «к вечеру 4 ноября около 12 200 ETH, в основном от продажи SOL, прошло через "
-          "THORChain в биткоин» не совпала: кошельки трассировки к 18:00 UTC 4 ноября внесли в THORChain %s ETH за "
-          "вычетом возвратов." % (x["within_1h"], x["n"], dur(x["median_s"]), num(e18["net"])),
+          "частично. Какое сжигание USDC в Solana оплатило депозит в THORChain или Chainflip, по данным не "
+          "установить. От последнего сжигания перед депозитом прошло не более часа в %s из %s случаев, от первого сжигания — в %s. "
+          "Оценка «к вечеру 4 ноября около 12 200 ETH, в основном от продажи SOL, прошло через THORChain в биткоин» не "
+          "совпала: кошельки трассировки к 18:00 UTC 4 ноября внесли в THORChain %s ETH за вычетом возвратов."
+          % (xl["within_1h"], xl["n"], xe["within_1h"], num(e18["net"])),
           "Elliptic's statements were checked against the data (section 8). The route \"SOL sold for USDC, USDC bridged "
           "to Ethereum, swapped for ETH and then for bitcoin\" is confirmed. \"Each batch taking about an hour\" matches "
-          "partly: from the USDC burn on Solana to a deposit into THORChain or Chainflip took up to an hour in %s of %s "
-          "cases, median %s. The estimate \"by the evening of November 4 about 12,200 ETH, most of it from the sale of "
-          "SOL, had gone through THORChain into bitcoin\" does not match: by 18:00 UTC on November 4 the traced wallets "
-          "had deposited %s ETH net of refunds into THORChain." % (x["within_1h"], x["n"], dur(x["median_s"]), num(e18["net"]))),
+          "partly. Which USDC burn on Solana paid for a given deposit into THORChain or Chainflip cannot be established "
+          "from the data. Measured from the latest burn before the deposit, up to an hour passed in %s of %s cases; "
+          "measured from the earliest, in %s. The estimate \"by the evening of November 4 about 12,200 ETH, most of it "
+          "from the sale of SOL, had gone through THORChain into bitcoin\" does not match: by 18:00 UTC on November 4 the "
+          "traced wallets had deposited %s ETH net of refunds into THORChain."
+          % (xl["within_1h"], xl["n"], xe["within_1h"], num(e18["net"]))),
         t("18 ноября 2026 г. суд первой инстанции ADGM (Абу-Даби) по заявлению Nest Clearing and Custody Limited вынес "
-          "приказ о всемирном замораживании активов и приказ о запрете распоряжения похищенными активами с обязанностью "
-          "их передачи. Пункт 32 второго приказа разрешает вручать документы неизвестным ответчикам транзакцией нулевой "
-          "стоимости с уведомлением и ссылкой. 1 декабря с %s по %s UTC на %s из %s кошельков трассировки в Ethereum "
+          "приказ о запрете распоряжения похищенными активами с обязанностью их передачи и приказ о всемирном "
+          "замораживании активов и предоставлении информации. Пункт 32 первого из них разрешает вручать документы "
+          "неизвестным ответчикам транзакцией нулевой стоимости с уведомлением и ссылкой на адреса из приложения C. 1 декабря с %s по %s UTC на %s из %s кошельков трассировки в Ethereum "
           "пришёл NFT «Court Notice» с номером дела ADGMCFI-PCA-2026-007 и хэшем опубликованного пакета документов суда. "
           "Отправителя NFT по данным блокчейна установить нельзя (раздел 10)." % (nft["first"][11:16], nft["last"][11:16], nft["core_received"], nft["core_eth"]),
           "On 18 November 2026 the ADGM Court of First Instance (Abu Dhabi), on the application of Nest Clearing and "
-          "Custody Limited, made a worldwide freezing injunction and a proprietary injunction and delivery up order. "
-          "Para 32 of the latter permits serving persons unknown by a transaction of nil value carrying a notice and a "
-          "link. On 1 December between %s and %s UTC, %s of the %s traced wallets on Ethereum received a \"Court Notice\" "
+          "Custody Limited, made a proprietary injunction and delivery up order and a worldwide freezing injunction and "
+          "information order. Para 32 of the former permits serving persons unknown by a transaction of nil value carrying "
+          "a notice and a link, sent to the addresses in Schedule C. On 1 December between %s and %s UTC, %s of the %s traced wallets on Ethereum received a \"Court Notice\" "
           "NFT bearing case number ADGMCFI-PCA-2026-007 and the hash of the published court document bundle. The sender "
           "of the NFT cannot be established from blockchain data (section 10)." % (nft["first"][11:16], nft["last"][11:16], nft["core_received"], nft["core_eth"])),
     ]
@@ -360,12 +406,14 @@ def main(lang, out_pdf, svg_out=None):
     story.append(P(t(
         "Предмет справки составляют переводы в сетях Ethereum и Avalanche C-Chain начиная с %s адресов, на которые выпущен "
         "USDC после сжигания в Solana (часть 1, раздел о мосте Circle CCTP), за период с 29.10.2026 20:00 UTC по "
-        "30.11.2026 00:00 UTC. Источники справки приведены в таблице. Копии источников и даты их открытия указаны "
-        "в файле sources/evm_sources.md репозитория." % num(ls["seeds"]),
+        "30.11.2026 00:00 UTC. Адрес считается отдельно в каждой сети: различных адресов %s, один получал USDC в обеих "
+        "сетях. Источники справки приведены в таблице. Копии источников и даты их открытия указаны в файле "
+        "sources/evm_sources.md репозитория." % (num(ls["seeds"]), num(ls["distinct"]["seeds"])),
         "The report covers transfers on Ethereum and Avalanche C-Chain starting from the %s addresses that received "
         "USDC minted after the burns on Solana (part 1, the Circle CCTP section), from 29.10.2026 20:00 UTC to "
-        "30.11.2026 00:00 UTC. It relies on the sources in the table. Copies and access dates are listed in "
-        "sources/evm_sources.md in the repository." % num(ls["seeds"])), st["p"]))
+        "30.11.2026 00:00 UTC. An address is counted separately on each chain: there are %s distinct addresses, one of "
+        "which received USDC on both chains. The report relies on the sources in the table. Copies and access dates are "
+        "listed in sources/evm_sources.md in the repository." % (num(ls["seeds"]), num(ls["distinct"]["seeds"]))), st["p"]))
     rows = [[t("Источник", "Source"), t("Сведения", "Data"), t("Использование", "Use")],
             [link(URL["routescan"], "Routescan API"),
              t("переводы токенов, транзакции, внутренние транзакции, код и имена контрактов",
@@ -381,8 +429,8 @@ def main(lang, out_pdf, svg_out=None):
             [link(URL["chainflip"], t("Chainflip, адреса", "Chainflip, addresses")), t("адрес Vault в Ethereum", "Vault address on Ethereum"),
              t("опознание депозитных каналов", "identifying deposit channels")],
             [link(URL["chainflip_scan"], t("API обозревателя Chainflip", "Chainflip explorer API")),
-             t("обмен по хэшу депозита: актив и адрес назначения, отказ брокера",
-               "swap by deposit hash: destination asset and address, broker rejection"),
+             t("обмен по хэшу депозита: актив и адрес назначения, выплата, возврат, отказ брокера",
+               "swap by deposit hash: destination asset and address, payout, refund, broker rejection"),
              t("куда выплачены средства из каналов", "where channel deposits were paid out")],
             [link(URL["thor_api"], "THORChain API"), t("адреса роутеров (inbound_addresses)", "router addresses (inbound_addresses)"),
              t("опознание депозитов и возвратов", "identifying deposits and refunds")],
@@ -393,9 +441,11 @@ def main(lang, out_pdf, svg_out=None):
                "article on the theft as updated on 03.12.2026; blocklist of 09.12.2026"),
              t("сверка (раздел 8)", "reconciliation (section 8)")],
             [link(URL["adgm"], t("Документы суда ADGM", "ADGM court documents")),
-             t("приказы от 18.11.2026 по делу ADGMCFI-PCA-2026-007", "orders of 18.11.2026 in ADGMCFI-PCA-2026-007"),
+             t("приказы от 18.11.2026 по делу ADGMCFI-PCA-2026-007, Particulars of Claim от 29.11.2026",
+               "orders of 18.11.2026 in ADGMCFI-PCA-2026-007, Particulars of Claim of 29.11.2026"),
              t("правовая часть (раздел 10)", "legal part (section 10)")],
-            [link(URL["living"], "Living List"), t("%s строк на 09.12.2026" % num(ls["living_rows"]), "%s rows as of 09.12.2026" % num(ls["living_rows"])),
+            [link(URL["living"], "Living List"), t("%s %s на 09.12.2026" % (num(ls["living_rows"]), ru_plural(ls["living_rows"], "строка", "строки", "строк")),
+                                                   "%s rows as of 09.12.2026" % num(ls["living_rows"])),
              t("сверка (раздел 8)", "reconciliation (section 8)")]]
     story.append(table(rows, [W * 0.26, W * 0.44, W * 0.30], st))
 
@@ -403,17 +453,22 @@ def main(lang, out_pdf, svg_out=None):
     story.append(P(t("2. Метод трассировки", "2. Tracing method"), st["h1"]))
     story.append(P(t(
         "Правила те же, что в части 1. Обход идёт от %s адресов-получателей (уровень 0) на три уровня. Исходящий перевод "
-        "отслеживаемого актива не меньше порога добавляет получателя в следующий уровень. Пороги соответствуют примерно "
-        "10 000 долларов США по дневным курсам CoinGecko на 04.11.2026 (ETH %s, AVAX %s, BTC %s доллара): 10 000 USDC, "
-        "USDT, DAI или USDS; 4 ETH, WETH или dETH; 1 000 AVAX или WAVAX; 0,1 WBTC или BTC.b. Сумма на ребре равна сумме "
-        "перевода; средства внутри кошелька на похищенные и прочие не делятся."
-        % (num(ls["seeds"]), num(pr["ETH"], 2), num(pr["AVAX"], 2), num(pr["BTC"], 2)),
+        "отслеживаемого актива не меньше порога добавляет получателя в следующий уровень. Пороги: 10\u00a0000 USDC, USDT, DAI "
+        "или USDS; 4 ETH, WETH, WETH.e или dETH; 1\u00a0000 AVAX или WAVAX; 0,1 WBTC или BTC.b. По дневным курсам CoinGecko "
+        "на 04.11.2026 (ETH %s, AVAX %s, BTC %s доллара) это от %s до 10\u00a0000 долларов США. Переводы меньше нижнего "
+        "порога (100 USDC, USDT, DAI или USDS; 0,05 ETH, WETH, WETH.e или dETH; 10 AVAX или WAVAX; 0,001 WBTC или BTC.b) "
+        "остаются в данных, но не считаются выходом средств и не учитываются в сроках первого исходящего перевода. Сумма "
+        "на ребре равна сумме перевода; средства внутри кошелька на похищенные и прочие не делятся."
+        % (num(ls["seeds"]), num(pr["ETH"], 2), num(pr["AVAX"], 2), num(pr["BTC"], 2), num(D("0.1") * D(pr["BTC"]))),
         "The rules are those of part 1. The walk starts at the %s recipient addresses (level 0) and goes three levels "
         "deep. An outgoing transfer of a tracked asset at or above the threshold adds its recipient to the next level. "
-        "Thresholds equal about 10,000 US dollars at CoinGecko daily prices of 04.11.2026 (ETH %s, AVAX %s, BTC %s "
-        "dollars): 10,000 USDC, USDT, DAI or USDS; 4 ETH, WETH or dETH; 1,000 AVAX or WAVAX; 0.1 WBTC or BTC.b. The "
-        "amount on an edge is the amount of the transfer: the report does not split funds inside a wallet into stolen "
-        "and other." % (num(ls["seeds"]), num(pr["ETH"], 2), num(pr["AVAX"], 2), num(pr["BTC"], 2))), st["p"]))
+        "Thresholds: 10,000 USDC, USDT, DAI or USDS; 4 ETH, WETH, WETH.e or dETH; 1,000 AVAX or WAVAX; 0.1 WBTC or "
+        "BTC.b. At CoinGecko daily prices of 04.11.2026 (ETH %s, AVAX %s, BTC %s dollars) this is %s to 10,000 US "
+        "dollars. Transfers below the lower limit (100 USDC, USDT, DAI or USDS; 0.05 ETH, WETH, WETH.e or dETH; 10 AVAX "
+        "or WAVAX; 0.001 WBTC or BTC.b) stay in the data but are not counted as exits or in the time to the first "
+        "outgoing transfer. The amount on an edge is the amount of the transfer: the report does not split funds inside "
+        "a wallet into stolen and other." % (num(ls["seeds"]), num(pr["ETH"], 2), num(pr["AVAX"], 2), num(pr["BTC"], 2),
+                                            num(D("0.1") * D(pr["BTC"])))), st["p"]))
     story.append(P(t(
         "Дальше по цепочке идут только обычные кошельки: адреса без кода контракта и адреса с делегированием EIP-7702. "
         "Контракты (децентрализованные биржи, мосты, депозитные каналы) считаются конечными точками. Кошелёк, получивший "
@@ -431,20 +486,24 @@ def main(lang, out_pdf, svg_out=None):
         "as address poisoning; such transfers do not extend the trace."), st["p"]))
     story.append(P(t(
         "Получено %s адресов, развёрнуто %s кошельков. Время входа есть у %s: уровень 0 — %s, уровень 1 — %s, уровень 2 — "
-        "%s, уровень 3 — %s; в Ethereum %s, в Avalanche %s. Это кошельки трассировки. Остальные %s развёрнутых кошельков "
+        "%s, уровень 3 — %s; в Ethereum %s, в Avalanche %s. Это кошельки трассировки; %s адресов есть в обеих сетях, "
+        "различных адресов %s. Остальные %s развёрнутых кошельков "
         "связаны с трассировкой только переводами, совершёнными до поступления средств. История каждого развёрнутого "
         "кошелька за период получена полностью. У %s из %s кошельков трассировки первая транзакция за всю историю "
         "совершена после начала хищения (29.10.2026 20:05 UTC по Elliptic)."
         % (num(nd["all_nodes"]), num(nd["expanded"]), num(nd["core"]), nd["by_depth"]["0"], nd["by_depth"]["1"],
-           nd["by_depth"]["2"], nd["by_depth"]["3"], nd["chains"][E], nd["chains"]["Avalanche"], nd["expanded"] - nd["core"],
+           nd["by_depth"]["2"], nd["by_depth"]["3"], nd["chains"][E], nd["chains"]["Avalanche"],
+           nd["core"] - ls["distinct"]["core"], ls["distinct"]["core"], nd["expanded"] - nd["core"],
            num(nd["fresh"]), num(nd["core"])),
         "The trace has %s addresses; %s wallets were expanded. %s have an entry time: level 0: %s, level 1: %s, "
-        "level 2: %s, level 3: %s; %s on Ethereum, %s on Avalanche. These are the traced wallets. The other %s expanded "
+        "level 2: %s, level 3: %s; %s on Ethereum, %s on Avalanche. These are the traced wallets; %s addresses are "
+        "traced on both chains, so there are %s distinct addresses. The other %s expanded "
         "wallets are linked to the trace only by transfers made before the traced funds arrived. The full history of "
         "every expanded wallet for the period was retrieved. %s of the %s traced wallets made their first transaction "
         "ever after the theft began (29.10.2026 20:05 UTC according to Elliptic)."
         % (num(nd["all_nodes"]), num(nd["expanded"]), num(nd["core"]), nd["by_depth"]["0"], nd["by_depth"]["1"],
-           nd["by_depth"]["2"], nd["by_depth"]["3"], nd["chains"][E], nd["chains"]["Avalanche"], nd["expanded"] - nd["core"],
+           nd["by_depth"]["2"], nd["by_depth"]["3"], nd["chains"][E], nd["chains"]["Avalanche"],
+           nd["core"] - ls["distinct"]["core"], ls["distinct"]["core"], nd["expanded"] - nd["core"],
            num(nd["fresh"]), num(nd["core"]))), st["p"]))
 
     # ---------------------------------------------------------------- 3. chronology
@@ -456,14 +515,14 @@ def main(lang, out_pdf, svg_out=None):
         (ch["first_swap"], t("Первый обмен в кошельках трассировки", "First swap in the traced wallets")),
         (ch["thor_first"]["Avalanche"], t("Первый депозит AVAX в THORChain", "First AVAX deposit into THORChain")),
         (ch["thor_first"][E], t("Первый депозит ETH в THORChain", "First ETH deposit into THORChain")),
-        (bl[0]["blacklisted_utc"], t("Circle вносит в чёрный список USDC адрес %s", "Circle blacklists %s for USDC")
+        (bl[0]["blacklisted_utc"], t("Адрес %s внесён в чёрный список USDC", "%s put on the USDC blacklist")
          % acc(E, bl[0]["node"].split(":")[1])),
         (ch["cf_first"], t("Первый депозит в канал Chainflip", "First deposit into a Chainflip channel")),
         (cfr["first"], t("Первый депозит, отклонённый брокером Chainflip", "First deposit rejected by the Chainflip broker")),
         (cfr["last"], t("Последний депозит в канал Chainflip (отклонён брокером)", "Last deposit into a Chainflip channel (rejected by the broker)")),
         (ch["last_burn"], t("Последнее сжигание USDC в Solana (часть 1)", "Last USDC burn on Solana (part 1)")),
         (ch["last_mint"], t("Последний выпуск USDC в сети назначения", "Last USDC mint on a destination chain")),
-        (bl[1]["blacklisted_utc"], t("Circle вносит в чёрный список USDC адрес %s", "Circle blacklists %s for USDC")
+        (bl[1]["blacklisted_utc"], t("Адрес %s внесён в чёрный список USDC", "%s put on the USDC blacklist")
          % acc(E, bl[1]["node"].split(":")[1])),
         (e18 and "2026-11-04 18:00:00", t("К этому моменту в THORChain внесено %s ETH за вычетом возвратов",
                                            "By this time %s ETH net of refunds had been deposited into THORChain") % num(e18["net"])),
@@ -512,16 +571,18 @@ def main(lang, out_pdf, svg_out=None):
     story.append(P(t(
         "От выпуска до первого исходящего перевода USDC с того же адреса прошло: медиана %s с, у 90 %% выпусков не более "
         "%s с, у %s из %s не более 10 минут, самое большее %s. Контракт USDC в Ethereum (реализация FiatTokenV2_2, "
-        "исходный код верифицирован) содержит функцию blacklist, которой Circle запрещает адресу переводы USDC, и "
-        "функцию isBlacklisted для проверки. Проверка всех %s адресов-получателей на блоке %s Ethereum и блоке %s "
-        "Avalanche дала два адреса в чёрном списке:"
+        "исходный код верифицирован) содержит функцию blacklist и функцию isBlacklisted для проверки. Функции перевода "
+        "отклоняют перевод, если в чёрном списке отправитель или получатель. Вызывать blacklist может только адрес с "
+        "ролью blacklister, которую назначает владелец контракта (функция updateBlacklister). Проверка всех %s "
+        "адресов-получателей на блоке %s Ethereum и блоке %s Avalanche дала два адреса в чёрном списке:"
         % (num(dw["median_s"]), num(dw["p90_s"]), num(dw["within_10min"]), num(dw["n"]), dur(dw["max_s"]),
            num(cc["recipients"]), f["usdc_blacklisted"]["blocks_at_check"][E], f["usdc_blacklisted"]["blocks_at_check"]["Avalanche"]),
         "From the mint to the first outgoing USDC transfer from the same address: median %s s, 90%% of mints within %s "
         "s, %s of %s within 10 minutes, the longest %s. The USDC contract on Ethereum (implementation FiatTokenV2_2, "
-        "verified source) has a blacklist function with which Circle bars an address from transferring USDC, and an "
-        "isBlacklisted function to check it. Checking all %s recipient addresses at Ethereum block %s and Avalanche "
-        "block %s found two blacklisted addresses:"
+        "verified source) has a blacklist function and an isBlacklisted function to check it. Its transfer functions "
+        "reject a transfer if the sender or the recipient is blacklisted. Only the address holding the blacklister role, "
+        "which the contract owner assigns (updateBlacklister), can call blacklist. Checking all %s recipient addresses "
+        "at Ethereum block %s and Avalanche block %s found two blacklisted addresses:"
         % (num(dw["median_s"]), num(dw["p90_s"]), num(dw["within_10min"]), num(dw["n"]), dur(dw["max_s"]),
            num(cc["recipients"]), f["usdc_blacklisted"]["blocks_at_check"][E], f["usdc_blacklisted"]["blocks_at_check"]["Avalanche"])), st["p"]))
     rows = [[t("Адрес", "Address"), t("Последний исходящий USDC", "Last outgoing USDC"), t("Внесён в чёрный список", "Blacklisted"),
@@ -531,34 +592,41 @@ def main(lang, out_pdf, svg_out=None):
                      link(ETH_EXPL + "/tx/" + d_["tx"], day(d_["blacklisted_utc"])), dur(d_["gap_s"])])
     story.append(table(rows, [W * 0.30, W * 0.25, W * 0.27, W * 0.18], st))
     story.append(P(t(
-        "Время внесения взято из события Blacklisted контракта USDC. На момент проверки на обоих адресах USDC нет. "
+        "Время внесения взято из события Blacklisted контракта USDC. Обе транзакции внесения отправил адрес %s, который "
+        "на момент проверки занимает в контракте роль blacklister. На момент проверки на обоих адресах USDC нет. "
         "Часть USDC в Ethereum обменяна на DAI: %s обменов, %s USDC на %s DAI. В исходном коде контракта DAI (Dai.sol, "
         "верифицирован) в функциях перевода между держателями проверяются только баланс и разрешение на списание; функции rely и deny "
         "меняют список администраторов. Функции, которая запрещает переводы с адреса держателя, в этом коде нет."
-        % (g["usdc_to_dai"][1], num(g["usdc_to_dai"][2]), num(g["usdc_to_dai"][3])),
-        "The time comes from the Blacklisted event of the USDC contract. At the time of the check neither address held "
-        "USDC. Part of the USDC on Ethereum was swapped for DAI: %s swaps, %s USDC for %s DAI. In the source code of the "
+        % (acc(E, g["blacklister"]), g["usdc_to_dai"][1], num(g["usdc_to_dai"][2]), num(g["usdc_to_dai"][3])),
+        "The time comes from the Blacklisted event of the USDC contract. Both blacklisting transactions were sent by "
+        "%s, which holds the contract's blacklister role at the time of the check. At the time of the check neither "
+        "address held USDC. Part of the USDC on Ethereum was swapped for DAI: %s swaps, %s USDC for %s DAI. In the source code of the "
         "DAI contract (Dai.sol, verified) transfers between holders check only the balance and the allowance; the rely "
         "and deny functions change the list of administrators. That code has no function barring a holder's address "
-        "from transferring." % (g["usdc_to_dai"][1], num(g["usdc_to_dai"][2]), num(g["usdc_to_dai"][3]))), st["p"]))
+        "from transferring." % (acc(E, g["blacklister"]), g["usdc_to_dai"][1], num(g["usdc_to_dai"][2]),
+                                num(g["usdc_to_dai"][3]))), st["p"]))
 
     # ---------------------------------------------------------------- 5. swaps
     story.append(P(t("5. Обмены", "5. Swaps"), st["h1"]))
     story.append(P(t(
         "Обменом считается транзакция, в которой у кошелька трассировки уменьшился остаток одного отслеживаемого актива "
         "и увеличился остаток другого. Таких транзакций %s. Транзакцию отправил сам кошелёк в %s случаях, в остальных "
-        "её отправило третье лицо. %s транзакций в Ethereum вызывали контракт Velora Delta: кошелёк подписывает заявку "
-        "на обмен, исполнитель заявки отправляет транзакцию и платит комиссию сети. %s в Avalanche %s "
+        "её отправило третье лицо. %s транзакций в Ethereum вызывали контракт Velora Delta. По документации Velora "
+        "контракт проверяет подписанные заявки на обмен и исполняет выигравшее предложение стороннего исполнителя "
+        "(solver) через Portikus. %s из этих транзакций отправил сам кошелёк (вызов depositNativeAndPreSign: внесение "
+        "ETH под заявку), остальные отправило третье лицо. %s в Avalanche %s "
         "контракт Velora Augustus v6.2. Адреса обоих контрактов указаны в документации Velora."
-        % (num(f["swaps"]["count"]), num(f["swaps_signed_by_wallet"]), num(g["n_delta"]),
+        % (num(f["swaps"]["count"]), num(f["swaps_signed_by_wallet"]), num(g["n_delta"]), f["delta_sent_by_wallet"],
            "%s %s" % (g["n_aug"], ru_plural(g["n_aug"], "транзакция", "транзакции", "транзакций")),
            "вызывала" if ru_plural(g["n_aug"], 1, 2, 2) == 1 else "вызывали"),
         "A swap is a transaction in which a traced wallet's balance of one tracked asset fell and of another rose. "
         "There are %s such transactions. The wallet sent the transaction itself in %s cases; in the rest a third party "
-        "sent it. %s transactions on Ethereum called the Velora Delta contract: the wallet signs a swap order, a solver "
-        "sends the transaction and pays the network fee. %s transactions on Avalanche called the Velora Augustus v6.2 "
-        "contract. Both addresses are listed in Velora's documentation."
-        % (num(f["swaps"]["count"]), num(f["swaps_signed_by_wallet"]), num(g["n_delta"]), num(g["n_aug"]))), st["p"]))
+        "sent it. %s transactions on Ethereum called the Velora Delta contract. According to Velora's documentation the "
+        "contract validates signed swap orders and executes the winning fill of a third-party solver through Portikus. "
+        "The wallet itself sent %s of these transactions (depositNativeAndPreSign: depositing ETH for an order); a third "
+        "party sent the rest. %s transactions on Avalanche called the Velora Augustus v6.2 contract. Both addresses are "
+        "listed in Velora's documentation." % (num(f["swaps"]["count"]), num(f["swaps_signed_by_wallet"]), num(g["n_delta"]),
+                                               f["delta_sent_by_wallet"], num(g["n_aug"]))), st["p"]))
     VENUE = {"GenericSwapExecutor": t("Velora Delta (исполнитель GenericSwapExecutor)", "Velora Delta (GenericSwapExecutor)"),
              "GPv2Settlement": "CoW Protocol (GPv2Settlement)", "AugustusV6": "Velora Augustus v6.2",
              "PoolManager, UniswapV3Pool": "Uniswap", "unverified contract": t("неверифицированный контракт", "unverified contract"),
@@ -580,11 +648,14 @@ def main(lang, out_pdf, svg_out=None):
     story.append(table(rows, [W * 0.13, W * 0.15, W * 0.30, W * 0.08, W * 0.17, W * 0.17], st))
     story.append(P(t(
         "Обмены ETH на dETH и dETH на DAI — два шага одного обратного обмена ETH на DAI через Velora Delta: ETH сначала "
-        "обёрнут в dETH (Delta Wrapped Native по документации Velora), затем dETH обменян на DAI. Имена прочих "
-        "контрактов в столбце «Через» даны по Blockscout.",
+        "обёрнут в dETH (Delta Wrapped Native по документации Velora), затем dETH обменян на DAI. Прочие записи в "
+        "столбце «Через» даны по верифицированным именам контрактов: в Ethereum по Blockscout, в Avalanche по Routescan; "
+        "CoW Protocol и Uniswap названы по именам контрактов GPv2Settlement, PoolManager и UniswapV3Pool.",
         "The ETH for dETH and dETH for DAI swaps are two steps of one reverse swap of ETH for DAI through Velora Delta: "
         "ETH was first wrapped into dETH (Delta Wrapped Native per Velora's documentation), then dETH was swapped for "
-        "DAI. Other contract names in the \"Via\" column are Blockscout's."), st["small"]))
+        "DAI. Other entries in the \"Via\" column follow verified contract names: Blockscout on Ethereum, Routescan on "
+        "Avalanche; CoW Protocol and Uniswap are named after the contracts GPv2Settlement, PoolManager and "
+        "UniswapV3Pool."), st["small"]))
 
     # ---------------------------------------------------------------- 6. exits
     story.append(P(t("6. Выход средств из сетей Ethereum и Avalanche", "6. Funds leaving Ethereum and Avalanche"), st["h1"]))
@@ -606,14 +677,15 @@ def main(lang, out_pdf, svg_out=None):
             [t("THORChain, Avalanche (депозиты)", "THORChain, Avalanche (deposits)"), str(g["th_avax"][3]), "%s AVAX" % num(g["th_avax"][4], 2),
              num(egu["Avalanche | THORChain"])],
             [t("  возвраты THORChain (REFUND)", "  THORChain refunds (REFUND)"), str(g["ref_avax"][3]), "−%s AVAX" % num(g["ref_avax"][4], 2), ""],
-            [t("Chainflip: обмен на BTC", "Chainflip: swap to BTC"), str(g["cf_btc"][3]), "%s USDC" % num(g["cf_btc"][4], 2), num(g["cf_btc"][4])],
+            [t("Chainflip: обмен на BTC (депозиты)", "Chainflip: swap to BTC (deposits)"), str(g["cf_btc"][3]), "%s USDC" % num(g["cf_btc"][4], 2), num(g["cf_btc"][4])],
+            [t("  возвраты Chainflip", "  Chainflip refunds"), str(g["cfo"]["refunded"]), "−%s USDC" % num(g["cfo"]["refund_usdc"], 2), ""],
             [t("Chainflip: отклонено брокером", "Chainflip: rejected by broker"), str(cfr["n"]), "%s USDC" % num(cfr["usdc"], 2), num(cfr["usdc"])],
-            [t("CCTP: из Avalanche в Ethereum", "CCTP: Avalanche to Ethereum"), str(ow[("Avalanche", E)][2]), "%s USDC" % num(ow[("Avalanche", E)][3], 2),
-             num(ow[("Avalanche", E)][3])],
-            [t("CCTP: из Ethereum в Solana", "CCTP: Ethereum to Solana"), str(ow[(E, "Solana")][2]), "%s USDC" % num(ow[(E, "Solana")][3], 2),
-             num(ow[(E, "Solana")][3])],
-            [t("CCTP: из Avalanche в Solana", "CCTP: Avalanche to Solana"), str(ow[("Avalanche", "Solana")][2]), "%s USDC" % num(ow[("Avalanche", "Solana")][3], 2),
-             num(ow[("Avalanche", "Solana")][3])],
+            [t("CCTP: из Avalanche в Ethereum", "CCTP: Avalanche to Ethereum"), str(ow[("Avalanche", E)][2]), "%s USDC" % num(g["ow_sent"][("Avalanche", E)], 2),
+             num(g["ow_sent"][("Avalanche", E)])],
+            [t("CCTP: из Ethereum в Solana", "CCTP: Ethereum to Solana"), str(ow[(E, "Solana")][2]), "%s USDC" % num(g["ow_sent"][(E, "Solana")], 2),
+             num(g["ow_sent"][(E, "Solana")])],
+            [t("CCTP: из Avalanche в Solana", "CCTP: Avalanche to Solana"), str(ow[("Avalanche", "Solana")][2]), "%s USDC" % num(g["ow_sent"][("Avalanche", "Solana")], 2),
+             num(g["ow_sent"][("Avalanche", "Solana")])],
             [t("Velora Augustus v6.2, Avalanche (AVAX без обратного перевода в той же транзакции)",
                "Velora Augustus v6.2, Avalanche (AVAX with nothing back in the same transaction)"), str(aug_avax[3]),
              "%s AVAX" % num(eg["Avalanche | other service"]["AVAX"][1], 2), num(aug_avax[4])],
@@ -624,33 +696,58 @@ def main(lang, out_pdf, svg_out=None):
     left = f["left_on_traced"]
     story.append(P(t(
         "В memo всех %s депозитов в THORChain указаны актив назначения b (BTC.BTC по документации THORChain) и адрес "
-        "в сети Bitcoin; адресов %s. Через Chainflip USDC обменяны на BTC с выплатой на %s адресов: актив и адрес "
-        "назначения получены из API обозревателя Chainflip по хэшу каждого депозита, сумма депозита в API совпала с "
-        "суммой перевода во всех %s случаях. Остаток отслеживаемых активов на кошельках трассировки на 30.11.2026: %s."
+        "в сети Bitcoin; адресов %s. В обменах Chainflip для выплаты BTC указаны %s адресов. Актив и адрес назначения, "
+        "выплата и возврат получены из API обозревателя Chainflip по хэшу каждого депозита, сумма депозита в API совпала "
+        "с суммой перевода во всех %s случаях. Разница между поступлениями и отправками отслеживаемых активов на "
+        "кошельках трассировки за период, без комиссий сети: %s."
         % (th["deposits"], th["dest_addresses"], cf["dest_addresses"], cf["resolved"],
            ", ".join("%s %s" % (num(v, 2), k.split(" ")[1]) for k, v in sorted(left.items()))),
         "The memo of all %s THORChain deposits names the destination asset b (BTC.BTC per THORChain's documentation) and "
-        "a Bitcoin address; there are %s such addresses. Through Chainflip USDC was swapped for BTC paid to %s addresses: "
-        "the destination asset and address come from the Chainflip explorer API for the hash of each deposit, and the "
-        "deposit amount in the API equals the transfer amount in all %s cases. Tracked assets left on the traced wallets "
-        "on 30.11.2026: %s." % (th["deposits"], th["dest_addresses"], cf["dest_addresses"], cf["resolved"],
+        "a Bitcoin address; there are %s such addresses. The Chainflip swaps name %s addresses for the BTC payout. The "
+        "destination asset and address, the payout and the refund come from the Chainflip explorer API for the hash of "
+        "each deposit, and the deposit amount in the API equals the transfer amount in all %s cases. Tracked assets "
+        "received minus sent by the traced wallets over the period, excluding network fees: %s." % (th["deposits"], th["dest_addresses"], cf["dest_addresses"], cf["resolved"],
                                 ", ".join("%s %s" % (num(v, 2), k.split(" ")[1]) for k, v in sorted(left.items())))), st["p"]))
+    rl = [d_ for d_ in g["cfo"]["refund_detail"] if d_[2]]
+    story.append(P(t(
+        "Chainflip вернул по %s из %s принятых депозитов %s USDC: по одному обмену целиком, по остальным частично. "
+        "%s USDC из возвратов пришли из Vault Chainflip на кошельки трассировки (%s перевода) и учтены как поступления "
+        "в них. Из отклонённых брокером депозитов на кошелёк "
+        "трассировки вернулась одна сумма: через %s после депозита %s на %s USDC Vault перевёл %s USDC на %s, и этот "
+        "кошелёк внёс её в канал Chainflip повторно (%s UTC). По хэшу депозита API Chainflip возврата не показывает. Строки CCTP "
+        "в таблице даны по сумме перевода кошелька; сожжено в CCTP за вычетом комиссии %s USDC."
+        % (g["cfo"]["refunded"], g["cfo"]["swaps"], num(g["cfo"]["refund_usdc"], 2), num(g["cfo"]["refund_landed_usdc"], 2),
+           len(rl), dur(ts(g["cf_ret"][1]) - ts(g["cf_ret"][4][1])), acc(E, g["cf_ret"][4][0].split(":")[1]),
+           num(g["cf_ret"][4][2], 2), num(g["cf_ret"][2], 2), acc(E, g["cf_ret"][0].split(":")[1]),
+           day(g["cf_redep"][1]), num(g["ow_burned"], 2)),
+        "Chainflip refunded %s USDC on %s of the %s accepted deposits: one swap in full, the others in part. %s USDC of "
+        "the refunds came from the Chainflip Vault to traced wallets (%s transfers) and count as inflows to them. "
+        "Of the deposits rejected by the broker, one amount came "
+        "back to a traced wallet: %s after the deposit of %s USDC by %s the Vault sent %s USDC to %s, which deposited "
+        "it into a Chainflip channel again (%s UTC). Chainflip's API shows no refund for that deposit hash. The CCTP "
+        "rows of the table give the amount the wallets sent; %s USDC were burned in CCTP net of the fee."
+        % (num(g["cfo"]["refund_usdc"], 2), g["cfo"]["refunded"], g["cfo"]["swaps"], num(g["cfo"]["refund_landed_usdc"], 2),
+           len(rl), dur(ts(g["cf_ret"][1]) - ts(g["cf_ret"][4][1])), num(g["cf_ret"][4][2], 2),
+           acc(E, g["cf_ret"][4][0].split(":")[1]), num(g["cf_ret"][2], 2), acc(E, g["cf_ret"][0].split(":")[1]),
+           day(g["cf_redep"][1]), num(g["ow_burned"], 2))), st["p"]))
     story.append(P(t(
         "Сумма депозитов в THORChain относится к кошелькам трассировки целиком. Из стейблкоинов в Ethereum получено %s ETH, "
         "за вычетом возвратов в THORChain внесено %s ETH. Те же кошельки до времени входа получили %s ETH, из них %s ETH — "
-        "выплаты THORChain с memo OUT, то есть результаты более ранних обменов через THORChain; после времени входа %s ETH "
-        "пришли с адресов вне трассировки, в том числе с адресов-получателей повторного перехода через CCTP из Avalanche. "
-        "Поэтому доля ETH от продажи SOL в каждом отдельном депозите не установлена."
+        "выплаты THORChain с memo OUT, то есть результаты более ранних обменов через THORChain. После времени входа %s ETH "
+        "пришли с адресов вне трассировки, в том числе с адресов-получателей повторного перехода через CCTP из Avalanche, "
+        "и ещё %s ETH пришли выплатами THORChain с memo OUT (%s перевода). Поэтому доля ETH от продажи SOL в каждом "
+        "отдельном депозите не установлена."
         % (num(ea["eth_from_swaps_of_stablecoins"], 2), num(tn[E]["net"], 2), num(ea["eth_received_before_entry"], 2),
-           num(g["out_before"][4], 2), num(ea["eth_from_untraced_after_entry"], 2)),
+           num(g["out_before"][4], 2), num(ea["eth_from_untraced_after_entry"], 2), num(g["out_after"][4], 2), g["out_after"][3]),
         "The THORChain deposit total is attributed to the traced wallets as a whole. %s ETH were obtained from stablecoins "
         "on Ethereum and %s ETH were deposited into THORChain net of refunds. Before their entry time the same wallets "
         "received %s ETH, of which %s ETH were THORChain payments with memo OUT, i.e. results of earlier swaps through "
-        "THORChain; after the entry time %s ETH came from addresses outside the trace, including recipients of the "
-        "onward CCTP crossing from Avalanche. The share of ETH from the sale of SOL in each individual deposit is "
-        "therefore not established." % (num(ea["eth_from_swaps_of_stablecoins"], 2), num(tn[E]["net"], 2),
-                                        num(ea["eth_received_before_entry"], 2), num(g["out_before"][4], 2),
-                                        num(ea["eth_from_untraced_after_entry"], 2))), st["p"]))
+        "THORChain. After the entry time %s ETH came from addresses outside the trace, including recipients of the "
+        "onward CCTP crossing from Avalanche, and another %s ETH came as THORChain payments with memo OUT (%s "
+        "transfers). The share of ETH from the sale of SOL in each individual deposit is therefore not established."
+        % (num(ea["eth_from_swaps_of_stablecoins"], 2), num(tn[E]["net"], 2), num(ea["eth_received_before_entry"], 2),
+           num(g["out_before"][4], 2), num(ea["eth_from_untraced_after_entry"], 2), num(g["out_after"][4], 2),
+           g["out_after"][3])), st["p"]))
 
     # ---------------------------------------------------------------- 7. scheme
     cols, edges = scheme(f, g, l)
@@ -659,11 +756,11 @@ def main(lang, out_pdf, svg_out=None):
                                                 title_size=15, sub_size=13),
                                P(t("Толщина стрелок пропорциональна сумме в долларах США по курсам на 04.11.2026. Блоки "
                                    "«Обмен на ETH» и «Обмен на AVAX» показывают смену актива в тех же кошельках. Сумма "
-                                   "THORChain дана за вычетом возвратов. Переводы между кошельками трассировки и мелкие "
+                                   "THORChain и Chainflip дана за вычетом возвратов. Переводы между кошельками трассировки и мелкие "
                                    "направления (раздел 6) на схеме не показаны.",
                                    "Arrow width is proportional to the US dollar amount at prices of 04.11.2026. The \"Swap "
                                    "to ETH\" and \"Swap to AVAX\" boxes show the change of asset inside the same wallets. "
-                                   "The THORChain amount is net of refunds. Transfers between traced wallets and minor "
+                                   "The THORChain and Chainflip amounts are net of refunds. Transfers between traced wallets and minor "
                                    "destinations (section 6) are not shown."), st["small"])]))
     if svg_out:
         open(svg_out, "w", encoding="utf-8").write(
@@ -681,25 +778,27 @@ def main(lang, out_pdf, svg_out=None):
             ["“On November 2 the attacker turned to Solana, selling batches of SOL for USDC, bridging it to Ethereum, "
              "swapping it for ETH and then swapping that into bitcoin”",
              t("Через CCTP в Ethereum переведено %s USDC (первое сжигание %s UTC); %s USDC, DAI и USDT обменяны на %s ETH; "
-               "ETH внесён в THORChain с memo b (BTC.BTC). Дополнительно %s USDC обменяны на BTC через Chainflip напрямую; "
-               "часть USDC шла через Avalanche."
+               "ETH внесён в THORChain с memo b (BTC.BTC). Кроме того, %s USDC за вычетом возвратов обменяны на BTC через "
+               "Chainflip напрямую; часть USDC шла через Avalanche."
                % (mln(br["by_chain"][E][1]), day(ch["first_burn"]), mln(g["stable_to_eth"]), num(ea["eth_from_swaps_of_stablecoins"]),
-                  mln(g["cf_btc"][4])),
+                  mln(g["cfo"]["swapped_usdc"])),
                "%s USDC bridged to Ethereum via CCTP (first burn %s UTC); %s USDC, DAI and USDT swapped for %s ETH; ETH "
-               "deposited into THORChain with memo b (BTC.BTC). In addition %s USDC swapped for BTC through Chainflip "
-               "directly; part of the USDC went through Avalanche."
+               "deposited into THORChain with memo b (BTC.BTC). In addition %s USDC net of refunds swapped for BTC "
+               "through Chainflip directly; part of the USDC went through Avalanche."
                % (mln(br["by_chain"][E][1]), day(ch["first_burn"]), mln(g["stable_to_eth"]), num(ea["eth_from_swaps_of_stablecoins"]),
-                  mln(g["cf_btc"][4]))),
+                  mln(g["cfo"]["swapped_usdc"]))),
              t("Совпадает (маршрут)", "Matches (route)")],
             ["“with each batch taking about an hour”",
-             t("От сжигания в Solana до депозита в THORChain или Chainflip: не более часа в %s из %s случаев, не более двух "
-               "часов в %s; медиана %s, середина распределения от %s до %s. Отсчёт идёт от сжигания USDC, продажа SOL "
-               "была раньше."
-               % (x["within_1h"], x["n"], x["within_2h"], dur(x["median_s"]), dur(x["p25_s"]), dur(x["p75_s"])),
-               "From the burn on Solana to a deposit into THORChain or Chainflip: up to an hour in %s of %s cases, up to "
-               "two hours in %s; median %s, middle half from %s to %s. The count starts at the USDC burn; the SOL sale "
-               "came earlier."
-               % (x["within_1h"], x["n"], x["within_2h"], dur(x["median_s"]), dur(x["p25_s"]), dur(x["p75_s"]))),
+             t("Какое сжигание оплатило депозит, по данным не установить, поэтому даны две границы для %s депозитов в "
+               "THORChain и Chainflip. От последнего сжигания USDC в Solana перед депозитом (на адреса, от которых кошелёк "
+               "получил средства): не более часа в %s случаях, медиана %s. От первого такого сжигания: не более часа в %s, "
+               "медиана %s. Отсчёт идёт от сжигания USDC, продажа SOL была раньше."
+               % (xl["n"], xl["within_1h"], dur(xl["median_s"]), xe["within_1h"], dur(xe["median_s"])),
+               "Which burn paid for a deposit cannot be established from the data, so two bounds are given for the %s "
+               "deposits into THORChain and Chainflip. From the latest USDC burn on Solana before the deposit (to the "
+               "addresses the wallet received funds from): up to an hour in %s cases, median %s. From the earliest such "
+               "burn: up to an hour in %s, median %s. The count starts at the USDC burn; the SOL sale came earlier."
+               % (xl["n"], xl["within_1h"], dur(xl["median_s"]), xe["within_1h"], dur(xe["median_s"]))),
              t("Частично", "Partly")],
             ["“by the evening of November 4 about 12,200 ETH ($29 million), most of it from the sale of SOL, had gone "
              "through THORChain into bitcoin”",
@@ -725,7 +824,8 @@ def main(lang, out_pdf, svg_out=None):
     neither = ls["core_in_neither"]
     rows = [[t("Список", "List"), t("Кошельки трассировки (%s)", "Traced wallets (%s)") % nd["core"],
              t("Биткоин-адреса выплат (%s)", "Bitcoin payout addresses (%s)") % bt["addresses"]],
-            [link(URL["elliptic_bl"], t("Блок-лист Elliptic, 30.11.2026", "Elliptic blocklist, 30.11.2026")), str(ls["core_in_e30"]), "—"],
+            [link(URL["elliptic_bl"], t("Блок-лист Elliptic, 30.11.2026", "Elliptic blocklist, 30.11.2026")), str(ls["core_in_e30"]),
+             str(bt["in_elliptic_30"])],
             [link(URL["elliptic_bl"], t("Блок-лист Elliptic, 09.12.2026", "Elliptic blocklist, 09.12.2026")), str(ls["core_in_e09"]),
              str(bt["in_elliptic_09"])],
             [link(URL["living"], t("Living List (ADGM), 09.12.2026", "Living List (ADGM), 09.12.2026")), str(ls["core_in_living"]),
@@ -733,13 +833,18 @@ def main(lang, out_pdf, svg_out=None):
             [t("Перечень ФБР, 31.10.2026", "FBI list, 31.10.2026"), str(ls["core_in_fbi"]), str(bt["in_fbi"])]]
     story.append(table(rows, [W * 0.44, W * 0.28, W * 0.28], st))
     story.append(P(t(
-        "Ни в одном из списков нет %s кошельков трассировки: %s. Перечень ФБР опубликован 31 октября, до переводов "
-        "через мост 3 и 4 ноября. Списки Elliptic и Living List использованы только для сравнения: трассировка шла от "
-        "адресов-получателей по правилам раздела 2." % (len(neither), ", ".join(acc(E, n.split(":")[1]) for n in neither)),
-        "%s traced wallets are in none of the lists: %s. The FBI list was published on 31 October, before the bridge "
-        "transfers of 3 and 4 November. The Elliptic lists and the Living List were used for comparison only: the trace "
-        "started from the recipient addresses under the rules of section 2."
-        % (len(neither), ", ".join(acc(E, n.split(":")[1]) for n in neither))), st["p"]))
+        "Ни в одном из списков нет %s кошельков трассировки: %s. Таблица считает кошельки трассировки, то есть адреса "
+        "в каждой сети отдельно; по различным адресам в блок-листе Elliptic от 09.12.2026 %s из %s, в Living List %s. "
+        "Перечень ФБР опубликован 31 октября, до переводов через мост 3 и 4 ноября. Списки Elliptic и Living List "
+        "использованы только для сравнения: трассировка шла от адресов-получателей по правилам раздела 2."
+        % (len(neither), ", ".join(acc(E, n.split(":")[1]) for n in neither), ls["distinct"]["core_in_e09"],
+           ls["distinct"]["core"], ls["distinct"]["core_in_living"]),
+        "Two traced wallets are in none of the lists: %s. The table counts traced wallets, i.e. addresses on each chain "
+        "separately; by distinct address, %s of %s are in Elliptic's blocklist of 09.12.2026 and %s in the Living List. "
+        "The FBI list was published on 31 October, before the bridge transfers of 3 and 4 November. The Elliptic lists "
+        "and the Living List were used for comparison only: the trace started from the recipient addresses under the "
+        "rules of section 2." % (", ".join(acc(E, n.split(":")[1]) for n in neither), ls["distinct"]["core_in_e09"],
+                                 ls["distinct"]["core"], ls["distinct"]["core_in_living"])), st["p"]))
 
     # ---------------------------------------------------------------- 9. FATF indicators
     story.append(P(t("9. Признаки отмывания по FATF", "9. FATF red flags"), st["h1"]))
@@ -752,8 +857,8 @@ def main(lang, out_pdf, svg_out=None):
         "criminal activity."), st["p"]))
     ckd = {c["check"]: c for c in ck["checks"]}
     rows = [[t("Признак FATF", "FATF indicator"), t("Данные справки", "Report data"), t("Пример", "Example")],
-            ["“Making multiple high-value transactions – in short succession, such as within a 24-hour period "
-             "[…] to a newly created or to a previously inactive account” (p. 5–6)",
+            ["“Making multiple high-value transactions – in short succession, such as within a 24-hour period; […] "
+             "or to a newly created or to a previously inactive account” (p. 5–6)",
              t("%s выпусков USDC на %s адресов с %s по %s UTC; у %s из %s кошельков трассировки первая транзакция после "
                "начала хищения" % (num(br["burns"]), num(cc["recipients"]), day(ch["first_mint"]), day(ch["last_mint"]),
                                    num(nd["fresh"]), num(nd["core"])),
@@ -763,10 +868,13 @@ def main(lang, out_pdf, svg_out=None):
              tx(E, ckd["CCTP mint"]["tx"])],
             ["“Converting […] a large amount of one type of VA into other types of VAs, with no logical business "
              "explanation” (p. 8)",
-             t("%s обменов: USDC на ETH, AVAX и DAI, затем ETH и AVAX на BTC через THORChain, USDC на BTC через Chainflip"
-               % num(f["swaps"]["count"]),
-               "%s swaps: USDC for ETH, AVAX and DAI, then ETH and AVAX for BTC through THORChain, USDC for BTC through "
-               "Chainflip" % num(f["swaps"]["count"])),
+             t("%s обменов в кошельках трассировки: USDC на ETH, AVAX и DAI; кроме того, %s %s ETH и AVAX в "
+               "THORChain и %s %s USDC в Chainflip с заказом выплаты в BTC"
+               % (num(f["swaps"]["count"]), th["deposits"], ru_plural(th["deposits"], "депозит", "депозита", "депозитов"),
+                  g["cfo"]["swaps"], ru_plural(g["cfo"]["swaps"], "депозит", "депозита", "депозитов")),
+               "%s swaps in the traced wallets: USDC for ETH, AVAX and DAI; besides, %s deposits of ETH and AVAX into "
+               "THORChain and %s deposits of USDC into Chainflip with orders to pay out BTC"
+               % (num(f["swaps"]["count"]), th["deposits"], g["cfo"]["swaps"])),
              tx(E, ckd["Velora Delta swap"]["tx"])],
             ["“Transactions involving the use of multiple VAs, or multiple accounts, with no logical business "
              "explanation” (p. 8)",
@@ -774,7 +882,7 @@ def main(lang, out_pdf, svg_out=None):
                % (num(nd["core"]), bt["addresses"]),
                "Four networks (Solana, Ethereum, Avalanche, Bitcoin), %s traced wallets, %s Bitcoin payout addresses"
                % (num(nd["core"]), bt["addresses"])),
-             tx(E, ckd["THORChain deposit"]["tx"])]]
+             tx(g["thor_example"]["chain"], g["thor_example"]["tx"])]]
     story.append(table(rows, [W * 0.38, W * 0.46, W * 0.16], st))
     story.append(P(t(
         "Elliptic описывает цель таких обменов так: “The attacker's first priority was therefore to swap the "
@@ -791,20 +899,22 @@ def main(lang, out_pdf, svg_out=None):
     story.append(P(t("10.1. Производство в судах ADGM", "10.1. Proceedings in the ADGM Courts"), st["h2"]))
     story.append(P(t(
         "Сведения взяты из пакета документов, опубликованного на сервере Binance (160 страниц; страницы указаны по PDF). "
-        "18 ноября 2026 г. суд первой инстанции судов Abu Dhabi Global Market (ADGM) по заявлению Nest Clearing and "
-        "Custody Limited вынес два приказа по делу ADGMCFI-PCA-2026-007: Proprietary Injunction and Delivery Up Order "
-        "(с. 3) и Worldwide Freezing Injunction and Information Order (судья William Stone SBS KC, с. 59). По "
+        "18 ноября 2026 г. суд первой инстанции ADGM (Court of First Instance of the Abu Dhabi Global Market Courts) по "
+        "заявлению Nest Clearing and Custody Limited вынес два приказа по делу ADGMCFI-PCA-2026-007 (так номер записан "
+        "на с. 59 и в NFT, на с. 1 и 3 — «ADGMCFI-PCA 2026-007»): Proprietary Injunction and Delivery Up Order (с. 3) и "
+        "Worldwide Freezing Injunction and Information Order (судья William Stone SBS KC, с. 59). По "
         "уведомлению о вручении, дело касается перевода цифровых активов без разрешения около 29 октября 2026 г. из "
         "кошельков, которыми заявитель управляет на Binance (\u201con or about 29 October 2026\u201d, \u201cwallets "
         "operated by our client on Binance\u201d, с. 1).",
         "The facts come from the document bundle published on a Binance server (160 pages; PDF page numbers). On 18 "
         "November 2026 the Court of First Instance of the Abu Dhabi Global Market (ADGM) Courts, on the application of "
-        "Nest Clearing and Custody Limited, made two orders in case ADGMCFI-PCA-2026-007: a Proprietary Injunction and "
-        "Delivery Up Order (p. 3) and a Worldwide Freezing Injunction and Information Order (Justice William Stone SBS "
+        "Nest Clearing and Custody Limited, made two orders in case ADGMCFI-PCA-2026-007 (so written on p. 59 and in the "
+        "NFT; pp. 1 and 3 read \"ADGMCFI-PCA 2026-007\"): a Proprietary Injunction and Delivery Up Order (p. 3) and a Worldwide Freezing Injunction and Information Order (Justice William Stone SBS "
         "KC, p. 59). According to the service notice, the proceedings concern the unauthorised transfer, on or about 29 "
         "October 2026, of digital assets from wallets operated by the applicant on Binance (p. 1)."), st["p"]))
     story.append(P(t(
-        "По п. 1(b) первого приказа ответчиками категории B являются неизвестные лица, которые “hold or control, or "
+        "По п. 1(b) первого приказа ответчиками категории B являются неизвестные лица, кроме лиц категорий A и C и "
+        "Freezing Respondents, которые “hold or control, or "
         "have held or controlled, or who may in the future hold or control, any of the Misappropriated Assets or their "
         "traceable proceeds, including at any of the addresses listed in Schedule C to this Order, or on the Living "
         "List” (с. 4). По п. 11 заявитель ежедневно публикует Living List: адреса, которые его собственная "
@@ -812,7 +922,8 @@ def main(lang, out_pdf, svg_out=None):
         "Elliptic data at the point of publication” (с. 7). В Living List на 09.12.2026 есть %s из %s кошельков "
         "трассировки и все %s биткоин-адреса выплат (раздел 8)."
         % (ls["core_in_living"], nd["core"], bt["addresses"]),
-        "Under para 1(b) of the first order, Category B Respondents are persons unknown who “hold or control, or "
+        "Under para 1(b) of the first order, Category B Respondents are persons unknown, other than persons in Category "
+        "A or Category C or the Freezing Respondents, who “hold or control, or "
         "have held or controlled, or who may in the future hold or control, any of the Misappropriated Assets or their "
         "traceable proceeds, including at any of the addresses listed in Schedule C to this Order, or on the Living "
         "List” (p. 4). Under para 11 the applicant publishes the Living List daily: addresses identified by its own "
@@ -820,27 +931,39 @@ def main(lang, out_pdf, svg_out=None):
         "Elliptic data at the point of publication” (p. 7). As of 09.12.2026 the Living List contains %s of the %s "
         "traced wallets and all %s Bitcoin payout addresses (section 8)." % (ls["core_in_living"], nd["core"], bt["addresses"])), st["p"]))
     story.append(P(t(
-        "Среди ответчиков, к которым предъявлены требования о заморозке, первым в приложении B к первому приказу назван "
-        "Circle Internet Financial, LLC (с. 15). В приказе эмитенты стейблкоинов выделены в отдельную группу: "
-        "“Issuer Freezing Respondents” means those Freezing Respondents who are issuers of stablecoin and thus "
-        "capable of freezing, burning and reissuing tokens that they have issued” (п. 1(f), с. 5).",
-        "Among the respondents subject to the freezing relief, Schedule B to the first order lists Circle Internet "
-        "Financial, LLC first (p. 15). The order treats stablecoin issuers as a separate group: “‘Issuer "
-        "Freezing Respondents’ means those Freezing Respondents who are issuers of stablecoin and thus capable of "
-        "freezing, burning and reissuing tokens that they have issued” (para 1(f), p. 5)."), st["p"]))
+        "В приложении B к первому приказу первым из Freezing Defendants (ответчики с четвёртого по десятый и с "
+        "двенадцатого по двадцать второй) назван Circle Internet Financial, LLC; в этот же перечень входит Chainflip Labs "
+        "GmbH (с. 15). Эмитенты стейблкоинов выделены в отдельную группу: “‘Issuer Freezing Respondents’ means those "
+        "Freezing Respondents who are issuers of stablecoin and thus capable of freezing, burning and reissuing tokens "
+        "that they have issued” (п. 1(f), с. 5). По п. 9 Freezing Respondents “must not lift, suspend or release any "
+        "freeze, blocklisting or other restriction imposed on any Restricted Address or any of the Frozen Tokens, and "
+        "must not transfer, burn or reissue any of the Frozen Tokens, other than as this Court may order” (с. 6). "
+        "Заявление о приказах о передаче активов против них отложено до Return Date (п. 19, с. 8).",
+        "Schedule B to the first order names Circle Internet Financial, LLC first among the Freezing Defendants (the "
+        "Fourth to Tenth and Twelfth to Twenty-Second Defendants); the same list includes Chainflip Labs GmbH (p. 15). "
+        "Stablecoin issuers form a separate group: “‘Issuer Freezing Respondents’ means those Freezing Respondents who "
+        "are issuers of stablecoin and thus capable of freezing, burning and reissuing tokens that they have issued” "
+        "(para 1(f), p. 5). Under para 9 the Freezing Respondents “must not lift, suspend or release any freeze, "
+        "blocklisting or other restriction imposed on any Restricted Address or any of the Frozen Tokens, and must not "
+        "transfer, burn or reissue any of the Frozen Tokens, other than as this Court may order” (p. 6). The "
+        "application for delivery up orders against them is adjourned to the Return Date (para 19, p. 8)."), st["p"]))
     story.append(P(t("10.2. Вручение документов через блокчейн", "10.2. Service of documents through the blockchain"), st["h2"]))
     story.append(P(t(
         "Пунктом 32 первого приказа заявителю разрешено вручать документы неизвестным ответчикам альтернативными способами, "
         "в том числе “by delivering to each of the addresses listed in Schedule C (the ‘Service Addresses’) a "
         "transaction of nil value carrying a notice in English, Korean and Chinese in respect of the documents being "
-        "served, and containing a link to the Service Website” (с. 10). Такой же способ предусмотрен п. 24 второго "
-        "приказа (с. 64). Слушание о сохранении приказов (Return Date hearing) назначено на 1 декабря 2026 г., 12:00 "
+        "served, and containing a link to the Service Website” (с. 10). Транзакцию нулевой стоимости с уведомлением "
+        "предусматривает и п. 24 второго приказа (с. 64), но для вручения Identified Respondents, то есть неизвестным "
+        "лицам, которые около 29 октября 2026 г. совершили или организовали перевод активов из кошельков заявителя "
+        "(п. 1(c), с. 60), и на адреса из приложения B ко второму приказу. Слушание о сохранении приказов (Return Date hearing) назначено на 1 декабря 2026 г., 12:00 "
         "по времени Персидского залива, то есть 08:00 UTC (с. 1).",
         "Para 32 of the first order permits the applicant to serve persons unknown by alternative means, including "
         "“by delivering to each of the addresses listed in Schedule C (the ‘Service Addresses’) a transaction "
         "of nil value carrying a notice in English, Korean and Chinese in respect of the documents being served, and "
-        "containing a link to the Service Website” (p. 10). Para 24 of the second order provides for the same method "
-        "(p. 64). The Return Date hearing on the continuation of the orders was set for 1 December 2026, 12:00 Gulf "
+        "containing a link to the Service Website” (p. 10). Para 24 of the second order also provides for a transaction "
+        "of nil value carrying a notice (p. 64), but for service on the Identified Respondents, the persons unknown who "
+        "on or about 29 October 2026 caused or procured the transfer of the assets from the applicant's wallets (para "
+        "1(c), p. 60), and at the addresses in Schedule B to the second order. The Return Date hearing on the continuation of the orders was set for 1 December 2026, 12:00 Gulf "
         "Standard Time, i.e. 08:00 UTC (p. 1)."), st["p"]))
     story.append(P(t(
         "1 декабря 2026 г. с %s по %s UTC на %s из %s кошельков трассировки в Ethereum, включая %s "
@@ -868,21 +991,26 @@ def main(lang, out_pdf, svg_out=None):
            acc(E, nft["contract"]), num(nft["holders"]), num(nft["transfers"]), acc(E, "0xb602dc5c976ef38cd051f584d0df8e5b3c5e12f7"))), st["p"]))
     story.append(P(t("10.3. Заморозка стейблкоинов эмитентом", "10.3. Stablecoin freezes by the issuer"), st["h2"]))
     story.append(P(t(
-        "Circle может запретить адресу переводы USDC функцией blacklist контракта USDC (раздел 4). Из %s адресов, "
-        "получивших USDC от продажи SOL, Circle внесла в чёрный список два, через %s и %s после последнего исходящего "
-        "перевода USDC; к этому времени USDC на них уже был обменян. В медиане USDC находился на адресе-получателе %s с. "
-        "Часть USDC обменяна на DAI, в контракте которого функции запрета переводов для держателя нет, остальное на ETH "
-        "и AVAX. Брокер Chainflip отклонил %s депозитов на %s USDC; данных о мере, принятой к этим средствам после их "
-        "переноса в Vault Chainflip, в открытых источниках справки нет."
+        "Адрес из чёрного списка контракта USDC не может отправлять и получать USDC (раздел 4). В Particulars of Claim "
+        "от 29.11.2026 (п. 30.1, с. 133) замороженные токены перечислены по данным Binance на 26.11.2026; первая "
+        "строка — «Circle»: 824 842 425,427942 USDC в Ethereum, замороженные на пяти кошельках. Из %s адресов, "
+        "получивших USDC от продажи SOL, в чёрный список внесены два, через %s и %s после последнего исходящего "
+        "перевода USDC; к этому времени USDC с них уже ушёл. В медиане USDC находился на адресе-получателе %s с. Часть "
+        "USDC обменяна на DAI, в контракте которого функции запрета переводов для держателя нет, часть на ETH и AVAX, "
+        "часть внесена в каналы Chainflip или повторно переведена через CCTP (разделы 5 и 6). Брокер Chainflip отклонил "
+        "%s депозитов на %s USDC; данных о мере, принятой к этим средствам после их переноса в Vault Chainflip, в "
+        "открытых источниках справки нет, одна сумма вернулась на кошелёк трассировки (раздел 6)."
         % (num(cc["recipients"]), dur(bl_sorted[0]["gap_s"]), dur(bl_sorted[1]["gap_s"]), num(dw["median_s"]),
            cfr["n"], num(cfr["usdc"])),
-        "Circle can bar an address from transferring USDC with the blacklist function of the USDC contract (section 4). "
-        "Of the %s addresses that received USDC from the sale of SOL, Circle blacklisted two, %s and %s after the last "
-        "outgoing USDC transfer; by then the USDC on them had already been swapped. The median time USDC stayed on a "
+        "An address on the USDC contract's blacklist can neither send nor receive USDC (section 4). The "
+        "Particulars of Claim of 29.11.2026 (para 30.1, p. 133) list the frozen tokens as identified by Binance as at "
+        "26.11.2026; the first entry, \"Circle\", is 824,842,425.427942 USDC on Ethereum frozen across five wallets. Of the %s addresses that received USDC from the sale of SOL, two were blacklisted, %s and %s after "
+        "the last outgoing USDC transfer; by then the USDC had already left them. The median time USDC stayed on a "
         "recipient address was %s s. Part of the USDC was swapped for DAI, whose contract has no function barring a "
-        "holder from transferring, the rest for ETH and AVAX. The Chainflip broker rejected %s deposits of %s USDC; the "
-        "open sources of this report hold no data on what was done with these funds after they were moved into the "
-        "Chainflip Vault." % (num(cc["recipients"]), dur(bl_sorted[0]["gap_s"]), dur(bl_sorted[1]["gap_s"]),
+        "holder from transferring, part for ETH and AVAX, and part went into Chainflip channels or across CCTP again "
+        "(sections 5 and 6). The Chainflip broker rejected %s deposits of %s USDC; the open sources of this report hold "
+        "no data on what was done with these funds after they were moved into the Chainflip Vault, and one amount came "
+        "back to a traced wallet (section 6)." % (num(cc["recipients"]), dur(bl_sorted[0]["gap_s"]), dur(bl_sorted[1]["gap_s"]),
                               num(dw["median_s"]), cfr["n"], num(cfr["usdc"]))), st["p"]))
     story.append(P(t("10.4. Российское право", "10.4. Russian law"), st["h2"]))
     story.append(P(t(
@@ -902,9 +1030,11 @@ def main(lang, out_pdf, svg_out=None):
           "The amount on an edge is the amount of the transfer. The traced wallets also received other ETH (section 6), "
           "so the share of funds from the sale of SOL in an individual THORChain deposit is not established."),
         t("Выплаты BTC в сети Bitcoin не проверялись: адреса выплат взяты из memo депозитов THORChain и из API "
-          "обозревателя Chainflip.",
+          "обозревателя Chainflip. Исполнение обменов THORChain не проверялось. Выплаты и возвраты Chainflip взяты из его "
+          "API.",
           "BTC payouts on the Bitcoin network were not checked: payout addresses come from the memos of THORChain "
-          "deposits and from the Chainflip explorer API."),
+          "deposits and from the Chainflip explorer API. Execution of THORChain swaps was not checked. Chainflip payouts "
+          "and refunds come from its API."),
         t("Повторные переходы через CCTP (%s USDC) разобраны до адреса получателя в сети назначения; дальше трассировка "
           "по ним не шла." % num(g["ow_total"]),
           "Onward CCTP crossings (%s USDC) were decoded down to the recipient address on the destination chain; the "
@@ -944,10 +1074,17 @@ def main(lang, out_pdf, svg_out=None):
                      % (o["block"], o["time"], short(o["from"]), short(o["to"]), num(o["amount"], 6 if o["asset"] == "USDC" else 2), o["asset"]),
                      t("блок %s, %s; вызов %s%s", "block %s, %s; call %s%s") % (b["block"], b["time"], b["method"], extra)])
     story.append(table(rows, [W * 0.17, W * 0.15, W * 0.36, W * 0.32], st))
+    thc = ckd["THORChain deposit"]
+    th_w = E + ":" + thc["ours"]["from"]
+    assert thc["ours"]["time"] < g["entry"][th_w], "text: the appendix deposit precedes the wallet's entry time"
     story.append(P(t("По всем трём транзакциям блок, время, отправитель, получатель и сумма в Blockscout совпали с данными "
-                     "справки. Memo депозита в THORChain в Blockscout расшифровано так же, как в справке.",
+                     "справки. Memo депозита в THORChain в Blockscout расшифровано так же, как в справке. Этот депозит "
+                     "сделан до времени входа кошелька %s (%s UTC) и в итоги раздела 6 не входит. Он взят для проверки "
+                     "расшифровки memo." % (acc(E, thc["ours"]["from"]), day(g["entry"][th_w])),
                      "For all three transactions the block, time, sender, recipient and amount in Blockscout match the "
-                     "report data. Blockscout decodes the THORChain deposit memo the same way as the report."), st["p"]))
+                     "report data. Blockscout decodes the THORChain deposit memo the same way as the report. That deposit "
+                     "was made before the entry time of wallet %s (%s UTC) and is not in the section 6 totals. It serves "
+                     "to check the memo decoding." % (acc(E, thc["ours"]["from"]), day(g["entry"][th_w]))), st["p"]))
 
     story.append(P(t("Приложение Б. Ключевые адреса", "Appendix B. Key addresses"), st["h1"]))
     import csv
@@ -962,7 +1099,8 @@ def main(lang, out_pdf, svg_out=None):
             [acc(E, "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64"), "Circle CCTP MessageTransmitterV2", link(URL["cctp"], "developers.circle.com")],
             [acc(E, nft["contract"]), t("NFT «Court Notice»", "\"Court Notice\" NFT"), t("раздел 10.2", "section 10.2")]]
     for b_ in top_btc:
-        rows.append([acc("Bitcoin", b_["btc_address"]), t("выплата BTC через %s, около %s долл.", "BTC payout via %s, about %s USD")
+        rows.append([acc("Bitcoin", b_["btc_address"]), t("адрес выплаты BTC через %s, депозиты около %s долл.",
+                                                          "BTC payout address via %s, deposits of about %s USD")
                      % (b_["via"], num(b_["usd_2026_11_04"])), "Elliptic, Living List"])
     story.append(table(rows, [W * 0.30, W * 0.42, W * 0.28], st))
 
@@ -970,18 +1108,19 @@ def main(lang, out_pdf, svg_out=None):
     hosts = rp["by_host"]
     story.append(P(t(
         "Команды: <font name='Courier' size='8'>python3 cases/binance-2026/evm_trace.py</font>, затем "
-        "<font name='Courier' size='8'>evm_analyze.py</font> и <font name='Courier' size='8'>build_report_evm.py ru|en</font>. "
-        "Ответы API сохраняются в кэше. Повторный запуск без сети дал тот же результат: %s адресов, %s переводов (проверка "
-        "%s UTC, файл report/evm_replay.json). Сбор тех же данных с пустого кэша: %s запросов (Routescan %s, Blockscout %s, "
-        "API Chainflip %s); бесплатный уровень Routescan допускает 10 000 запросов в сутки. Файлы: report/evm_facts.json, "
+        "<font name='Courier' size='8'>evm_analyze.py</font>, <font name='Courier' size='8'>evm_replay_check.py</font> и "
+        "<font name='Courier' size='8'>build_report_evm.py ru|en</font>. Ответы API сохраняются в кэше. Повторный запуск без сети дал тот же результат: %s адресов, %s переводов (проверка "
+        "%s UTC, файл report/evm_replay.json). Сбор тех же данных с пустого кэша: %s %s (Routescan %s, Blockscout %s, "
+        "API Chainflip %s); бесплатный уровень Routescan допускает 10 000 запросов в сутки. Файлы: report/evm_facts.json, "
         "evm_wallets.csv, evm_exits.csv, evm_thorchain.csv, evm_chainflip.csv, evm_btc_destinations.csv, evm_checks.json, "
         "sources/evm_sources.md."
         % (num(rp["nodes"]), num(rp["rows"]), rp["checked_at_utc"], num(rp["requests_from_empty_cache"]),
+           ru_plural(rp["requests_from_empty_cache"], "запрос", "запроса", "запросов"),
            num(hosts.get("api.routescan.io", 0)), num(hosts.get("eth.blockscout.com", 0)),
            num(hosts.get("explorer-service-processor.chainflip.io", 0))),
         "Commands: <font name='Courier' size='8'>python3 cases/binance-2026/evm_trace.py</font>, then "
-        "<font name='Courier' size='8'>evm_analyze.py</font> and <font name='Courier' size='8'>build_report_evm.py ru|en</font>. "
-        "API responses are cached. An offline re-run gave the same result: %s addresses, %s transfers (checked %s UTC, "
+        "<font name='Courier' size='8'>evm_analyze.py</font>, <font name='Courier' size='8'>evm_replay_check.py</font> and "
+        "<font name='Courier' size='8'>build_report_evm.py ru|en</font>. API responses are cached. An offline re-run gave the same result: %s addresses, %s transfers (checked %s UTC, "
         "report/evm_replay.json). Collecting the same data from an empty cache takes %s requests (Routescan %s, "
         "Blockscout %s, Chainflip API %s); Routescan's free tier allows 10,000 requests a day. Files: "
         "report/evm_facts.json, evm_wallets.csv, evm_exits.csv, evm_thorchain.csv, evm_chainflip.csv, "
