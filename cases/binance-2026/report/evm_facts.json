@@ -1,0 +1,1866 @@
+{
+ "bridge": {
+  "burns": 610,
+  "matched": 610,
+  "unmatched": [],
+  "mint_tx_sent_by_recipient": 608,
+  "lag_min_s": 13,
+  "lag_median_s": 28.0,
+  "lag_max_s": 600,
+  "fee_usdc": "5343.317399",
+  "by_chain": {
+   "Avalanche": [
+    53,
+    "4069160.257577",
+    "4068753.341571"
+   ],
+   "Ethereum": [
+    557,
+    "49599074.621479",
+    "49594138.220086"
+   ]
+  },
+  "extra_mints": 12,
+  "extra_usdc": "91365.394607",
+  "extra_list": [
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 21:58:59",
+    "4676.028467",
+    "0x149b9a3e9380d69414f514b71949585e235eb0b1ae0d4078276d7d2d8fc99bf9"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 22:10:35",
+    "4675.246019",
+    "0x9881d3bdf5714a0bc7f7efe8240fd6627e31087e7fc92e7f4c0cc72f43a088e7"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 22:13:35",
+    "4676.108349",
+    "0xb17f290581d05fffbb76d8f968f25efc1e4f8e8b71876d4dff1fc709f73f8da1"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 22:16:35",
+    "4673.728708",
+    "0x508801860699981b00d0bd9272e283684fce28da8e6b8a3f806edc7648261e33"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 22:19:35",
+    "4562.425618",
+    "0x5b39048259d4501598accf97725536e58e9fbafe00ac556fa56cb9073ba985ae"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 22:49:59",
+    "9337.673622",
+    "0xe5d1accb56edc2adeb68ee9794646342494440f5785bdf400e1f7cb09e55c14b"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 23:33:11",
+    "9338.540656",
+    "0xf88682ceb7e0452299705cb6fb169062da3f11d45496370ce091f8231287fe30"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 23:35:11",
+    "9337.079155",
+    "0x159be166678c9cdf199b8a7e6bc59de5e44c683584e51ebb539c4fe25a7c0be8"
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    "2026-11-03 23:37:47",
+    "10267.282215",
+    "0x4541b19d6233cc4b0b2d25c08aab625f3aa0e29377d425b3c3eee1baaa772bb3"
+   ],
+   [
+    "Ethereum:0x698b99f4a85c6f9c26d931f13695abb862b958a4",
+    "2026-11-04 10:51:35",
+    "9341.469184",
+    "0xd298e1d920eb19bd6c93f8be836030ec84aa9bf7a8ef409b02879875885d6fe3"
+   ],
+   [
+    "Ethereum:0x698b99f4a85c6f9c26d931f13695abb862b958a4",
+    "2026-11-04 10:53:59",
+    "10279.684825",
+    "0x8724c433e236d026ea764c0e8bc70a6f58bec004f38cadaa860c4d8a53cd7cce"
+   ],
+   [
+    "Ethereum:0x698b99f4a85c6f9c26d931f13695abb862b958a4",
+    "2026-11-04 10:56:47",
+    "10200.127789",
+    "0x0f58958f5a82271414bcda10e31a0b267bb93332e4188be0d813ddab71803c9c"
+   ]
+  ]
+ },
+ "usdc_dwell": {
+  "n": 610,
+  "median_s": 60.0,
+  "p90_s": 192,
+  "max_s": 1212,
+  "within_10min": 608
+ },
+ "usdc_blacklisted": {
+  "detail": [
+   {
+    "node": "Ethereum:0x481d4d2aac3e4d3f68739df3288f04348f487702",
+    "blacklisted_utc": "2026-11-03 22:30:59",
+    "tx": "0x16d4f0ee9a3be2c96d0c600c8a0804807b92b308127317596d914f27e8d14740",
+    "last_usdc_out_utc": "2026-11-03 20:16:47",
+    "gap_s": 8052
+   },
+   {
+    "node": "Ethereum:0xe1f2194ecd333ffb1ee3380a386630577920910b",
+    "blacklisted_utc": "2026-11-04 16:47:35",
+    "tx": "0xd38342c28d25f81015bdf047f0dd0ba92142287c966187791ff5d8be4c1cf824",
+    "last_usdc_out_utc": "2026-11-04 16:21:35",
+    "gap_s": 1560
+   }
+  ],
+  "checked": 211,
+  "blacklisted": [
+   "Ethereum:0x481d4d2aac3e4d3f68739df3288f04348f487702",
+   "Ethereum:0xe1f2194ecd333ffb1ee3380a386630577920910b"
+  ],
+  "blocks_at_check": {
+   "Ethereum": 26591554,
+   "Avalanche": 102641886
+  }
+ },
+ "swap_tx_called": [
+  [
+   "Ethereum",
+   "Velora Delta",
+   389
+  ],
+  [
+   "Avalanche",
+   "Velora Augustus v6.2",
+   51
+  ],
+  [
+   "Ethereum",
+   "0x225a38bc71102999dd13478bfabd7c4d53f2dc17",
+   12
+  ],
+  [
+   "Ethereum",
+   "0x881d40237659c251811cec9c364ef91dc08d300c",
+   5
+  ],
+  [
+   "Ethereum",
+   "0x8f5835e9d756c9bd934bce527157a4b0ef3c5cb7",
+   3
+  ],
+  [
+   "Ethereum",
+   "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   2
+  ],
+  [
+   "Ethereum",
+   "0x24dd1d1e9ea814fcff985af38ce090cce5adb9f4",
+   1
+  ],
+  [
+   "Ethereum",
+   "0x741a20a17f1d9b0b01064993c5b41b7ee048b48b",
+   1
+  ],
+  [
+   "Ethereum",
+   "0x23617e59a5925b2a4bf75d73ff6711cd0b29de85",
+   1
+  ],
+  [
+   "Ethereum",
+   "0x31e1fcd78c7c0a2173f3924e5f442133d4464537",
+   1
+  ],
+  [
+   "Avalanche",
+   "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   1
+  ]
+ ],
+ "swaps_signed_by_wallet": 66,
+ "swaps": {
+  "count": 467,
+  "by_pair_venue": [
+   [
+    "Ethereum: USDC -> ETH | GenericSwapExecutor",
+    352,
+    "39408643.915415",
+    "17155.085015156669164909"
+   ],
+   [
+    "Avalanche: USDC -> AVAX | unverified contract",
+    46,
+    "3967120.270768",
+    "462620.138239650282247511"
+   ],
+   [
+    "Ethereum: DAI -> ETH | GenericSwapExecutor",
+    15,
+    "1998896.548347030663899555",
+    "887.094469423913481176"
+   ],
+   [
+    "Ethereum: USDC -> DAI | GenericSwapExecutor",
+    7,
+    "709953.163726",
+    "709881.676035386243351488"
+   ],
+   [
+    "Ethereum: USDC -> ETH | unverified contract",
+    14,
+    "359119.541585",
+    "156.601885748072788591"
+   ],
+   [
+    "Ethereum: DAI -> ETH | GPv2Settlement",
+    5,
+    "196653.462792041754162278",
+    "87.112345762792657741"
+   ],
+   [
+    "Avalanche: AVAX -> USDC | AugustusV6",
+    5,
+    "76375.102187474675570731",
+    "651902.183791"
+   ],
+   [
+    "Avalanche: USDC -> AVAX | GPv2Settlement",
+    1,
+    "41622.434369",
+    "4862.797033215133226183"
+   ],
+   [
+    "Ethereum: DAI -> USDT | GenericSwapExecutor",
+    1,
+    "15500",
+    "15511.055735"
+   ],
+   [
+    "Ethereum: USDC -> ETH | PoolManager, UniswapV3Pool",
+    1,
+    "10267.282215",
+    "4.487547664058588774"
+   ],
+   [
+    "Ethereum: ETH -> dETH | Adapter",
+    7,
+    "646.924436008333052755",
+    "646.924436008333052755"
+   ],
+   [
+    "Ethereum: dETH -> DAI | zero address (mint/burn)",
+    7,
+    "646.924436008333052755",
+    "1496128.265888337595512160"
+   ],
+   [
+    "Ethereum: USDT -> DAI | Spender",
+    1,
+    "566.312937",
+    "558.576545574201481089"
+   ],
+   [
+    "Ethereum: DAI -> ETH | unverified contract",
+    1,
+    "100",
+    "0.043750417170356739"
+   ],
+   [
+    "Ethereum: ETH -> USDT | MetaSwap",
+    4,
+    "0.9",
+    "1998.120417"
+   ]
+  ]
+ },
+ "exits_by_group": {
+  "Avalanche | other service": {
+   "USDC": [
+    9,
+    "711883.302080"
+   ],
+   "AVAX": [
+    4,
+    "42959.984417399166598428"
+   ]
+  },
+  "Ethereum | THORChain": {
+   "ETH": [
+    263,
+    "19340.31811525"
+   ]
+  },
+  "Ethereum | Chainflip": {
+   "USDC": [
+    74,
+    "9807026.163571"
+   ]
+  },
+  "Ethereum | wallet beyond depth": {
+   "ETH": [
+    16,
+    "66.713455120158621006"
+   ],
+   "USDT": [
+    9,
+    "1529.250160"
+   ],
+   "DAI": [
+    1,
+    "134644.65490175"
+   ]
+  },
+  "Ethereum | other service": {
+   "ETH": [
+    4,
+    "75.14989781381293788"
+   ]
+  },
+  "Avalanche | THORChain": {
+   "AVAX": [
+    29,
+    "386309.899"
+   ]
+  },
+  "Ethereum | Circle CCTP": {
+   "USDC": [
+    2,
+    "130724.963873"
+   ]
+  }
+ },
+ "exits_usd_by_group": {
+  "Avalanche | other service": "1077637.788297410700617799332",
+  "Ethereum | THORChain": "43972674.82948532666282206530",
+  "Ethereum | Chainflip": "9807026.163571",
+  "Ethereum | wallet beyond depth": "287855.4364237938657451820358",
+  "Ethereum | other service": "170862.8575985101285780058713",
+  "Avalanche | THORChain": "3288981.142465668329254167",
+  "Ethereum | Circle CCTP": "130724.963873"
+ },
+ "exits_by_label": [
+  [
+   "Ethereum",
+   "THORChain",
+   "THORChain_Router",
+   263,
+   "43972674.82948532666282206530"
+  ],
+  [
+   "Ethereum",
+   "Chainflip",
+   "Chainflip deposit channel",
+   74,
+   "9807026.163571"
+  ],
+  [
+   "Avalanche",
+   "THORChain",
+   "THORChain_Router",
+   29,
+   "3288981.142465668329254167"
+  ],
+  [
+   "Avalanche",
+   "other service",
+   "TransparentUpgradeableProxy",
+   9,
+   "711883.302080"
+  ],
+  [
+   "Avalanche",
+   "other service",
+   "AugustusV6",
+   4,
+   "365754.4862174107006177993322"
+  ],
+  [
+   "Ethereum",
+   "other service",
+   "CoWSwapEthFlow",
+   4,
+   "170862.8575985101285780058713"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xbf1bb7b0a802ae30c72c66a71d8492ad55946114",
+   1,
+   "138100.8082963158184400385328"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x24d2ab6ec7948286e1560ff5b4ac2b6ef95fbea0",
+   1,
+   "134644.65490175"
+  ],
+  [
+   "Ethereum",
+   "Circle CCTP",
+   "Circle CCTP TokenMinterV2",
+   2,
+   "130724.963873"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x9dffb8b70da98c0a5ec102f1b739cc73f48e1cee",
+   1,
+   "4547.2545557368584"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x0b16aa1d7fc04f97b91f04cc4885583995a3bfe5",
+   1,
+   "2273.6272778684292"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x576302309978572012782d56464cd36b16d66c36",
+   1,
+   "1784.7974131267169220"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x1362a1fd2b100b5f1b109c738896818f188b6556",
+   1,
+   "1573.3500762849530064"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x14b52008d3189cfc07cfbb9ca10f7f819ee858d5",
+   1,
+   "909.45091114737168"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xb1c38b04e35b41b2afe63e0aad4de9e0ab920b55",
+   2,
+   "527.4815284654755744"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x4ff9aa9b90f1ab8807043da4950fdf1f9e684fbf",
+   4,
+   "472.020160"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x347cdf7a289e42849c274bf69c80e4339d696e1a",
+   1,
+   "453.7245147451774256961807961"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xcda3d19973f98e0b7114c822bda70edd2880d50f",
+   1,
+   "349.84"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x06a3924f7b20bf02c8e460c1fa73af9ef88cca35",
+   1,
+   "263.65"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x62ddcfdbef11b17d90c972f033890ed52fdc4353",
+   1,
+   "229.6363550647113492"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xeb9c1b58c1e2d5fd2d2ffc39c7b1b2acb05e9065",
+   1,
+   "227.1200362636769237354372645"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x70e0098ec072c73175d7cd32880a375c1ed53091",
+   1,
+   "227.1159343594657308989414646"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x340e2f39d60ad8d1513493d111028a5ec78227cc",
+   1,
+   "227.1156201324724330691982853"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x3406181c7d518aa84a5436a9d2163bb6e68f7863",
+   1,
+   "227.1082746471846896410186727"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xd19db601ded0b98ec0ca0a3ae65ecb3c3180db34",
+   1,
+   "217.7040077124156468038374399"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xf0c8ca065b1f8c0835151527b7075511de7dca50",
+   1,
+   "201.19"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0xeac5682e476db92f86b6d65e09c6988c2fa86b01",
+   1,
+   "155.2365601731383232988890150"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x962c716b90869597e3a5fcad516b89116873a72d",
+   1,
+   "142.55"
+  ],
+  [
+   "Ethereum",
+   "wallet beyond depth",
+   "Ethereum:0x08ec0883dec73e786ccf01461e4e543e23a731a7",
+   1,
+   "100"
+  ]
+ ],
+ "thorchain": {
+  "deposits": 292,
+  "by_target": [
+   [
+    "Ethereum",
+    "ETH",
+    "b",
+    263,
+    "19340.31811525"
+   ],
+   [
+    "Avalanche",
+    "AVAX",
+    "b",
+    29,
+    "386309.899"
+   ]
+  ],
+  "no_memo": 0,
+  "eth_by_nov4": "18075.9047",
+  "eth_by_nov4_n": 231,
+  "eth_all": "19340.31811525",
+  "first": "2026-11-03 18:40:00",
+  "last": "2026-11-13 18:43:24",
+  "dest_addresses": 24,
+  "net": {
+   "Ethereum": {
+    "gross": "19340.31811525",
+    "refunds_after_entry": "1258.89227285",
+    "net": "18081.42584240"
+   },
+   "Avalanche": {
+    "gross": "386309.899",
+    "refunds_after_entry": "6266.18122283",
+    "net": "380043.71777717"
+   }
+  },
+  "eth_cumulative": {
+   "2026-11-04 18:00": {
+    "gross": "18075.9047",
+    "refunds": "981.58550357",
+    "net": "17094.31919643"
+   },
+   "2026-11-04 21:00": {
+    "gross": "18075.9047",
+    "refunds": "981.58550357",
+    "net": "17094.31919643"
+   },
+   "2026-11-05 00:00": {
+    "gross": "18075.9047",
+    "refunds": "981.58550357",
+    "net": "17094.31919643"
+   }
+  }
+ },
+ "thorchain_back": [
+  [
+   "Avalanche",
+   "REFUND",
+   "after entry",
+   5,
+   "6266.18122283"
+  ],
+  [
+   "Avalanche",
+   "REFUND",
+   "before entry",
+   9,
+   "20543.49738012"
+  ],
+  [
+   "Ethereum",
+   "OUT",
+   "after entry",
+   3,
+   "36.96413171"
+  ],
+  [
+   "Ethereum",
+   "OUT",
+   "before entry",
+   360,
+   "5611.92250498"
+  ],
+  [
+   "Ethereum",
+   "REFUND",
+   "after entry",
+   47,
+   "1258.89227285"
+  ]
+ ],
+ "eth_accounting": {
+  "eth_from_swaps_of_stablecoins": "18290.425014172677037930",
+  "eth_received_before_entry": "6185.655929034856415601",
+  "eth_from_untraced_after_entry": "390.828752802306971361",
+  "thorchain_out_after_entry": "36.96413171"
+ },
+ "chainflip_rejected": {
+  "n": 10,
+  "fetched_to_vault_same_amount": 10,
+  "usdc": "1031747.438565",
+  "reasons": {
+   "TRANSACTION_REJECTED_BY_BROKER": 10
+  },
+  "paid_back_rows": 0,
+  "paid_back": {},
+  "paid_back_total": "0",
+  "first": "2026-11-04 06:17:11",
+  "last": "2026-11-04 10:16:23"
+ },
+ "chainflip": {
+  "deposits": 74,
+  "resolved": 64,
+  "by_target": [
+   [
+    "Ethereum",
+    "USDC",
+    "Btc",
+    64,
+    "8775278.725006"
+   ],
+   [
+    "Ethereum",
+    "USDC",
+    "rejected: TRANSACTION_REJECTED_BY_BROKER",
+    10,
+    "1031747.438565"
+   ]
+  ],
+  "amount_mismatch": 0,
+  "dest_addresses": 28,
+  "first": "2026-11-03 23:31:11",
+  "last": "2026-11-04 10:16:23"
+ },
+ "btc_destinations": {
+  "addresses": 52,
+  "payments": 356,
+  "usd": "56036934.69695699499207623230",
+  "in_elliptic_09": 52,
+  "in_living": 52,
+  "in_fbi": 0,
+  "living_btc_rows": 42350,
+  "living_btc_note": "chain code btc"
+ },
+ "cctp_onward": [
+  [
+   "Avalanche",
+   "Ethereum",
+   8,
+   "651567.741910",
+   [
+    "0x340e2f39d60ad8d1513493d111028a5ec78227cc",
+    "0x42049934b7f11eafd2b681ad3837e08f33462a45",
+    "0x4a4145ecaa345921a9dcf543ab4bafa8db83f27c"
+   ]
+  ],
+  [
+   "Ethereum",
+   "Solana",
+   2,
+   "130724.963873",
+   [
+    "7HHHG7DvHMjXdGUW6WJ7jsCHgv6tVV4u7TfZdqE5vefr",
+    "CdjsHUZcF5wsTmEy8v7jBUx5LN1rnutoHhHUMrCEZVh"
+   ]
+  ],
+  [
+   "Avalanche",
+   "Solana",
+   1,
+   "59959.618516",
+   [
+    "BAYkG3eKqb3NFEW2QsqWyBmN5w83Jsg37FA7WfkFdgao"
+   ]
+  ]
+ ],
+ "cctp_onward_recipients_traced": [],
+ "burn_to_crosschain": {
+  "n": 342,
+  "median_s": 8236.5,
+  "p25_s": 1179,
+  "p75_s": 32118,
+  "within_1h": 131,
+  "within_2h": 162
+ },
+ "nodes": {
+  "core": 256,
+  "by_depth": {
+   "0": 211,
+   "3": 8,
+   "1": 25,
+   "2": 12
+  },
+  "all_nodes": 412,
+  "expanded": 326,
+  "hubs": [],
+  "incomplete": [],
+  "chains": {
+   "Avalanche": 28,
+   "Ethereum": 228
+  },
+  "fresh": 255,
+  "older": [
+   [
+    "Ethereum:0xea2c0d40cd9d2000c28119f0eccace9fd155e397",
+    "2026-07-28 20:34:47"
+   ]
+  ],
+  "with_first": 256
+ },
+ "left_on_traced": {
+  "Ethereum ETH": "0.503490293256139549",
+  "Ethereum USDT": "15411.056043"
+ },
+ "gas_funders": {
+  "seeds_with_funding": 209,
+  "funders": [
+   [
+    "Ethereum:0x2a828d0b500d93abf98f135fa5d750634c062029",
+    5,
+    ""
+   ],
+   [
+    "Avalanche:0x913611aa97ec2a1304d89fa0d20028f193aadaab",
+    4,
+    ""
+   ],
+   [
+    "Ethereum:0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+    4,
+    ""
+   ],
+   [
+    "Ethereum:0xc1c75c7b88a5ff529dfe54f26b037a9a9dbb7098",
+    2,
+    ""
+   ],
+   [
+    "Ethereum:0x50d76a158e7a692864be2193c51a803cbe714cb0",
+    2,
+    ""
+   ],
+   [
+    "Ethereum:0xde630d02a23a0f62fdcbbd8506f844c040dc3bbb",
+    2,
+    ""
+   ],
+   [
+    "Ethereum:0xb3337ddd2f0d6196c47e98ac38a47d83785301ff",
+    2,
+    ""
+   ],
+   [
+    "Ethereum:0x05ce9bc53c07c462829c99030a008ca2b0b67e61",
+    2,
+    ""
+   ],
+   [
+    "Ethereum:0xc34189dcad80501e74c541e57051beca443f511e",
+    2,
+    ""
+   ],
+   [
+    "Avalanche:0xb375ace00f410b647d862080973bd931f23b74ae",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0xcbe43928ec6d375576d895cccb0bb5826e76bb4d",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x74060a0dd79ddc5eac7fd6d4707c17218ad5bae5",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x67bcb87f71492ae3a3e5140f51db6ba8599e088b",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x7f16c18e1e21e1215012bb0b6af35f6182cb83ca",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x90dff5ea283d0d95f4c083c1cdb2ac87905ce7d9",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0xfcd3f1b2b6afbf790e977c77d5debca1eed7ffe6",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x3771799fb45cc6ea3cd89634e44cfe3dcf71d27a",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0xc240e2440630118ba57ec85b5a54ea734b37af90",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0xfed8c5a412c76a942d6544e434e527cecaf8c446",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x93e5bd05b846914fba0602819722767d92053c8c",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x531dabc2443277b2a4b10dc0b373b2aefb723322",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xbe8189ee2d5a2eadb3198a43ae965074a6ac8867",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x42049934b7f11eafd2b681ad3837e08f33462a45",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8a3dd0a02041572120a0b800799243880db134ac",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x340e2f39d60ad8d1513493d111028a5ec78227cc",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x9daf16f178191ee205c1f2a03b8417be11481a5a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xbbafc5766f772f2e0e4a19686ffe9bd33760a48f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x9d3f8358556137adeadad35e076632cb0a951015",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf44160aea562af2275506188a1d0e412204ce999",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x213294096d0700453f1077d980fe6cdbbc591c2d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xaa6fa101b32a3e39fbbb2fe857219d793700a686",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x00dcba54326f7cb7282449f4be579ef2ec69f1d4",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x6b99b53ba884bdcb5d1f3fe108d5d14290f68a4a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4a4145ecaa345921a9dcf543ab4bafa8db83f27c",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x347cdf7a289e42849c274bf69c80e4339d696e1a",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x0179b0f21d3c7f283e463ae36ef15f9cb049277e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x17f31c46b3dd26ea5094e1d515ba1d0d9373ef18",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x62ddcfdbef11b17d90c972f033890ed52fdc4353",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xda29af4eed996fad6e543dc2a5280c5d7f987f36",
+    1,
+    ""
+   ],
+   [
+    "Avalanche:0x6015229b20a3fa0fce585929c21f2a8ab9a1d309",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x74b608f9a86653027afd28a840b0d7535bda2ee3",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xbd01d3c79e5543e4c3f83773c3e8cf8ad0695408",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x97d330865f76c1f1d9566372212c1182a77935c4",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x1c52ed3744990c2f6907ec799234dff8ebcd0b24",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x989e2c48a0e3106e2ce5469682b891eb485971f2",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8477e8fc1b9495156da840a0f4e98ea49dae7142",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x528db2d6c023a73d5740c27256758c00968082bd",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x40cea5c72998b8e055bd5fc5833d4010295f0771",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x97f30432dbc9c0ae58579712d7200a6fcdc946c7",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4fa51ca27bcfb7d87c035dfaebbdc9b486b38d75",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa2d549b2a83ba4a012e3448b764953491ececc8c",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x11f6053fb43f12d415c2178ff701179a1e7ae17e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xfdb5e94ad2215d12723b5387979c558e5670e00d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x52140b7a3076a978c321550075af9882b9756cf8",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xe82ca87e560c67482aaa2131aa61dde6253ac856",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf9439017111229f93354b96b59694cc637b54a8f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x741a20a17f1d9b0b01064993c5b41b7ee048b48b",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd716bdd9c70b69186c4556c165594106c6c7d30f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x03844b0d36e3f4ad0351b3ef4bb03ddd96f98470",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x1815e9cffe2978121c499155deaf1205e37fce93",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf54c77381b1e958e8c539d4788cc72fc16a69202",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x672515f7d3bc6a3057476a569ed5fb446849edab",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x83b344f5f37527024b67a2cc43743d71d84eb3ac",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa6ce59600997ac1c4a0ee1c4c171e4e6dccdf375",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x6a413689f51d0c6dfe0b32af15d1713a83819acc",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x24908d876613baa5aea3485fee5896467bf4a914",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x0b0fc65dbbbafac37064a3f5dcb462764e3581a5",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x31e1fcd78c7c0a2173f3924e5f442133d4464537",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x3734881a1513a08036319b384dd9afa59a281330",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x66897fd413a7ee16efb029bffd495ac2adf849b7",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x71f841b44212926be19b0dd2d6eee7ddceb5b019",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4a2cfac032fd8febb33323a5dfaff15cefb253e7",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xdf3acee06068b2f2492e9f05a8ea615befe249aa",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x51c1689cd9cbe90701cdf2bf0440e6966780989b",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x6fb8c3244965fb6511c01880f07c615298bf7b0d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x5f82c2732756ee6af4f084fd663b0030f8c06f92",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7c7c16c4798507d598aa0903568315f1838fafdc",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x780b49c48845834fddb977725ef18043bc729b4f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7e7e35584cc702336b074a403a7cfde20c100267",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x04368138554cd38d559cfd5b7adc7060309ba17c",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf24cfa7a7aa5d8af5058b733bfeda8308ea07724",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd67d80404e9fc4bb544e382651ea843fb5a450e9",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xdbde567e03330f05721e29a546aa2f7993c296f2",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xaeaef68f19fd3659c3df763087492891cdc317fb",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xdef70bfe125fb7a27312245b5329b6e9f34dbe25",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x50f669d4791e4dd606a741e34488f88255c04226",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x906116572f8881643b79af61039ce41f517a13e0",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8919cf1691005a46d782060c5cbcf32571471d9d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7cd75b259d1aae42fdca16818e9a26d5f1dc72c9",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x5a37ce2bcaca2ceff3a2110642206ec01f8c9ddf",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xab5fba0f9184c3989993d2fb4fff4f5d93339185",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x93053b239881fd7ec26b172b5925da9850596c39",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x0179b0f21d3c7f283e463ae36ef15f9cb049277e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xdb44fd9e37c5d5f4b2d91ba1011fcab1a3247abd",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd4e6d4f7a8e86587b7455fef244ee84c7a00410b",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xc6ce9a3160b0440503e705663040c0db725110d8",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x6aead67702d61299ad14108426109ed88f762528",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf70b46998a7591275bfd42f3b9f88a2b6732aa99",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x9a61cff3e76c1ffb4b9c0478bbdb0c0d3f71306d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x1f9d5aa73371952673a484515279d2dc02b57c0d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x73028db376f2eebd37f190e1b594f8bd8ff23cec",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7875900de12a3a2f39d0391c84c8fd65cfc83659",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xac051969fbed90eb396ea004eb5518cebe8488bb",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x962ef320d07e9a72ad570a0f94415a04bc61e7c0",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa7da7a9616190fc622ac936ff96ff1368554944e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x3db5f727d5bce112af4bbdecb5c4fa832659cf14",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa39e35fc4ce05c83763d7436b386c3a1c07412e6",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xc43284f8a7fc6a75320c75d002e4988ef89c3e25",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd38b1ae31ebe34202d0afc3599b7bffaffafd07e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa22f3bec020d35b394cadb351af2d0618140135a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x412dcd7bd7a657d7a7c22fdf8c6233f4668d8c33",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xc4d8eb31bffd6d60f15455c8078f34916cebda5b",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xce26e2449eb5c79c9d5c2f835965df892545f6c2",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8f51431e5f795534f8eecb26528d9a54580f2986",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf0440bf4942d846e7545cee2df9920787838834d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x6fde4846b5d96c7093653e582e9f8ddfcc1df497",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x828f3f5738f5dccac6a7d50e16aa5040bdd1f18f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4e4f2f66cba7b552bb340c5612c3485b014e16d7",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x564e16eecd55ab3a79a7a488fd93bf18a7c6be75",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7a2015bfc52ceff9bbe48967836d055561259966",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4ea70838c21a0731d06f00ef423e812b4a90d460",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x36b0a9a77efdfb7cd3145a28f2c2376187aeb94c",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xb39a78959cb4997b552ce2e9b158bdad164ad8ee",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa3f4f65a1838a80ce04c10d46474e01ada465bf5",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd5cf38430c2d9608a9386ed2fd30227c61568607",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xcbd24865016b67d7dfb5cd17764851f7fe7ee7ff",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x70e0098ec072c73175d7cd32880a375c1ed53091",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x2c099605f5e18c4374134d565c93ba94e0ed78d0",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x584d3f4aacefcd52a7f0bf7024c1fbb1cfd54af2",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x149d5fd4ccb30e075428d4fdfc8c151286f86969",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd324acb9d1943b9ccff08cf6e336d39a001668d3",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x927f5c3f73a6912bf73ef0a74742ff5cae33bb8f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8f2a732d8b2b1602fe052a590201c5326727a992",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x5acc9937eb28c476d50187b33de6258513978650",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xc20a60c2912044d2dad5176749e7fb36db6856d1",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x14b52008d3189cfc07cfbb9ca10f7f819ee858d5",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4ef1ba3843b5c4caf0079865c4989119287ee38d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xdc1b8fcb9a947b4a52180fbcfcfdc1a077e88dc6",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x94d8837b7080f7609b27c99831b9c4fbb4949cce",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x24d7d1e32b14c1b8cfc662df8d7aea39094c1cd8",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x47cc08065f72e2bb5416574197b9c51c210f1c02",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4764a219257f816eda5838c9a5acb0dc3f0194c2",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xaf6ad8f733545944ff5cda02af1b49240138950f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4049ac877de1ac8728a0b922cc04e405e2d93f21",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x01abfe73cfbbdd31151bbd697d5ff99f5a5bc106",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x89edc44ee164f3c0e24bb79657bcd332f2b2653b",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xeb9c1b58c1e2d5fd2d2ffc39c7b1b2acb05e9065",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x881524aece13b58817c9cc26730fb743e6bda531",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7317442c4da19c04e5d624ebd0d4704e542ce4f9",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x6b2327ac91c40025165b8a5a75cf86435309af5e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x94b9e32f9da5e8bc6f5a7f64002ae964703fd6d1",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xacf88c5533e6a596d185ae7ee32db157c906293d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x0054affbd5c29a6740f93e2bb5b9c1a2726c318e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x3e29767f673a00e313d807f5b9659723885b027a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x30307a814e0197c1b8d5a9c48afccb7bc363d6e6",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x1362a1fd2b100b5f1b109c738896818f188b6556",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x332a42452e0c6328d609f4a0163ca902a1150536",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xc6911ffbfdaae6f2d2ac4aedcc5a817a800da38b",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x51a50079387bdeb59f3e1d47552c1a69825ee12e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xb7706b93a5498c3658cbb071df6912a483ed03de",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xea5bced320960f6f867660245d8145e2b146b2ba",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x05b25a5e8b95f38158db613e6aab4c51884371c2",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xbcaaca3f81f4ec1e879244332f3c767ca50d7d83",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x2ba9a52d9fbc348d2028110cc734bae957f6ee7d",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8ffda3e74e3fb56ae2b4cdab7092bc3a67af6c1e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x4362fbd0f92c8e6dd8692b86cbd3e2d69b895d95",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xbafebc9ae28e41e21b7fa6868adda8bd017f63cd",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x01d47bf904f147c0f9f81091a05a7447ce8c32c8",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x73175171d2b458add325ce16142b5ed9326d159a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xa20dcf9958c51a55b171c1cbca8517c59e85b698",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf7e50412d6925c66560702a04a3a09002ee4b169",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x552bd6c77bced03bf57f3ec1b21c88024400b66c",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xb12f858d612ee95f2322c20b3350d3789ab3b53f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x2af9e37c5dd0cf1c41bb6f710ef9beda1b2d2629",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x326323199554427ab5ba09b473b7766b231c23dc",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xdd08ff9b620fab2eb55b9e5b2ac42468f5be1a2a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf7e12a711801eef16cf33062de6dbd6fbbfb753e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x2cb9141e68627f1ebd11c885dbf5feec01a95bcd",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x9724a3bb25a60ce1b259c48eb4f691dafcd2e094",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x7b80aa59e689ac3b249b2df97f689539c3a6752f",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x399617020e749ef0c2cb1dadb1fe2f4893e23db0",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x322af0a87fca875adbc48adf765fc31f6688078a",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x9e1473913312362c24d45d3b4e61c94d656c53cb",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x486a8e1f883fa82f11fb837827cef7f9bb5d39d0",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xf636869c6e3b8301672c03293abcce99bda8126e",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd073cf5887d5b65094d5b8dcb660f4177afd43c6",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xd6f918a95e1608417be0b8625067da09870c91fa",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xcc09d5c7b65d55ce3de73cbe3b78d3655e2074d1",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0xadd9bfcddfe553da194de785068badda9d989949",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x95f67c23d98b87a7a4be28220264f771f27c7c37",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x034cbfdfd2bca5b53a63e197d45c18a92acfcb71",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x56bdec6245625f87e96c3ebb01f15902ad5a36f1",
+    1,
+    ""
+   ],
+   [
+    "Ethereum:0x8f2b450a788f65a411059548eff54bc8dbb41818",
+    1,
+    ""
+   ]
+  ]
+ },
+ "lists": {
+  "elliptic_30_evm": 7632,
+  "elliptic_09_evm": 8355,
+  "core_in_e30": 252,
+  "core_in_e09": 252,
+  "seeds_in_e09": 210,
+  "seeds": 211,
+  "core_in_fbi": 0,
+  "living_rows": 70033,
+  "living_rows_by_code": {
+   "arbitrum": 1,
+   "avalanche": 6,
+   "base": 2,
+   "btc": 42350,
+   "eth": 371,
+   "evm": 8393,
+   "near": 112,
+   "polygon": 1,
+   "solana": 6694,
+   "tron": 10759,
+   "xrp": 1344
+  },
+  "core_in_living": 254,
+  "core_in_living_listed": 254,
+  "core_in_living_by_code": {
+   "evm": 253,
+   "eth": 1
+  },
+  "core_in_either": 254,
+  "core_in_neither": [
+   "Ethereum:0x9befd82eddbcfa4315f708eaa59ae0517de5c832",
+   "Ethereum:0xd3c69ff95c483087551028af3946d0f8c9383c5c"
+  ],
+  "core_in_e09_not_living": 0,
+  "core_in_living_not_e09": [
+   "Avalanche:0x4a4145ecaa345921a9dcf543ab4bafa8db83f27c",
+   "Ethereum:0x6214538a874033d8999500bd8fccfb4566708d09"
+  ]
+ },
+ "court_nft": {
+  "contract": "0x18e3b8a95ce287023158739ab692905b360c6131",
+  "holders": "7896",
+  "transfers": "7896",
+  "core_eth": 228,
+  "core_received": 226,
+  "seeds_received": 191,
+  "first": "2026-12-01 04:25:59",
+  "last": "2026-12-01 04:48:59",
+  "checked_to_block": 26588909
+ },
+ "chronology": {
+  "first_burn": "2026-11-03 18:31:33",
+  "last_burn": "2026-11-04 16:17:30",
+  "first_mint": "2026-11-03 18:32:01",
+  "last_mint": "2026-11-04 16:19:11",
+  "thor_first": {
+   "Ethereum": "2026-11-03 20:09:23",
+   "Avalanche": "2026-11-03 18:40:00"
+  },
+  "thor_last": {
+   "Ethereum": "2026-11-12 23:27:35",
+   "Avalanche": "2026-11-13 18:43:24"
+  },
+  "cf_first": "2026-11-03 23:31:11",
+  "cf_last": "2026-11-04 10:16:23",
+  "first_swap": "2026-11-03 18:35:23",
+  "last_swap": "2026-11-07 10:43:59"
+ },
+ "meta": {
+  "trace": {
+   "t_from": "2026-10-29T20:00",
+   "t_to": "2026-11-30T00:00",
+   "depth": 3,
+   "hub_senders": 50,
+   "run_at_utc": "2026-12-09 09:32:14",
+   "api_calls": 0,
+   "blocks": {
+    "Avalanche": [
+     98891474,
+     101758423
+    ],
+    "Ethereum": [
+     26300649,
+     26524358
+    ]
+   },
+   "sources": "Routescan API (data), Blockscout API v2 (Ethereum labels)"
+  },
+  "analyzed_utc": "2026-12-09 09:34:17",
+  "extra_calls": 0,
+  "prices_usd_2026_11_04": {
+   "ETH": "2273.6272778684292",
+   "AVAX": "8.513841221722533",
+   "BTC": "77384.58950168235"
+  },
+  "thresholds": {
+   "ETH": "4",
+   "WETH": "4",
+   "WETH.e": "4",
+   "dETH": "4",
+   "AVAX": "1000",
+   "WAVAX": "1000",
+   "USDC": "10000",
+   "USDT": "10000",
+   "DAI": "10000",
+   "USDS": "10000",
+   "WBTC": "0.1",
+   "BTC.b": "0.1"
+  },
+  "floor": {
+   "ETH": "0.05",
+   "WETH": "0.05",
+   "WETH.e": "0.05",
+   "dETH": "0.05",
+   "AVAX": "10",
+   "WAVAX": "10",
+   "USDC": "100",
+   "USDT": "100",
+   "DAI": "100",
+   "USDS": "100",
+   "WBTC": "0.001",
+   "BTC.b": "0.001"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="338" viewBox="0 0 1140 338" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a7a7a"/></marker></defs>
+<text x="20" y="26" font-size="17" font-weight="bold" fill="#222">Binance hack 2026: USDC from Solana on Ethereum and Avalanche</text>
+<g transform="translate(0,40)">
+<path d="M250.0,117.0 C280.0,117.0 280.0,53.0 310.0,53.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="7.8" marker-end="url(#arr)"/>
+<path d="M250.0,117.0 C280.0,117.0 280.0,181.0 310.0,181.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="4.3" marker-end="url(#arr)"/>
+<path d="M250.0,117.0 C280.0,117.0 280.0,245.0 310.0,245.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="1.4" marker-end="url(#arr)"/>
+<path d="M250.0,181.0 C280.0,181.0 280.0,117.0 310.0,117.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="3.1" marker-end="url(#arr)"/>
+<path d="M250.0,181.0 C280.0,181.0 280.0,245.0 310.0,245.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="1.9" marker-end="url(#arr)"/>
+<path d="M540.0,53.0 C570.0,53.0 570.0,117.0 600.0,117.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="7.7" marker-end="url(#arr)"/>
+<path d="M540.0,117.0 C570.0,117.0 570.0,117.0 600.0,117.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="2.9" marker-end="url(#arr)"/>
+<path d="M830.0,117.0 C860.0,117.0 860.0,149.0 890.0,149.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="8.0" marker-end="url(#arr)"/>
+<path d="M540.0,181.0 C570.0,181.0 570.0,181.0 600.0,181.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="4.3" marker-end="url(#arr)"/>
+<path d="M830.0,181.0 C860.0,181.0 860.0,149.0 890.0,149.0" fill="none" stroke="#9a9a9a" stroke-opacity="0.75" stroke-width="4.1" marker-end="url(#arr)"/>
+<rect x="20.0" y="94.0" width="230" height="46" rx="6" fill="#fff4dc" stroke="#888"/>
+<text x="28.0" y="112.0" font-size="12" font-weight="bold" fill="#111">Ethereum: 192 addresses</text>
+<text x="28.0" y="129.0" font-size="10.5" fill="#444">49,599,075 USDC from Solana</text>
+<rect x="20.0" y="158.0" width="230" height="46" rx="6" fill="#fff4dc" stroke="#888"/>
+<text x="28.0" y="176.0" font-size="12" font-weight="bold" fill="#111">Avalanche: 19 addresses</text>
+<text x="28.0" y="193.0" font-size="10.5" fill="#444">4,069,160 USDC from Solana</text>
+<rect x="310.0" y="30.0" width="230" height="46" rx="6" fill="#e4f3e8" stroke="#888"/>
+<text x="318.0" y="48.0" font-size="12" font-weight="bold" fill="#111">Swap to ETH (Velora)</text>
+<text x="318.0" y="65.0" font-size="10.5" fill="#444">18,290 ETH received</text>
+<rect x="310.0" y="94.0" width="230" height="46" rx="6" fill="#e4f3e8" stroke="#888"/>
+<text x="318.0" y="112.0" font-size="12" font-weight="bold" fill="#111">Swap to AVAX (Velora)</text>
+<text x="318.0" y="129.0" font-size="10.5" fill="#444">462,620 AVAX received</text>
+<rect x="310.0" y="158.0" width="230" height="46" rx="6" fill="#e4f3e8" stroke="#888"/>
+<text x="318.0" y="176.0" font-size="12" font-weight="bold" fill="#111">Chainflip channels</text>
+<text x="318.0" y="193.0" font-size="10.5" fill="#444">9.81 million USDC deposited</text>
+<rect x="310.0" y="222.0" width="230" height="46" rx="6" fill="#e4f3e8" stroke="#888"/>
+<text x="318.0" y="240.0" font-size="12" font-weight="bold" fill="#111">CCTP again</text>
+<text x="318.0" y="257.0" font-size="10.5" fill="#444">842,252 USDC</text>
+<rect x="600.0" y="94.0" width="230" height="46" rx="6" fill="#e4f3e8" stroke="#888"/>
+<text x="608.0" y="112.0" font-size="12" font-weight="bold" fill="#111">THORChain</text>
+<text x="608.0" y="129.0" font-size="10.5" fill="#444">18,081 ETH, 380,044 AVAX net</text>
+<rect x="600.0" y="158.0" width="230" height="46" rx="6" fill="#e4f3e8" stroke="#888"/>
+<text x="608.0" y="176.0" font-size="12" font-weight="bold" fill="#111">Chainflip: swap to BTC</text>
+<text x="608.0" y="193.0" font-size="10.5" fill="#444">8.78 million USDC, 1.03 million rejected</text>
+<rect x="890.0" y="126.0" width="230" height="46" rx="6" fill="#fbe3e1" stroke="#888"/>
+<text x="898.0" y="144.0" font-size="12" font-weight="bold" fill="#111">Bitcoin: 52 addresses</text>
+<text x="898.0" y="161.0" font-size="10.5" fill="#444">all in Elliptic and Living List</text>
+</g>
+</svg>

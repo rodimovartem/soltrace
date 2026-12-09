@@ -1,8 +1,24 @@
 # soltrace
 
-Трассировка переводов SOL, USDC и USDT в сети Solana по открытым данным блокчейна и справка для комплаенса и следствия. Кейс в репозитории: ветка Solana хищения у биржи Binance 29 октября 2026 г.
+Трассировка похищенных средств по открытым данным блокчейна в сетях Solana, Ethereum и Avalanche и справки для комплаенса и следствия. Кейс в репозитории: средства, похищенные у биржи Binance 29 октября 2026 г. и прошедшие через Solana.
 
-Справка: [на русском](cases/binance-2026/report/report_ru.pdf), [на английском](cases/binance-2026/report/report_en.pdf). English version of this page: [README.md](README.md).
+Справки:
+- часть 1, Solana: [на русском](cases/binance-2026/report/report_ru.pdf), [на английском](cases/binance-2026/report/report_en.pdf);
+- часть 2, Ethereum и Avalanche: [на русском](cases/binance-2026/report/report_evm_ru.pdf), [на английском](cases/binance-2026/report/report_evm_en.pdf).
+
+English version of this page: [README.md](README.md).
+
+## Часть 2: Ethereum и Avalanche
+
+Те же правила трассировки от 211 адресов, получивших USDC через мост Circle CCTP. Данные — бесплатный API Routescan, метки — Blockscout, обмены Chainflip — API его обозревателя; сервисы опознаны по их документации. Код: `soltrace/evm.py`, `soltrace/evmtrace.py`, `cases/binance-2026/evm_trace.py`, `evm_analyze.py`, `build_report_evm.py`; источники — `cases/binance-2026/sources/evm_sources.md`.
+
+- Каждому из 610 сжиганий USDC найден выпуск в сети назначения (медиана 28 с); USDC уходил с адресов-получателей в медиане через 60 с.
+- 467 обменов: в Ethereum 39 408 644 USDC на 17 155 ETH через Velora Delta, в Avalanche 3 967 120 USDC на 462 620 AVAX через Velora Augustus v6.2.
+- В THORChain за вычетом возвратов внесено 18 081 ETH и 380 044 AVAX, во всех memo актив назначения BTC; Chainflip обменял на BTC 8 775 279 USDC, его брокер отклонил 10 депозитов на 1 031 747 USDC.
+- BTC выплачен на 52 адреса, все есть в блок-листе Elliptic и в Living List по приказу суда ADGM; из 256 кошельков трассировки в блок-листе Elliptic 252, в Living List 254.
+- Circle внесла в чёрный список 2 из 210 адресов-получателей, оба после того, как USDC с них ушёл.
+- 1 декабря на 226 из 228 кошельков трассировки в Ethereum пришёл NFT «Court Notice» с номером дела ADGMCFI-PCA-2026-007; его SHA-256 совпадает с хэшем опубликованного пакета документов суда.
+- Сверка с Elliptic: маршрут совпал, «each batch taking about an hour» — частично, «about 12,200 ETH by the evening of November 4» — не совпало (только кошельки трассировки внесли 17 094 ETH к 18:00 UTC).
 
 ## Задача
 

@@ -1,0 +1,138 @@
+{
+ "checked_utc": "2026-12-09 09:23:47",
+ "source": "eth.blockscout.com API v2",
+ "checks": [
+  {
+   "check": "CCTP mint",
+   "tx": "0xe35fe07661acb7b4fa1bbeec0dd1b91b384ed9e9a6d1773dc66fd1471e2042a9",
+   "ours": {
+    "block": 26340214,
+    "time": "2026-11-04 08:20:35",
+    "from": "0x0000000000000000000000000000000000000000",
+    "to": "0x7b80aa59e689ac3b249b2df97f689539c3a6752f",
+    "asset": "USDC",
+    "amount": "620660.653034"
+   },
+   "blockscout": {
+    "block": 26340214,
+    "time": "2026-11-04 08:20:35",
+    "tx_to": "0x81d40f21f12a8f0e3252bccb954d722d4c464b64",
+    "method": "receiveMessage",
+    "value_eth": "0.0",
+    "status": "ok",
+    "transfers": [
+     [
+      "USDC",
+      "620660.653034",
+      "0x0000000000000000000000000000000000000000",
+      "0x7b80aa59e689ac3b249b2df97f689539c3a6752f"
+     ],
+     [
+      "USDC",
+      "62.072272",
+      "0x0000000000000000000000000000000000000000",
+      "0x6efa3205a385420cf1cfd6b725b48f96117a7bee"
+     ]
+    ]
+   },
+   "block_time_match": true
+  },
+  {
+   "check": "Velora Delta swap",
+   "tx": "0xc5ca54825c71ed69b8112507ba58bb80bbf6f9f06289e5ebd3e42510bfaeadc3",
+   "ours": {
+    "block": 26336580,
+    "time": "2026-11-03 20:11:11",
+    "from": "0x481d4d2aac3e4d3f68739df3288f04348f487702",
+    "to": "0xf99f08f69f45541222429aec99315630639bd81b",
+    "asset": "USDC",
+    "amount": "111852.026956"
+   },
+   "blockscout": {
+    "block": 26336580,
+    "time": "2026-11-03 20:11:11",
+    "tx_to": "0x0000000000bbf5c5fd284e657f01bd000933c96d",
+    "method": "swapSettle",
+    "value_eth": "0.0",
+    "status": "ok",
+    "transfers": [
+     [
+      "USDC",
+      "111852.026956",
+      "0x481d4d2aac3e4d3f68739df3288f04348f487702",
+      "0xf99f08f69f45541222429aec99315630639bd81b"
+     ],
+     [
+      "USDC",
+      "111852.026956",
+      "0xf99f08f69f45541222429aec99315630639bd81b",
+      "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     ],
+     [
+      "USDC",
+      "7855.289115",
+      "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "0x5cdbe59400cc2efdcc2b54acca4a99fe00dd588c"
+     ],
+     [
+      "USDC",
+      "7855.289115",
+      "0x5cdbe59400cc2efdcc2b54acca4a99fe00dd588c",
+      "0x054f0377e07d2f460151f935dffc4d880017e63a"
+     ],
+     [
+      "USDC",
+      "7855.289115",
+      "0x054f0377e07d2f460151f935dffc4d880017e63a",
+      "0xbeeb9eee061925cc6d2122f05a4e6536f0feb000"
+     ],
+     [
+      "WETH",
+      "3.4318604564611537",
+      "0xbeeb9eee061925cc6d2122f05a4e6536f0feb000",
+      "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     ],
+     [
+      "WETH",
+      "9.736951204473176",
+      "0xe9c19e5bd10e5096519fe1d2a9d783f79b8211da",
+      "0x8f10b468b06c6fd214b65f87778827f7d113f996"
+     ],
+     [
+      "USDC",
+      "22284.225886",
+      "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+      "0xe9c19e5bd10e5096519fe1d2a9d783f79b8211da"
+     ]
+    ]
+   },
+   "block_time_match": true
+  },
+  {
+   "check": "THORChain deposit",
+   "tx": "0xa93c34869306c45a1ad69aac68f63587d9753e2830baf10824900ebb55b9232f",
+   "ours": {
+    "block": 26341646,
+    "time": "2026-11-04 13:08:11",
+    "from": "0xe1f2194ecd333ffb1ee3380a386630577920910b",
+    "to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+    "asset": "ETH",
+    "amount": "100"
+   },
+   "blockscout": {
+    "block": 26341646,
+    "time": "2026-11-04 13:08:11",
+    "tx_to": "0xd37bbe5744d730a1d98d8dc97c42f0ca46ad7146",
+    "method": "depositWithExpiry",
+    "value_eth": "100.0",
+    "status": "ok",
+    "transfers": [],
+    "decoded_method": "depositWithExpiry(address vault, address asset, uint256 amount, string memo, uint256 expiration)",
+    "memo": [
+     "=:b:bc1q3q8fpwqz7pr9cl95gn40l5794tm2vxwsvnjywh:288215468/0/53:sto:0"
+    ]
+   },
+   "block_time_match": true
+  }
+ ]
+}

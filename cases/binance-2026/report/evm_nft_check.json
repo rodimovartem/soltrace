@@ -1,0 +1,12 @@
+{
+ "checked_utc": "2026-12-09 09:38:21",
+ "nft_contract": "0x18e3b8a95ce287023158739ab692905b360c6131",
+ "nft_link": "https://safu.im/r1mUOyLF",
+ "link_redirects_to": "https://public.bnbstatic.com/static/pdf/Combined_Service_Orders_and_Claim.pdf",
+ "redirect_status": 302,
+ "nft_sha256": "1e0a43003e788e525e124124dd83f51cf8e8b9672fba2f40ebbe555de7e82358",
+ "pdf_sha256": "1e0a43003e788e525e124124dd83f51cf8e8b9672fba2f40ebbe555de7e82358",
+ "match": true,
+ "pdf_pages": 160,
+ "note": "HEAD to the link returned 404; GET returns 302 to the PDF (checked 09.12.2026)"
+}
